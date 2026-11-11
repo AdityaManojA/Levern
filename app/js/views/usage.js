@@ -2,7 +2,7 @@
 // stay, how far they scroll, and which buttons they tap. Not linked anywhere: open getlevern.web.app/#/usage.
 // The database rules only let the owner's account read levernUsage, so for anyone else this page says so.
 import * as account from '../account.js';
-import { FIRESTORE_COLLECTIONS } from '../constants.js';
+import { remote } from '../remote.js';
 import { dayKey } from '../usage.js';
 import { swap } from '../motion.js';
 import { esc } from '../ui.js';
@@ -44,12 +44,10 @@ async function load() {
   const n = ++loadedFor;
   state = { status: 'loading' };
   try {
-    const { db, F } = await account.database();
     if (!(await account.firebaseUser())) throw Object.assign(new Error('signed out'), { code: 'permission-denied' });
-    const since = dayKey(Date.now() - range * 864e5);
-    const snap = await F.getDocs(F.query(F.collection(db, FIRESTORE_COLLECTIONS.USAGE), F.where('day', '>=', since)));
+    const docs = await remote().usageSince(dayKey(Date.now() - range * 864e5));
     if (n !== loadedFor) return;
-    state = { status: 'ok', sum: summarize(snap.docs.map(d => d.data())), at: Date.now() };
+    state = { status: 'ok', sum: summarize(docs), at: Date.now() };
   } catch (e) {
     if (n !== loadedFor) return;
     state = { status: e?.code === 'permission-denied' ? 'denied' : 'error' };

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "levern",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.mjs", "5190"],
+      "port": 5190
+    }
+  ]
+}

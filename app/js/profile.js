@@ -7,9 +7,9 @@ import * as account from './account.js';
 import { summary, seasonOf, seasonExp, rankLabel, rankStep, countsByDay } from './stats.js';
 import { myBoardName, myExp } from './board.js';
 import { todayStr, addDays } from './dates.js';
-import { FIRESTORE_COLLECTIONS } from './constants.js';
+import { remote } from './remote.js';
 
-const COL = FIRESTORE_COLLECTIONS.PROFILES, DAYS = 371;
+const DAYS = 371;
 export const isPublic = () => !!getState().settings.profilePublic;
 
 // a year of activity, oldest first: count * 10 + the most urgent priority finished that day (0 = P1 … 5 = P6), 0 = none
@@ -47,12 +47,11 @@ let pushT = null, lastSent = '';
 export async function publish() {
   const fu = await account.firebaseUser();
   if (!fu) return;
-  const { db, F } = await account.database();
-  const ref = F.doc(db, COL, fu.uid);
-  if (!isPublic()) { if (lastSent !== 'off') { await F.deleteDoc(ref).catch(() => {}); lastSent = 'off'; } return; }
+  const db = remote();
+  if (!isPublic()) { if (lastSent !== 'off') { await db.profileDelete(fu.uid).catch(() => {}); lastSent = 'off'; } return; }
   const p = mine(), sig = JSON.stringify(p);
   if (sig === lastSent) return;
-  await F.setDoc(ref, { ...p, public: true, updated: F.serverTimestamp() });
+  await db.profileSet(fu.uid, p);
   lastSent = sig;
 }
 export const publishSoon = () => { clearTimeout(pushT); pushT = setTimeout(() => publish().catch(() => {}), 3000); };
@@ -70,13 +69,11 @@ export async function setPublic(on) {
 
 // someone's profile: the published one when it's public, else null (private, or never published)
 export async function load(uid) {
-  const { db, F } = await account.database();
-  try { const d = await F.getDoc(F.doc(db, COL, uid)); return d.exists() && d.data().public ? d.data() : null; }
+  try { return await remote().profileGet(uid); }
   catch (e) { return null; }   // the rules refuse private profiles
 }
 // the board entry (name and EXP), shown for a private profile
 export async function boardEntry(uid) {
-  const { db, F } = await account.database();
-  try { const d = await F.getDoc(F.doc(db, FIRESTORE_COLLECTIONS.BOARD, uid)); return d.exists() && !d.data().hidden ? d.data() : null; } catch (e) { return null; }
+  try { const e = await remote().boardGet(uid); return e && !e.hidden ? e : null; } catch (e) { return null; }
 }
 export const myUid = async () => (await account.firebaseUser())?.uid || null;

@@ -8,7 +8,8 @@
 // at most one write per device per day the app was used, and nothing is ever updated or re-sent.
 //
 //   levernUsage/{random id}   { day: 'YYYY-MM-DD', dev: 'phone'|'desktop', v: { screen: [visits, seconds, scroll%] }, a: { act: taps }, at }
-import { FIRESTORE_COLLECTIONS, STORAGE_KEYS } from './constants.js';
+import { STORAGE_KEYS } from './constants.js';
+import { remote } from './remote.js';
 
 export const IDLE_MS = 2 * 60 * 1000;   // no touch, key or scroll for this long: stop counting time
 const KEEP_DAYS = 7;                     // unsent days older than this are dropped, never sent
@@ -111,12 +112,9 @@ async function flush() {
   if (!send.length) return;
   sending = true;
   try {
-    const { db, F } = await account.database();
     if (!(await account.firebaseUser())) return;
     const dev = matchMedia('(max-width: 899px)').matches ? 'phone' : 'desktop';
-    const batch = F.writeBatch(db), col = F.collection(db, FIRESTORE_COLLECTIONS.USAGE);
-    send.forEach(d => batch.set(F.doc(col), { ...docFor(d, data[d], dev), at: F.serverTimestamp() }));
-    await batch.commit();
+    await remote().usageSend(send.map(d => docFor(d, data[d], dev)));
     send.forEach(d => delete data[d]);
     save(data);
   } catch (e) {

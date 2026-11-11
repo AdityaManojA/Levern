@@ -17,5 +17,16 @@ export const FIREBASE = {
   appId: '1:1033081200615:web:8890deabb080b7044a6742',
 };
 
+// Which database holds people's data: 'firebase' (Firestore) or 'supabase' (Postgres). Sign-in is Firebase
+// either way. Switch to 'supabase' only after the steps in docs/SUPABASE_MIGRATION.md (tables created, Firebase
+// sign-in trusted, data copied across).
+export const BACKEND = 'firebase';
+// Supabase project address and its publishable (anon) key. Public by design: the database rules decide what
+// each signed-in person can reach. Never put the service_role key here.
+export const SUPABASE = {
+  url: '',   // https://<project-ref>.supabase.co
+  key: '',
+};
+
 // Web push (reminders): the public half of the VAPID key pair. The private half is a GitHub secret.
 export const VAPID_PUBLIC_KEY = 'BFFYPUwZevP1hkruSRWVdhcjH8aI0oBBRj_wtq8IJSneQZ90C1BZ5znqAE0bSSkg7PB98E4c1Gng4yJiTw1RCVs';
