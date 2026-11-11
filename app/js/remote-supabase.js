@@ -38,6 +38,12 @@ export async function removeAccount(uid) {
   try { await fire.removeFirestore(uid); } catch (e) {}
 }
 
+// Terracove shares this sign-in. Once it has moved to Supabase too, its workspace is a row here rather than a
+// Firestore document (each person can read only their own). False when Terracove's tables aren't there yet.
+export async function hasTerracove(uid) {
+  try { return !!(await rest(`sd_workspaces?uid=eq.${q(uid)}&select=uid`))?.[0]; } catch (e) { return false; }
+}
+
 /* ---------- leaderboard ---------- */
 const entryOf = r => ({ name: r.name || '', exp: r.exp || 0, season: r.season || 0, seasonExp: r.season_exp || 0, bank: Number(r.bank) || 0, updatedMs: Date.parse(r.updated_at) || 0, hidden: !!r.hidden, past: r.past || {} });
 export async function boardGet(uid) {

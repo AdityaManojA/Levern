@@ -141,6 +141,14 @@ test('usage counts are read page by page', async () => {
   assert.deepEqual(api.calls[2].body, [{ day: '2026-11-10', dev: 'phone', v: { home: [1, 2, 3] }, a: { add: 2 } }]);
 });
 
+test('a Terracove workspace in Supabase keeps the shared sign-in on account deletion', async () => {
+  const api = fakeApi().answer([{ uid: 'u1' }]).answer([]).answer({ message: 'relation "sd_workspaces" does not exist' }, 404);
+  assert.equal(await supa.hasTerracove('u1'), true);
+  assert.equal(path(api.calls[0]), 'sd_workspaces?uid=eq.u1&select=uid');
+  assert.equal(await supa.hasTerracove('u2'), false);
+  assert.equal(await supa.hasTerracove('u3'), false);   // Terracove has not moved yet: no such table
+});
+
 test('push address and delete-account feedback go to their tables', async () => {
   const api = fakeApi();
   await supa.pushSave('u1', { endpoint: 'https://push.example/x', keys: { p256dh: 'a', auth: 'b' } });
