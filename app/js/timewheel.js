@@ -129,7 +129,7 @@ export function initTimeWheels() {
     const clear = e.target.closest('[data-tw-clear]');
     if (clear) { const tw = clear.closest('[data-tw]'); showValue(tw, ''); closePanel(tw); return; }
     // a tap anywhere else closes an open picker
-    document.querySelectorAll('[data-tw]').forEach(tw => { if (!tw.contains(e.target)) closePanel(tw); });
+    document.querySelectorAll('[data-tw]').forEach(tw => { if (!tw.contains(/** @type {Node} */ (e.target))) closePanel(tw); });
   });
   // a wheel shows its value once it has stopped moving; the form is told when the panel closes
   document.addEventListener('scroll', e => {

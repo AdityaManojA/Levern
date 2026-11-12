@@ -47,6 +47,7 @@ export async function requestPermission() {
 
 // Shows a notification through the service worker when there is one (needed on Android and for the
 // Done / Snooze buttons), else with the page's Notification constructor. Returns true when shown.
+/** @param {string} title @param {any} [opts] */
 export async function show(title, opts = {}) {
   if (permission() !== 'granted') return false;
   const o = { icon: 'icons/icon-v4-192.png', badge: 'icons/badge-v4-96.png', ...opts };
@@ -80,7 +81,7 @@ export async function drainFromSW() {
 async function tryPeriodicSync() {
   try {
     if (!reg || !('periodicSync' in reg)) return;
-    const st = await navigator.permissions.query({ name: 'periodic-background-sync' });
+    const st = await navigator.permissions.query(/** @type {any} */ ({ name: 'periodic-background-sync' }));
     if (st.state === 'granted') await reg.periodicSync.register('taskflow-reminders', { minInterval: 15 * 60 * 1000 });
   } catch (e) {}
 }

@@ -98,7 +98,9 @@ export function tierPicker(sel) {
 
 /* ---------- reminder picker ----------
    Relative options need a due date (they move with it and repeat with it). */
+/** @type {[string, string, number][]} */
 const REL = [['r0', 'At due time', 0], ['r15', '15 min before', 15], ['r60', '1 hour before', 60], ['r1d', '1 day before', 1440]];
+/** @type {[string, string, () => number][]} */
 const ABS = [['a10', 'In 10 min', () => Date.now() + 10 * 60000], ['a60', 'In 1 hour', () => Date.now() + 3600000],
   ['tonight', 'Tonight 8 pm', () => { const t = at(todayStr(), '20:00'); return t > Date.now() ? t : at(addDays(todayStr(), 1), '20:00'); }],
   ['tom9', 'Tomorrow 9 am', () => at(addDays(todayStr(), 1), '09:00')]];

@@ -1,4 +1,7 @@
-import { getState, setSetting, exportData, importData, clearCompleted, resetAll, tidyHistory, TIER_COLORS } from '../store.js';
+import { PLUS } from '../../config.js';
+import { available as plusOn, isPlus } from '../plus.js';
+import { getState, setSetting, exportData, importData, clearCompleted, resetAll, tidyHistory, TIER_COLORS, addQuest } from '../store.js';
+import { importQuests, KIND_LABEL } from '../importers.js';
 import { summary } from '../stats.js';
 import { permission, requestPermission, supported, show } from '../notify.js';
 import { canInstall, install, isInstalled } from '../install.js';
@@ -264,6 +267,10 @@ export function render() {
         <label class="mini" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">Import<input type="file" accept="application/json,.json" data-change="import" hidden></label>
       </div>
       <div class="srow">
+        <div class="l"><b>Import from another app</b><small>A Todoist or Notion export (CSV), a spreadsheet, or a list with one task per line. Added to your quests; nothing is replaced</small></div>
+        <label class="mini" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">Choose file<input type="file" accept=".csv,.txt,.md,text/csv,text/plain" data-change="import-quests" hidden></label>
+      </div>
+      <div class="srow">
         <div class="l"><b>Clear done quests</b><small>Remove finished quests to keep your active list clean</small></div>
         <button class="mini" data-act="clear-done">Clear</button>
       </div>
@@ -285,6 +292,7 @@ export function render() {
     ${debugRows()}
     ${account.user() ? `<button class="btn block signout" data-act="acct-out" style="margin-top:22px">Sign out</button>
     <p class="small" style="text-align:center;margin-top:8px">Signed in as ${esc(account.user().email || account.user().name)}</p>` : ''}
+    ${plusOn() ? `<div class="sec">${esc(PLUS.name)}</div><div class="card"><div class="srow" style="border-top:none"><div class="l"><b>${isPlus() ? 'Plus is on' : esc(PLUS.name)}</b><small>${isPlus() ? 'Thank you for supporting Levern' : esc(PLUS.price || 'Support Levern')}</small></div><a class="mini" href="#/plus">${isPlus() ? 'Manage' : 'See'}</a></div></div>` : ''}
     <div class="sec">What's new</div>
     <div class="card">
       <div class="srow"><div class="l"><b>Updates</b><small>Version ${esc(APP_VERSION)} · ${esc(CHANGELOG[0].title)}</small></div><a class="mini" href="#/whatsnew">See all</a></div>
@@ -313,6 +321,7 @@ function calendarRows() {
   }
   return `
     <div class="srow"><div class="l"><b>Google Calendar</b><small>${gText}</small></div>${gRight}</div>
+    ${g.connected ? `<div class="srow"><div class="l"><b>Two-way sync</b><small>${cal.twoWay() ? 'Moving or renaming a quest in the Levern calendar changes it here' : 'Off. Changes made in Google Calendar are overwritten'}</small></div><button class="tog" role="switch" aria-checked="${cal.twoWay()}" aria-label="Two-way sync with Google Calendar" data-act="gtwoway"></button></div>` : ''}
     ${g.connected ? '<div class="srow" style="padding-top:0;border-top:none"><div class="l"></div><button class="link" data-act="gdisconnect">Disconnect</button></div>' : ''}
     <div class="srow"><div class="l"><b>Apple Calendar</b><small>${feed === false
       ? 'A live link for your iPhone or Mac needs a server, which isn\'t on yet. For now, download a calendar file and open it to add your quests.'
@@ -350,8 +359,9 @@ export const actions = {
     }
     toast('Signed out');
   },
+  gtwoway: async () => { cal.setTwoWay(!cal.twoWay()); toast(cal.twoWay() ? 'Two-way sync is on' : 'Two-way sync is off'); if (cal.twoWay()) { try { await cal.syncGoogle(); } catch (e) { toast(e.message); } } rerender(); },
   gconnect: async () => { try { await cal.connectGoogle(); toast('Google Calendar connected', 'good'); } catch (e) { toast(e.message); } rerender(); },
-  gsync: async () => { try { const c = await cal.syncGoogle(); if (c) toast(`Synced: ${c.inserted} added, ${c.updated} updated, ${c.deleted} removed`); } catch (e) { toast(e.message); } rerender(); },
+  gsync: async () => { try { const c = await cal.syncGoogle(); if (c) toast(`Synced: ${c.inserted} added, ${c.updated} updated, ${c.deleted} removed${c.pulled ? `, ${c.pulled} changed from Google` : ''}`); } catch (e) { toast(e.message); } rerender(); },
   gdisconnect: async () => { if (await confirmBox('Stop syncing with Google Calendar? The Levern calendar stays in your Google account.', 'Disconnect')) { try { await cal.disconnectGoogle(); toast('Disconnected'); } catch (e) { toast(e.message); } rerender(); } },
   'copy-feed': async () => { try { await navigator.clipboard.writeText(cal.feedUrl()); toast('Link copied'); } catch (e) { toast(cal.feedUrl()); } },
   'ics-download': () => { download('levern.ics', buildICS(getState().quests), 'text/calendar'); toast('Calendar file saved'); },
@@ -433,6 +443,18 @@ export function onChange(el) {
     if (prev) prev.outerHTML = renderThemePreview(val);
   }
   if (el.dataset.change === 'volume') { setSetting('volume', +el.value, { quiet: true }); play('click'); }
+  if (el.dataset.change === 'import-quests') {
+    const f = el.files[0]; if (!f) return;
+    if (f.size > 5000000) { toast('That file is too large to import.'); el.value = ''; return; }
+    f.text().then(async txt => {
+      const { kind, quests, skipped } = importQuests(txt, { existing: getState().quests });
+      el.value = '';
+      if (!quests.length) { toast(skipped ? 'Everything in that file is already in Levern.' : 'No tasks were found in that file.'); return; }
+      if (!(await confirmBox(`Add ${quests.length} quest${quests.length === 1 ? '' : 's'} from this ${KIND_LABEL[kind]}?${skipped ? ` ${skipped} already here or over the limit will be skipped.` : ''}`, 'Add'))) return;
+      quests.forEach(q => addQuest(q));
+      toast(`${quests.length} quest${quests.length === 1 ? '' : 's'} added`, 'good');
+    }).catch(() => toast("That file couldn't be read."));
+  }
   if (el.dataset.change === 'import') {
     const f = el.files[0]; if (!f) return;
     f.text().then(async txt => {
@@ -444,7 +466,7 @@ export function onChange(el) {
 export function onInput(el) {
   if (el.dataset.input === 'tier') { const n = getState().settings.tierNames.slice(); n[+el.dataset.i] = el.value.trim() || `P${+el.dataset.i + 1}`; setSetting('tierNames', n, { quiet: true }); }
 }
-function rerender() { swap(render({})); }
+function rerender() { swap(render()); }
 export { show, supported };
 
 function nameDialog() {

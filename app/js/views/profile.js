@@ -9,6 +9,7 @@ import { addDays, todayStr } from '../dates.js';
 import { esc, play, toast, confirmBox } from '../ui.js';
 import { swap } from '../motion.js';
 import { seasonOf } from '../stats.js';
+import * as social from '../social.js';
 
 let shownId = null, data = null, state = 'idle', place = 0;   // place: last season's top-three place, else 0   // state: idle | loading | public | private | missing
 const fmt = n => Number(n || 0).toLocaleString();
@@ -96,7 +97,7 @@ function full(p, me) {
 export function render(params = {}) {
   const id = params.id || 'me';
   if (id !== shownId && state !== 'loading') setTimeout(() => load(id), 0);
-  const back = '<a class="lb-back" href="#/leaderboard">‹ Leaderboard</a>';
+  const back = '<a class="lb-back" href="#/leaderboard">‹ Leaderboard</a>' + (social.available() && id !== 'me' && (state === 'public' || state === 'private') ? `<button class="mini pf-add" data-act="pf-add" data-id="${esc(id)}">Add friend</button>` : '');
   if (id !== shownId || state === 'loading' || state === 'idle') return `${back}<div class="card lb-note small">Loading the profile…</div>`;
   if (state === 'me') return `${back}<div class="h-sub">You</div><h1 class="h-title">My profile</h1>${full(data, true)}`;
   if (state === 'public') return `${back}<div class="h-sub">Profile</div><h1 class="h-title">${esc(data.name)}</h1>${full(data, false)}`;
@@ -107,6 +108,10 @@ export function render(params = {}) {
 export function unmount() { shownId = null; state = 'idle'; }
 
 export const actions = {
+  'pf-add': async el => {
+    el.disabled = true;
+    try { toast(social.said(await social.requestFriend(el.dataset.id)), 'good'); } catch (e) { el.disabled = false; toast('Could not send the request. Check your connection.'); }
+  },
   'pf-public': async el => {
     const next = !profile.isPublic();
     if (next && !(await confirmBox('Make your profile public? Anyone signed in can see your board name, ranks, streaks, totals and a year of activity (never your quest titles, notes or email).', 'Make public'))) return;

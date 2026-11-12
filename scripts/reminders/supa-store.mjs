@@ -10,6 +10,7 @@ export const supabaseConfigured = (env = process.env) => !!env.SUPABASE_URL && !
 // api(path, { method, body, prefer }) → parsed JSON (null when there is none). Throws on a refusal.
 export function supabaseApi({ url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_KEY, fetch: f = fetch } = {}) {
   const base = String(url).replace(/\/+$/, '') + '/rest/v1/';
+  /** @param {string} path @param {{ method?: string, body?: unknown, prefer?: string }} [opts] */
   return async function api(path, { method = 'GET', body, prefer } = {}) {
     const r = await f(base + path, {
       method,

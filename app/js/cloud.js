@@ -130,7 +130,8 @@ export async function deleteAccount(feedback = {}) {
   let solodesk = false;
   try { solodesk = await fire.hasSolodesk(u.uid); } catch (e) {}
   // Terracove (formerly Solodesk) may keep its workspace in Supabase instead: the sign-in is kept for it too
-  if (!solodesk && db.hasTerracove) { try { solodesk = await db.hasTerracove(u.uid); } catch (e) {} }
+  const more = /** @type {any} */ (db);   // only the Supabase side has this
+  if (!solodesk && more.hasTerracove) { try { solodesk = await more.hasTerracove(u.uid); } catch (e) {} }
   if (solodesk) await account.signOut();
   else { try { await account.deleteSignIn(); } catch (e) { await account.signOut(); } }
   try { localStorage.removeItem('taskflow-events'); } catch (e) {}

@@ -204,6 +204,7 @@ export function seasonExp(history, sessions, target, n = seasonOf(), quests = []
 // Rank tiers for a season's EXP, Valorant style, kept easy to climb in a two-week season: hitting the daily target
 // is 30 EXP a day, so a few days of it reaches Gold, and Master takes about six full days; a couple of quests a day
 // for the whole season reaches about Diamond.
+/** @type {[string, number][]} */
 export const RANKS = [['Iron', 0], ['Bronze', 10], ['Silver', 25], ['Gold', 45], ['Platinum', 70], ['Diamond', 100], ['Ascendant', 135], ['Master', 175]];
 export function rankOf(exp) {
   let r = RANKS[0][0];
@@ -219,6 +220,7 @@ export const rankLabel = exp => { const m = masterLevel(exp); return m ? `Master
 // one number per rank and Master level, for comparing (Iron 0 … Ascendant 6, Master 1 = 7, Master 2 = 8 …)
 export const rankStep = exp => { const m = masterLevel(exp); return m ? RANKS.length - 2 + m : RANKS.findIndex(([n]) => n === rankOf(exp)); };
 // the next rank up and the EXP it starts at
+/** @returns {[string, number]} */
 export function nextRank(exp) {
   const m = masterLevel(exp);
   if (m) return [`Master ${m + 1}`, MASTER_AT + m * MASTER_STEP];

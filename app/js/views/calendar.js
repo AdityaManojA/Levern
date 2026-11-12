@@ -146,7 +146,7 @@ function moveBy(n) {
   if (mode === 'month') selected = cursor.slice(0, 7) === todayStr().slice(0, 7) ? todayStr() : cursor;
   rerender();
 }
-function rerender(q = false) { quiet = q; swap(render({})); slide = 0; }
+function rerender(q = false) { quiet = q; swap(render()); slide = 0; }
 
 export const actions = {
   'ev-open': el => openEvent(el.dataset.ev),

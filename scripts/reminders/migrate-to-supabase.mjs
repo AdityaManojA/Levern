@@ -57,6 +57,7 @@ export function usageRow(d) {
 
 // ---- the copy ---------------------------------------------------------------------------------------
 
+/** @param {Function} api @param {string} table @param {object[]} rows @param {{ force?: boolean, size?: number, key?: string }} [opts] */
 async function put(api, table, rows, { force, size = 500, key = 'uid' } = {}) {
   for (const part of batches(rows, size)) {
     await api(`${table}?on_conflict=${key}`, { method: 'POST', body: part, prefer: `resolution=${force ? 'merge-duplicates' : 'ignore-duplicates'},return=minimal` });
@@ -106,7 +107,9 @@ export async function migrate(db, api, { dry = false, force = false, log = conso
   log(`profiles: ${profiles.length}`);
 
   // these have no account id to match on, so they are only copied into an empty table (a second run would double them)
-  for (const [col, table, toRow] of [['taskflowFeedback', 'feedback', feedbackRow], ['levernUsage', 'usage', usageRow]]) {
+  /** @type {[string, string, (d: any) => object | null][]} */
+  const loose = [['taskflowFeedback', 'feedback', feedbackRow], ['levernUsage', 'usage', usageRow]];
+  for (const [col, table, toRow] of loose) {
     const rows = (await db.collection(col).get()).docs.map(d => toRow(d.data())).filter(Boolean);
     out[table] = rows.length;
     if (dry) { log(`${table}: ${rows.length}`); continue; }

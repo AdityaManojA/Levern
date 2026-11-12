@@ -7,8 +7,8 @@
 //    Access lasts about an hour and lives in memory only; after that, "Sync now" asks again.
 //  Apple (and Outlook, anything that subscribes to a URL): the local server (server.mjs) serves a live
 //    .ics feed at /calendar.ics. A hosted live link needs a server (the Firebase Blaze plan, functions/).
-import { getState, subscribe, commit } from './store.js';
-import { planSync, applyOps } from './gcalmap.js';
+import { getState, subscribe, commit, updateQuest } from './store.js';
+import { planSync, applyOps, planPull } from './gcalmap.js';
 import { buildICS } from './ics.js';
 import { GOOGLE_CLIENT_ID } from '../config.js';
 import * as account from './account.js';
@@ -54,7 +54,7 @@ function loadGIS() {
   return new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
-    s.onload = () => res(); s.onerror = () => rej(new Error("Couldn't reach Google. Check your connection."));
+    s.onload = () => res(undefined); s.onerror = () => rej(new Error("Couldn't reach Google. Check your connection."));
     document.head.appendChild(s);
   });
 }
@@ -97,7 +97,7 @@ async function ensureCalendar() {
     try { await api('GET', `/calendars/${encodeURIComponent(g.calendarId)}`); return g.calendarId; }
     catch (e) { if (e.status !== 404) throw e; }   // deleted in Google Calendar: make a new one
   }
-  const cal = await api('POST', '/calendars', { summary: 'Levern', description: 'Quests from Levern. Edit them in Levern; changes here are overwritten.', timeZone: TZ });
+  const cal = await api('POST', '/calendars', { summary: 'Levern', description: 'Quests from Levern. Edit them in Levern. With two-way sync on (Levern Settings), moving or renaming one here changes the quest.', timeZone: TZ });
   commit(s => { s.gcal = { ...googleState(), calendarId: cal.id, map: {} }; }, { quiet: true });
   return cal.id;
 }
@@ -148,6 +148,28 @@ export function disconnectGoogle() {
   emit();
 }
 
+// Two-way sync (Settings → Google Calendar, off unless turned on): an event moved or renamed in the Levern
+// calendar changes its quest. Read before the push, so an edit made in Google isn't overwritten by it.
+export const twoWay = () => !!googleState().twoWay;
+export function setTwoWay(on) { commit(s => { s.gcal = { ...googleState(), twoWay: !!on }; }, { quiet: true }); emit(); }
+async function levernEvents(calId) {
+  const items = [];
+  let page = '';
+  do {
+    const p = new URLSearchParams({ maxResults: '2500', showDeleted: 'false', ...(page ? { pageToken: page } : {}) });
+    const data = await api('GET', `/calendars/${encodeURIComponent(calId)}/events?${p}`);
+    items.push(...(data?.items || []));
+    page = data?.nextPageToken || '';
+  } while (page && items.length < 10000);
+  return items;
+}
+async function pullEdits(calId) {
+  const edits = planPull(getState().quests, googleState().map || {}, await levernEvents(calId), TZ);
+  // through the usual update, so a date moved in Google counts as a reschedule like one moved in the app
+  for (const e of edits) updateQuest(e.id, e.patch);
+  return edits.length;
+}
+
 // interactive: true when called from a tap (may show Google's popup to refresh access)
 export async function syncGoogle({ interactive = true } = {}) {
   const g = googleState();
@@ -156,6 +178,8 @@ export async function syncGoogle({ interactive = true } = {}) {
   syncing = true; emit();
   try {
     const calId = await ensureCalendar();
+    let pulled = 0;
+    if (twoWay()) { try { pulled = await pullEdits(calId); } catch (e) { if (e.status === 401) throw e; } }
     const ops = planSync(getState().quests, googleState().map || {}, TZ);
     let res;
     try { res = await applyOps(ops, googleState().map || {}, calId, api); }
@@ -163,9 +187,9 @@ export async function syncGoogle({ interactive = true } = {}) {
       if (e.status === 401) { token = null; commit(s => { s.gcal = { ...googleState(), map: e.mapping }; }, { quiet: true }); }
       throw e;
     }
-    commit(s => { s.gcal = { ...googleState(), map: res.mapping, lastSync: Date.now(), lastCounts: res.counts }; }, { quiet: true });
+    commit(s => { s.gcal = { ...googleState(), map: res.mapping, lastSync: Date.now(), lastCounts: { ...res.counts, pulled } }; }, { quiet: true });
     await pullEvents().catch(() => {});
-    return res.counts;
+    return { ...res.counts, pulled };
   } finally { syncing = false; emit(); }
 }
 

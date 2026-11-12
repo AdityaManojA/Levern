@@ -1,0 +1,20 @@
+{
+  "appId": "app.web.getlevern",
+  "appName": "Levern",
+  "webDir": "app",
+  "backgroundColor": "#FFF8EE",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "always"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}

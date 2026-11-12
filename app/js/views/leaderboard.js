@@ -15,6 +15,7 @@ import { mascot } from '../mascot.js';
 import { rankChip, ogChip, auraOf, auraName, auraSpark } from './common.js';
 import * as profile from '../profile.js';
 import { confirmBox } from '../ui.js';
+import { available as socialOn } from '../social.js';
 
 let all = null, top3 = {}, rows = null, loading = false, failed = false, asked = false, mode = 'season', editing = false;
 const PAGE = 15;
@@ -165,7 +166,7 @@ export function render() {
   const html = `
     <div class="h-sub">Who's on top</div>
     <h1 class="h-title">Leaderboard</h1>
-    <a class="lb-back" href="#/home">‹ Home</a>
+    <a class="lb-back" href="#/home">‹ Home</a>${socialOn() ? '<a class="lb-back lb-friends" href="#/friends">Friends &amp; guilds ›</a>' : ''}
     <details class="card lb-settings" ${settingsOpen ? 'open' : ''} style="margin-bottom:10px">
       <summary><b>Settings</b><span class="small">${signed ? (on ? `On the board as ${esc(board.myBoardName())}` : 'Not on the board') : 'Sign in first'}</span></summary>
       <div class="srow"><div class="l"><b>Make my profile public</b><small>${signed ? (profile.isPublic() ? 'Anyone signed in can open your profile' : 'Off. Others only see your board name and rank') : 'Sign in first'}</small></div>

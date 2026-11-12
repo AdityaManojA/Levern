@@ -19,6 +19,10 @@ import * as leaderboard from './views/leaderboard.js';
 import * as whatsnew from './views/whatsnew.js';
 import * as profileView from './views/profile.js';
 import * as usageView from './views/usage.js';
+import * as socialView from './views/social.js';
+import * as plusView from './views/plus.js';
+import * as adminView from './views/admin.js';
+import { startPlus } from './plus.js';
 import { startUsage, trackView } from './usage.js';
 import { startProfile } from './profile.js';
 import { startRankups } from './rankup.js';
@@ -47,15 +51,22 @@ import * as cloud from './cloud.js';
 import { initTimeWheels } from './timewheel.js';
 initTimeWheels();   // the iOS-style time pickers, app-wide
 import { startBack } from './back.js';
+import { startNative } from './native.js';
 // the phone's back button or gesture closes the sheet, the reminders panel or a dialog before leaving the page
 startBack([
   { el: $('#sheet'), isOpen: el => el.classList.contains('open'), close: () => sheet.close() },
   { el: $('#rpanel'), isOpen: el => el.classList.contains('open'), close: () => remindersPanel.close() },
 ]);
+// inside the native app shell (android/, ios/): the phone's back button, status bar and app links. Nothing in a browser.
+startNative({
+  overlays: [{ isOpen: () => $('#sheet').classList.contains('open'), close: () => sheet.close() }, { isOpen: () => $('#rpanel').classList.contains('open'), close: () => remindersPanel.close() }],
+  onResume: () => { checkReminders(); if (cloud.cloudOn()) cloud.syncNow().catch(() => {}); },
+  theme: () => document.documentElement.dataset.theme || '',
+});
 
 store.init();
 
-const VIEWS = { home, quests, quest: detail, calendar, focus, stats, settings, leaderboard, whatsnew, profile: profileView, usage: usageView };
+const VIEWS = { home, quests, quest: detail, calendar, focus, stats, settings, leaderboard, whatsnew, profile: profileView, usage: usageView, friends: socialView, plus: plusView, admin: adminView };
 const NAV = [['home', 'Home'], ['quests', 'Quests'], ['add'], ['calendar', 'Calendar'], ['focus', 'Focus']];
 let route = { name: 'home', params: {} };
 
@@ -173,7 +184,7 @@ const ACTIONS = {
   'sub-toggle': el => {
     const q = store.findQuest(el.dataset.id), s = q?.subtasks.find(x => x.id === el.dataset.sid);
     if (!s) return;
-    const nowDone = !s.done; store.updateSubtask(q.id, s.id, { done: nowDone }); if (nowDone) { ui.play('coin', 0.5); ui.toast('+2 EXP · Subtask complete', 'good'); } else ui.play('tap', 0.6);
+    const nowDone = !s.done; store.updateSubtask(q.id, s.id, { done: nowDone }); if (nowDone) { play('coin', 0.5); toast('+2 EXP · Subtask complete', 'good'); } else play('tap', 0.6);
     play(s.done ? 'tick' : 'click', 0.5);
   },
 };
@@ -235,6 +246,7 @@ startAccount();
 startUsage(account);
 startBoard();
 startProfile();
+startPlus();
 startRankups();
 startDailyCapListener();
 startTheme();

@@ -16,7 +16,10 @@ import * as account from './account.js';
 import { getState, onSave, setSetting } from './store.js';
 import { summary, seasonExp, seasonOf } from './stats.js';
 import { shownName, isClean, tidyName } from './namefilter.js';
-import { remote } from './remote.js';
+import { remote, onSupabase } from './remote.js';
+import { fn } from './supa.js';
+import { BOARD_SERVER_EXP } from '../config.js';
+import { carryPast } from './boardserver.js';
 
 export const BUCKET = 60, REFILL = 60, START_CAP = 3000, START_SEASON_CAP = 420;
 export const isOn = () => !!getState().settings.board;
@@ -53,12 +56,8 @@ export function waitForRoom(o, want, bank) {
   return Math.min(3600000, Math.max(30000, Math.ceil(ms)));
 }
 
-// the past scores to write: as they are, plus the season just finished when the entry moves on to a new one
-export function carryPast(o, season) {
-  const past = { ...(o?.past || {}) };
-  if (o && o.season && o.season !== season && past[o.season] === undefined) past[o.season] = o.seasonExp || 0;
-  return past;
-}
+// (carryPast, the past scores to write when an entry moves to a new season, lives in boardserver.js: the server uses it too)
+export { carryPast };
 
 // write (or refresh) my entry, only when something on it changed
 export async function publish() {
@@ -75,6 +74,7 @@ export async function publish() {
   // nothing new can go up yet: leave the entry alone (writing would restart the bucket's refill clock and lose it)
   const same = o && !o.hidden && o.name === name && o.season === want.season && o.exp === got.exp && o.seasonExp === got.seasonExp && JSON.stringify(o.past) === JSON.stringify(past);
   if (!same) await db.boardSet(fu.uid, { name, exp: got.exp, season: want.season, seasonExp: got.seasonExp, bank: got.bank, hidden: false, past }, !!o);
+  if (serverExp()) return serverSync(sig);
   // all of it went up: done until something changes. Otherwise send the rest as soon as the bucket has room for it.
   if (done) lastSent = sig;
   else { lastSent = ''; catchUpT = setTimeout(publishSoon, waitForRoom(same ? o : { ...got, updatedMs: Date.now() }, want, same ? o.bank : got.bank)); }
@@ -91,6 +91,19 @@ export async function unpublish() {
   const past = carryPast(o, season);
   await db.boardSet(fu.uid, { name: '', exp: got.exp, season, seasonExp: got.seasonExp, bank: got.bank, hidden: true, past }, true);
   lastSent = '';
+  return true;
+}
+
+// EXP worked out on the server (config BOARD_SERVER_EXP, Supabase only): the app has put my name on the board
+// above; the board-sync function reads my synced data and writes the numbers. It runs a little after the save,
+// so the account sync (cloud.js) has sent the data it reads.
+export const serverExp = () => !!BOARD_SERVER_EXP && onSupabase();
+async function serverSync(sig) {
+  clearTimeout(catchUpT);
+  catchUpT = setTimeout(async () => {
+    try { await fn('board-sync'); lastSent = sig; }
+    catch (e) { console.warn('[Levern board] server EXP not updated', e?.code || e?.message || e); lastSent = ''; }
+  }, 4000);
   return true;
 }
 

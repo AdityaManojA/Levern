@@ -59,7 +59,7 @@ const warmed = new Map();   // url -> decode promise
 const warm = u => {
   if (!warmed.has(u)) warmed.set(u, new Promise(res => {
     const im = new Image(); im.decoding = 'async';
-    im.onload = im.onerror = () => res(); setTimeout(res, 800);
+    im.onload = im.onerror = () => res(undefined); setTimeout(res, 800);
     im.src = u;
   }));
   return warmed.get(u);
@@ -68,7 +68,7 @@ const warm = u => {
 // isn't spent downloading tricks nobody has seen yet. One that's needed before then loads when it's played.
 const engaged = new Promise(res => {
   if (typeof addEventListener !== 'function') return;   // tests run this outside a browser
-  const go = () => { ['pointerdown', 'keydown'].forEach(t => removeEventListener(t, go, true)); res(); };
+  const go = () => { ['pointerdown', 'keydown'].forEach(t => removeEventListener(t, go, true)); res(undefined); };
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, go, { capture: true, passive: true }));
 });
 let warmGen = 0;
@@ -100,6 +100,7 @@ const S = () => getState().settings;
 
 /* ---------- small looping sprites (onboarding, tour, empty states, toasts) ---------- */
 // el gets the animation as a background strip; returns stop()
+/** @param {any} el @param {string} name @param {{ scale?: number, loop?: any, fps?: number, pause?: number, frame?: any }} [opts] */
 export function sprite(el, name, { scale = 1, loop, fps, pause = 0, frame } = {}) {
   if (!M) useCat();
   const a = A[name]; if (!a) return () => {};

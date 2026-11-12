@@ -147,6 +147,7 @@ export async function check(now = Date.now()) {
 
 /* ---------- the editor, shared by Settings and onboarding ---------- */
 // rows of: name and hint, an on/off switch, specific times or interval settings
+/** @param {{ only?: string[] | string }} [opts] */
 export function editor({ only } = {}) {
   const set = nudgeSettings();
   return Object.entries(KINDS).filter(([k]) => !only || only.includes(k)).map(([k, d]) => {
