@@ -1,5 +1,5 @@
-// Keeps a signed-in person's Levern data in their account (Firestore, straight from the browser; the
-// database rules only let each person reach their own documents). The same on every device they sign in
+// Keeps a signed-in person's Levern data in their account (Firestore or Supabase, straight from the browser,
+// see remote.js; the database rules only let each person reach their own data). The same on every device they sign in
 // on, and readable by Solodesk, which shares the account. Works like sync.js (the local server): merge
 // our copy with the account's copy (last write wins per quest, deletions win, syncmerge.js), save the
 // result to both. Offline or signed out, the app just keeps working on its own copy.
@@ -12,10 +12,10 @@ import { mergeDocs, canon } from './syncmerge.js';
 import * as account from './account.js';
 import { dlog } from './debuglog.js';
 import { kv } from './storage.js';
-import { FIRESTORE_COLLECTIONS } from './constants.js';
+import { remote } from './remote.js';
+import * as fire from './remote-firebase.js';
 
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-const CHUNK = 700 * 1024;
 let started = false, timer = null, busy = false, again = false, dirty = true, rev = -1, unlisten = null, sharedEvents = [], lastShare = '', shareT = null;
 let info = { lastSync: null, error: null };
 const listeners = new Set();
@@ -29,26 +29,6 @@ const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine ===
 let ready = !account.user() || isOffline();
 export const cloudReady = () => ready || isOffline();
 const becomeReady = () => { if (!ready) { ready = true; emit(); } };
-
-/* ---------- packing ---------- */
-const canZip = typeof CompressionStream === 'function';
-async function zip(bytes, mode) {
-  const s = new Blob([bytes]).stream().pipeThrough(mode === 'in' ? new CompressionStream('deflate-raw') : new DecompressionStream('deflate-raw'));
-  return new Uint8Array(await new Response(s).arrayBuffer());
-}
-async function pack(doc) {
-  let bytes = new TextEncoder().encode(JSON.stringify(doc));
-  if (canZip) bytes = await zip(bytes, 'in');
-  const parts = [];
-  for (let i = 0; i < bytes.length; i += CHUNK) parts.push(bytes.subarray(i, i + CHUNK));
-  return { parts: parts.length ? parts : [new Uint8Array(0)], z: canZip };
-}
-async function unpack(parts, z) {
-  const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
-  let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
-  if (!all.length) return null;
-  return JSON.parse(new TextDecoder().decode(z ? await zip(all, 'out') : all));
-}
 
 /* ---------- sync ---------- */
 const norm = d => canon(mergeDocs(d || {}, {}));
@@ -73,44 +53,21 @@ async function runSync() {
   busy = true;
   let result = { ok: false };
   try {
-    const { db, F } = await account.database();
     if (!(await account.firebaseUser())) throw new Error('signed out');
-    const meta = F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid);
+    const db = remote();
     const mine = syncDoc();
-    // read the account's copy first (outside the transaction: big reads are cheaper to do once)
-    const read = async get => {
-      const m = await get(meta);
-      const md = m.exists() ? m.data() : {};
-      if (!md.chunks) {
-        // the account has a revision but no data we can read: stop, rather than write this device over it
-        if (md.rev) throw new Error('account data could not be read');
-        return { md, doc: null };
-      }
-      const snaps = await Promise.all(Array.from({ length: md.chunks }, (_, i) => get(F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid, 'chunks', String(i)))));
-      const doc = await unpack(snaps.map(s => s.exists() ? s.get('b').toUint8Array() : new Uint8Array(0)), md.z);
-      if (!doc) throw new Error('account data could not be read');
-      return { md, doc };
-    };
-    const { md, doc } = await read(F.getDoc);
+    // read the account's copy first (h: what was read, so the save can tell if another device saved since)
+    const { rev: accountRev, doc, h } = await db.readData(u.uid);
     // examples an older version put in the account go
     if (doc?.quests) doc.quests = dropSamples(doc.quests);
     const hadData = !!doc?.quests?.length;
     mine.quests = dropSamples(mine.quests);
     const merged = mergeDocs(doc || {}, mine);
-    let nextRev = md.rev || 0;
+    let nextRev = accountRev;
     if (!doc || norm(doc) !== canon(merged)) {
-      const { parts, z } = await pack(merged);
-      // only write if nobody else wrote since we read; otherwise go round again
-      const ok = await F.runTransaction(db, async tx => {
-        const cur = await tx.get(meta);
-        if ((cur.exists() ? cur.get('rev') || 0 : 0) !== (md.rev || 0)) return false;
-        parts.forEach((p, i) => tx.set(F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid, 'chunks', String(i)), { b: F.Bytes.fromUint8Array(p) }));
-        for (let i = parts.length; i < (md.chunks || 0); i++) tx.delete(F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid, 'chunks', String(i)));
-        tx.set(meta, { rev: (md.rev || 0) + 1, chunks: parts.length, z, tz: TZ, updatedAt: Date.now(), app: 'taskflow' }, { merge: true });
-        return true;
-      });
-      if (!ok) { again = true; return result; }
-      nextRev = (md.rev || 0) + 1;
+      // only written if nobody else wrote since we read; otherwise go round again
+      if (!(await db.writeData(u.uid, h, merged, TZ))) { again = true; return result; }
+      nextRev = accountRev + 1;
     }
     rev = nextRev;
     const now = canon(syncDoc());
@@ -121,7 +78,7 @@ async function runSync() {
     dirty = false;
     info = { lastSync: Date.now(), error: null };
     // known: the account has been saved to before (even if it has no quests now), so it is a returning account
-    result = { ok: true, hadData, known: !!md.rev };
+    result = { ok: true, hadData, known: !!accountRev };
     dlog('sync', 'synced with account', { quests: merged.quests.length, hadData, rev: nextRev, localChanged: theirs !== now });
     queueShare();
   } catch (e) {
@@ -156,7 +113,8 @@ export async function signOutAndReset({ force = false } = {}) {
 // Delete account: everything Levern keeps for this person on the backend, then this device.
 //  1. their feedback, if they gave any: anonymous (a reason and a note, no name, email or account id), and only
 //     readable in the Firebase console (taskflowFeedback);
-//  2. their data (taskflowUsers/{uid}, its chunks and the copy shared with Solodesk), their public profile and their leaderboard entry
+//  2. their data (taskflowUsers/{uid}, its chunks, the copy shared with Solodesk and their push address), their public
+//     profile and their leaderboard entry
 //     (hidden instead, if the rules don't allow deleting it yet);
 //  3. their Google sign-in, unless a Solodesk workspace shares it (deleting it would cut them off from Solodesk:
 //     a new sign-in gets a new account id). Then this device starts fresh.
@@ -164,22 +122,16 @@ export async function signOutAndReset({ force = false } = {}) {
 export async function deleteAccount(feedback = {}) {
   const u = await account.firebaseUser();
   if (!u) throw new Error('Sign in first.');
-  const { db, F } = await account.database();
+  const db = remote();
   unlisten?.(); unlisten = null; clearTimeout(timer); clearTimeout(shareT); dirty = false;
   const reason = String(feedback.reason || '').slice(0, 60), note = String(feedback.note || '').trim().slice(0, 1000);
-  if (reason || note) await F.addDoc(F.collection(db, FIRESTORE_COLLECTIONS.FEEDBACK), { kind: 'account-deleted', reason, note, app: 'taskflow', at: F.serverTimestamp() }).catch(() => {});
-  const [chunks, shares] = await Promise.all([F.getDocs(F.collection(db, FIRESTORE_COLLECTIONS.USERS, u.uid, 'chunks')), F.getDocs(F.collection(db, FIRESTORE_COLLECTIONS.USERS, u.uid, 'share'))]);
-  const batch = F.writeBatch(db);
-  chunks.forEach(d => batch.delete(d.ref));
-  shares.forEach(d => batch.delete(d.ref));
-  batch.delete(F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid));
-  await batch.commit();
-  await F.deleteDoc(F.doc(db, FIRESTORE_COLLECTIONS.PROFILES, u.uid)).catch(() => {});   // the public profile, if there is one
-  const entry = F.doc(db, FIRESTORE_COLLECTIONS.BOARD, u.uid);
-  try { await F.deleteDoc(entry); }
-  catch (e) { try { await (await import('./board.js')).unpublish(); } catch (e2) {} }   // rules not updated yet: hide it
+  if (reason || note) await db.feedback(reason, note).catch(() => {});
+  await db.removeAccount(u.uid);
   let solodesk = false;
-  try { solodesk = (await F.getDoc(F.doc(db, 'solodeskWorkspaces', u.uid))).exists(); } catch (e) {}
+  try { solodesk = await fire.hasSolodesk(u.uid); } catch (e) {}
+  // Terracove (formerly Solodesk) may keep its workspace in Supabase instead: the sign-in is kept for it too
+  const more = /** @type {any} */ (db);   // only the Supabase side has this
+  if (!solodesk && more.hasTerracove) { try { solodesk = await more.hasTerracove(u.uid); } catch (e) {} }
   if (solodesk) await account.signOut();
   else { try { await account.deleteSignIn(); } catch (e) { await account.signOut(); } }
   try { localStorage.removeItem('taskflow-events'); } catch (e) {}
@@ -191,18 +143,18 @@ export async function deleteAccount(feedback = {}) {
 }
 const schedule = (ms = 1200) => { clearTimeout(timer); timer = setTimeout(syncNow, ms); };
 
-// changes made on another device: Firestore tells us when the rev moves
+// changes made on another device: the database tells us when the rev moves
 async function listen() {
   unlisten?.(); unlisten = null;
   const u = account.user(); if (!u) return;
   try {
-    const { db, F } = await account.database();
     await account.firebaseUser();
-    unlisten = F.onSnapshot(F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid), s => {
-      const r = s.exists() ? s.get('rev') || 0 : 0;
+    const stop = await remote().watchData(u.uid, r => {
       // a change that arrives during a sync is picked up right after it, instead of being missed
       if (r !== rev) { if (busy) again = true; else schedule(100); }
-    }, () => {});
+    });
+    // signed out, or another account, while this was starting: don't leave it running
+    if (account.user()?.uid === u.uid && !unlisten) unlisten = stop; else stop();
   } catch (e) {}
 }
 
@@ -219,11 +171,7 @@ async function writeShare() {
   const body = { quests, events: sharedEvents.slice(0, 300).map(e => ({ ...e, tier: meta[e.id]?.tier ?? null })), tz: TZ };
   const key = JSON.stringify(body);
   if (key === lastShare) return;
-  try {
-    const { db, F } = await account.database();
-    await F.setDoc(F.doc(db, FIRESTORE_COLLECTIONS.USERS, u.uid, 'share', 'open'), { ...body, updatedAt: Date.now() });
-    lastShare = key;
-  } catch (e) {}
+  try { await fire.writeShare(u.uid, body); lastShare = key; } catch (e) {}
 }
 
 export function startCloud() {

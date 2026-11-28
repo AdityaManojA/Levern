@@ -1,0 +1,17 @@
+# Supabase project settings for Levern (and Terracove, which shares the project).
+
+# Sign-in is Firebase Authentication: Supabase trusts this Firebase project's ID tokens.
+[auth.third_party.firebase]
+enabled = true
+project_id = "taskflow-dailytracker"
+
+# The functions check the Firebase ID token themselves (_shared/firebase-auth.js), and Stripe's webhook
+# carries no token at all (it is checked by its signature), so Supabase's own token check is off for them.
+[functions.billing-checkout]
+verify_jwt = false
+[functions.billing-portal]
+verify_jwt = false
+[functions.stripe-webhook]
+verify_jwt = false
+[functions.board-sync]
+verify_jwt = false

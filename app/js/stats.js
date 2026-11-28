@@ -6,7 +6,10 @@ import { toStr, todayStr, addDays, fromStr, toStrIST, todayStrIST, nextMidnightI
 // after it was due counts as half (LATE) toward the share: on time pays more. The bonus goes by the quests done.
 // count: the day's quests weighed that way; done: how many were done (defaults to count)
 export const LATE = 0.5;
-export const dayExp = (count, target, done = count) => Math.round(20 * Math.min(1, count / target)) + (done >= target ? 10 : 0);
+export const dayExp = (count, target, done = count) => {
+  const t = Math.max(1, target || 5);
+  return Math.round(20 * (count / t)) + (done >= t ? 10 : 0);
+};
 
 // Daily EXP Cap & Fair Play Protection (IST):
 // Users can earn up to 55 points per day at full rate.
@@ -21,7 +24,11 @@ export function applyDailyCap(rawExp, cap = DAILY_EXP_CAP, rate = REDUCED_EXP_RA
 // each day's quests weighed for EXP: 1 on time, LATE when done after it was due (history entries marked late)
 export function weightsByDay(history) {
   const m = new Map();
-  for (const h of history) { const d = toStrIST(h.doneAt); m.set(d, (m.get(d) || 0) + (h.late ? LATE : 1)); }
+  for (const h of history) {
+    const d = toStrIST(h.doneAt);
+    const isHalf = Boolean(h.late || h.timeChanged || h.half);
+    m.set(d, (m.get(d) || 0) + (isHalf ? LATE : 1));
+  }
   return m;
 }
 // Focus EXP: 1 point per 5 focused minutes (a 25 min session = 5 EXP).
@@ -197,6 +204,7 @@ export function seasonExp(history, sessions, target, n = seasonOf(), quests = []
 // Rank tiers for a season's EXP, Valorant style, kept easy to climb in a two-week season: hitting the daily target
 // is 30 EXP a day, so a few days of it reaches Gold, and Master takes about six full days; a couple of quests a day
 // for the whole season reaches about Diamond.
+/** @type {[string, number][]} */
 export const RANKS = [['Iron', 0], ['Bronze', 10], ['Silver', 25], ['Gold', 45], ['Platinum', 70], ['Diamond', 100], ['Ascendant', 135], ['Master', 175]];
 export function rankOf(exp) {
   let r = RANKS[0][0];
@@ -212,6 +220,7 @@ export const rankLabel = exp => { const m = masterLevel(exp); return m ? `Master
 // one number per rank and Master level, for comparing (Iron 0 … Ascendant 6, Master 1 = 7, Master 2 = 8 …)
 export const rankStep = exp => { const m = masterLevel(exp); return m ? RANKS.length - 2 + m : RANKS.findIndex(([n]) => n === rankOf(exp)); };
 // the next rank up and the EXP it starts at
+/** @returns {[string, number]} */
 export function nextRank(exp) {
   const m = masterLevel(exp);
   if (m) return [`Master ${m + 1}`, MASTER_AT + m * MASTER_STEP];

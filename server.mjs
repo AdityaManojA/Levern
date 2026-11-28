@@ -30,9 +30,15 @@ const sync = createSync(db, PORT);
 process.on('SIGINT', () => { db.flush(); process.exit(0); });
 process.on('SIGTERM', () => { db.flush(); process.exit(0); });
 
+// Bound to this machine only (the default): answer only requests addressed to it by a local name, so a web page
+// can't point its own domain at 127.0.0.1 (DNS rebinding) and read or replace the feed or the sync data.
+const localHost = h => HOST !== '127.0.0.1' || /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(h || '');
+
 const server = createServer(async (req, res) => {
+  if (!localHost(req.headers.host)) { res.writeHead(403).end(); return; }
   const url = new URL(req.url, 'http://x');
-  const path = decodeURIComponent(url.pathname);
+  let path;
+  try { path = decodeURIComponent(url.pathname); } catch (e) { res.writeHead(400).end(); return; }   // a malformed %-escape
   if (path.startsWith('/sync/')) return sync(req, res, path);
   try {
     if (path === '/calendar.ics') {
@@ -59,7 +65,7 @@ const server = createServer(async (req, res) => {
     if ((await stat(file).catch(() => null))?.isDirectory()) file = join(file, 'index.html');
     const data = await readFile(file);
     // same policy as firebase.json (keep the two in step)
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; script-src 'self' https://www.gstatic.com https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; font-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com https://accounts.google.com https://apis.google.com; frame-src 'self' https://accounts.google.com https://apis.google.com https://*.googleapis.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" });
+    res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; script-src 'self' https://www.gstatic.com https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; font-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://*.supabase.co https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com https://accounts.google.com https://apis.google.com; frame-src 'self' https://accounts.google.com https://apis.google.com https://*.googleapis.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch (e) {
     res.writeHead(e.code === 'ENOENT' ? 404 : 500, { 'Content-Type': 'text/plain' }).end(e.code === 'ENOENT' ? 'Not found' : 'Server error');

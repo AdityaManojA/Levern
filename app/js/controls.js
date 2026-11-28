@@ -359,7 +359,7 @@ function enhanceDate(inp) {
       if (e.target.closest('[data-done]')) closePop(true);
     });
     // a non-modal dialog: Tab past its last control closes it and moves on
-    pop.addEventListener('focusout', e => { if (cur?.pop === pop && e.relatedTarget && !pop.contains(e.relatedTarget) && e.relatedTarget !== btn) closePop(); });
+    pop.addEventListener('focusout', e => { if (cur?.pop === pop && e.relatedTarget && !pop.contains(/** @type {Node} */ (e.relatedTarget)) && e.relatedTarget !== btn) closePop(); });
     openPop(btn, pop);
     times?.ready();
     if (cal) cal.focusDay(); else times.focusList();

@@ -254,21 +254,37 @@ export function openAdd(prefill = {}) {
       $f('[data-mic-s]').textContent = form.title.value ? `"${form.title.value}"` : 'Try "Dentist on Friday at 4pm"';
       return;
     }
+    // Drop soft keyboard on Android phones so keyboard dictation does not conflict with microphone capture
+    try { if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur(); } catch (_) {}
     btn.classList.add('listening'); $f('[data-mic-t]').textContent = 'Listening…'; $f('[data-mic-s]').textContent = 'Speak now. Tap again to stop.';
     stop = listen({
-      onText: (text, final) => { form.title.value = text; onText(text); if (final) $f('[data-mic-s]').textContent = `"${text}"`; },
+      onText: (text, final) => {
+        form.title.value = text;
+        onText(text);
+        if (text) $f('[data-mic-s]').textContent = `"${text}"`;
+      },
       onStatus: text => { $f('[data-mic-s]').textContent = text + '. Speak now.'; },
       onError: code => {
         if (code === 'aborted') return;
         toast(speechError(code));
         if (code === 'unavailable') { markMicUnavailable(); form.title.focus(); }
       },
-      onEnd: () => { stop = null; btn.classList.remove('listening'); if (!speechBroken()) $f('[data-mic-t]').textContent = form.title.value ? 'Got it. Tap to try again' : 'Tap and speak'; },
+      onEnd: () => {
+        stop = null;
+        btn.classList.remove('listening');
+        if (!speechBroken()) {
+          $f('[data-mic-t]').textContent = form.title.value ? 'Got it. Tap to try again' : 'Tap and speak';
+          if (form.title.value) $f('[data-mic-s]').textContent = `"${form.title.value}"`;
+        }
+      },
     });
   }
 
+  // one quest per opened form: a fast double tap or a second Enter while the sheet closes would add it twice
+  let saved = false;
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (saved) return;
     stop && stop();
     const sk = inkToSave();
     if (sk && sketchBytes(sk) > MAX_SKETCH_BYTES) { toast('That page is too detailed to save. Try clearing a few strokes.'); return; }
@@ -285,6 +301,7 @@ export function openAdd(prefill = {}) {
     // a dated quest keeps its list of alerts; several-times-a-day repeats keep their own reminder (multi.js)
     const dated = !!f.due && !mspec;
     const goal = f.goal ? { target: clampGoal(f.goal.target) } : null;
+    saved = true;
     const q = addQuest({ title: f.title || raw, tier: f.tier, due: goal ? null : f.due, time: f.due && !goal ? f.time : null, duration: f.due && !goal ? f.duration : null, repeat: f.due && !goal ? f.repeat : null, subtasks: f.subtasks, goal, alerts: dated && !goal ? f.alerts : undefined, remind: dated && !goal ? null : remindSpec || null, sketches: sk ? [sk] : [] });
     dropInk();
     play('click');

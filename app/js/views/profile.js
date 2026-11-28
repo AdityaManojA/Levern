@@ -5,22 +5,41 @@ import * as profile from '../profile.js';
 import { isOg, entries, topThreeFrom, OG_UNTIL } from '../board.js';
 import { rankChip, rankChipNamed, ogChip, auraOf, auraName, auraSpark } from './common.js';
 import { TIER_COLORS, getState } from '../store.js';
-import { addDays } from '../dates.js';
+import { addDays, todayStr } from '../dates.js';
 import { esc, play, toast, confirmBox } from '../ui.js';
 import { swap } from '../motion.js';
 import { seasonOf } from '../stats.js';
+import * as social from '../social.js';
 
 let shownId = null, data = null, state = 'idle', place = 0;   // place: last season's top-three place, else 0   // state: idle | loading | public | private | missing
 const fmt = n => Number(n || 0).toLocaleString();
 const month = ym => new Date(ym + '-15').toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
 
+// Someone else's profile or board entry comes from their own device, so only trusted shapes reach the page:
+// numbers as numbers, dates as dates, text as text (the page escapes text where it's shown).
+const num = v => (Number.isFinite(+v) ? +v : 0);
+const str = v => (typeof v === 'string' ? v : '');
+function clean(p) {
+  if (!p) return p;
+  const day = /^\d{4}-\d{2}-\d{2}$/, ym = /^\d{4}-\d{2}$/;
+  return {
+    ...p,
+    name: str(p.name), cat: p.cat === 'cookie' ? 'cookie' : 'mochi',
+    since: ym.test(p.since) ? p.since : '', activityEnd: day.test(p.activityEnd) ? p.activityEnd : todayStr(),
+    season: num(p.season), seasonExp: num(p.seasonExp), exp: num(p.exp), totalExp: num(p.totalExp), bestRank: str(p.bestRank),
+    quests: num(p.quests), streak: num(p.streak), bestStreak: num(p.bestStreak), focusMin: num(p.focusMin),
+    seasons: (Array.isArray(p.seasons) ? p.seasons : []).map(x => ({ s: num(x?.s), r: str(x?.r), e: num(x?.e) })),
+    activity: (Array.isArray(p.activity) ? p.activity : []).map(v => Math.max(0, Math.floor(num(v)))).map(v => Math.floor(v / 10) * 10 + Math.min(v % 10, 5)),
+  };
+}
+
 async function load(id) {
   shownId = id; state = 'loading'; data = null; swap(render({ id }));
   if (id === 'me' || id === await profile.myUid()) { data = profile.mine(); state = 'me'; }
   else {
-    const p = await profile.load(id);
+    const p = clean(await profile.load(id));
     if (p) { data = p; state = 'public'; }
-    else { const b = await profile.boardEntry(id); data = b; state = b ? 'private' : 'missing'; }
+    else { const b = clean(await profile.boardEntry(id)); data = b; state = b ? 'private' : 'missing'; }
   }
   // the board was most likely just loaded (a name tapped on it), so this is usually no extra read
   try { const uid = id === 'me' ? await profile.myUid() : id; place = topThreeFrom(await entries({ fresh: false }))[uid] || 0; } catch (e) { place = 0; }
@@ -78,7 +97,7 @@ function full(p, me) {
 export function render(params = {}) {
   const id = params.id || 'me';
   if (id !== shownId && state !== 'loading') setTimeout(() => load(id), 0);
-  const back = '<a class="lb-back" href="#/leaderboard">‹ Leaderboard</a>';
+  const back = '<a class="lb-back" href="#/leaderboard">‹ Leaderboard</a>' + (social.available() && id !== 'me' && (state === 'public' || state === 'private') ? `<button class="mini pf-add" data-act="pf-add" data-id="${esc(id)}">Add friend</button>` : '');
   if (id !== shownId || state === 'loading' || state === 'idle') return `${back}<div class="card lb-note small">Loading the profile…</div>`;
   if (state === 'me') return `${back}<div class="h-sub">You</div><h1 class="h-title">My profile</h1>${full(data, true)}`;
   if (state === 'public') return `${back}<div class="h-sub">Profile</div><h1 class="h-title">${esc(data.name)}</h1>${full(data, false)}`;
@@ -89,6 +108,10 @@ export function render(params = {}) {
 export function unmount() { shownId = null; state = 'idle'; }
 
 export const actions = {
+  'pf-add': async el => {
+    el.disabled = true;
+    try { toast(social.said(await social.requestFriend(el.dataset.id)), 'good'); } catch (e) { el.disabled = false; toast('Could not send the request. Check your connection.'); }
+  },
   'pf-public': async el => {
     const next = !profile.isPublic();
     if (next && !(await confirmBox('Make your profile public? Anyone signed in can see your board name, ranks, streaks, totals and a year of activity (never your quest titles, notes or email).', 'Make public'))) return;

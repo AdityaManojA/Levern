@@ -17,14 +17,16 @@ export function setupPullToRefresh({ current, refresh }) {
   ind.innerHTML = '<span class="ptr-cat"></span><span class="ptr-ring"></span>';
   document.body.appendChild(ind);
   const cat = ind.querySelector('.ptr-cat'), view = document.getElementById('view');
-  let start = null, pull = 0, busy = false, stopAnim = () => {}, shownFrame = 0;
+  /** @type {number | string} which frame of the cat is showing: a frame number, or 'hang' */
+  let shownFrame = 0;
+  let start = null, pull = 0, busy = false, stopAnim = () => {};
 
   const withMochi = () => getState().settings.mochi !== false;
   function show(p) {
     pull = p;
     const k = Math.min(1, p / LINE);
     view.style.transform = `translateY(${Math.round(Math.min(p, MAX) * 0.75)}px)`;
-    ind.style.opacity = Math.min(1, p / 30);
+    ind.style.opacity = String(Math.min(1, p / 30));
     ind.style.transform = `translate(-50%, ${Math.round(Math.min(p, MAX) * 0.75 - 92)}px)`;
     if (withMochi()) mascot.away(true);
     ind.classList.toggle('ready', p >= LINE);
@@ -41,12 +43,12 @@ export function setupPullToRefresh({ current, refresh }) {
         const f = 1 + Math.round(k * 2);
         if (f !== shownFrame) { stopAnim(); stopAnim = sprite(cat, 'stretch', { frame: f, scale: 0.72 }); shownFrame = f; }
       }
-    } else ind.style.setProperty('--k', k);
+    } else ind.style.setProperty('--k', String(k));
   }
   function reset(animate) {
     start = null; shownFrame = 0;
     const from = view.style.transform;
-    view.style.transform = ''; ind.style.opacity = 0; ind.classList.remove('ready', 'spinning');
+    view.style.transform = ''; ind.style.opacity = '0'; ind.classList.remove('ready', 'spinning');
     if (animate && !reduced() && from) view.animate([{ transform: from }, { transform: 'none' }], { duration: 380, easing: EASE });
     stopAnim(); stopAnim = () => {};
     mascot.away(false);

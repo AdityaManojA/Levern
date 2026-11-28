@@ -45,12 +45,14 @@ export function reminderChip(q) {
 
 export function questRow(q, now = new Date()) {
   const st = dueStatus(q, now), subs = q.subtasks.length;
+  const isRescheduled = Boolean(q.timeChanged || (q.timingChanges && q.timingChanges > 2));
   const meta = [
     `<span>${esc(tierLabel(q.tier))}</span>`,
     q.due ? `<span class="${st === 'overdue' ? 'od' : ''}">${esc(dueLabel(q, now))}</span>` : '',
     // right after the date, so it sits in the same place on every card
     reminderChip(q),
     q.duration ? `<span class="tag" title="Duration">⏱ ${esc(fmtDuration(q.duration))}</span>` : '',
+    isRescheduled ? `<span class="tag od" title="Deadline changed more than twice (earns ½ EXP)">½ EXP · Rescheduled</span>` : '',
     q.repeat ? `<span class="tag">${ICON.repeat}${repeatShort(q.repeat)}</span>` : '',
     q.goal ? goalChip(q) : '',
     subs ? `<span>${q.subtasks.filter(s => s.done).length}/${subs} subtasks</span>` : '',
@@ -96,7 +98,9 @@ export function tierPicker(sel) {
 
 /* ---------- reminder picker ----------
    Relative options need a due date (they move with it and repeat with it). */
+/** @type {[string, string, number][]} */
 const REL = [['r0', 'At due time', 0], ['r15', '15 min before', 15], ['r60', '1 hour before', 60], ['r1d', '1 day before', 1440]];
+/** @type {[string, string, () => number][]} */
 const ABS = [['a10', 'In 10 min', () => Date.now() + 10 * 60000], ['a60', 'In 1 hour', () => Date.now() + 3600000],
   ['tonight', 'Tonight 8 pm', () => { const t = at(todayStr(), '20:00'); return t > Date.now() ? t : at(addDays(todayStr(), 1), '20:00'); }],
   ['tom9', 'Tomorrow 9 am', () => at(addDays(todayStr(), 1), '09:00')]];

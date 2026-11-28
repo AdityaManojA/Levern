@@ -87,3 +87,39 @@ export async function applyOps(ops, mapping, calendarId, api) {
   }
   return { mapping: next, counts };
 }
+
+// ---- two-way: changes made in Google Calendar come back to the quest ---------------------------------
+// What an event in the Levern calendar says about its quest: { title, due, time }. A timed event is read in
+// this device's own time, as questToEvent wrote it.
+export function eventToQuest(ev) {
+  const title = String(ev?.summary || '').trim();
+  if (ev?.start?.date) return { title, due: ev.start.date, time: null };
+  if (!ev?.start?.dateTime) return null;
+  const d = new Date(ev.start.dateTime);
+  if (isNaN(+d)) return null;
+  return { title, due: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, time: `${pad(d.getHours())}:${pad(d.getMinutes())}` };
+}
+// The edits to bring in: [{ id, patch }] where patch holds only what differs (title, due, time).
+//  * Only a quest that hasn't changed in Levern since the last sync is touched (its event still has the hash
+//    we sent). If both sides changed, Levern wins and the next push overwrites Google, as before.
+//  * Repeating quests are left alone: moving one occurrence in Google is not a change to the whole quest.
+//  * An event deleted in Google changes nothing here (the quest keeps its date).
+export function planPull(quests, mapping = {}, remoteEvents = [], tz = 'UTC') {
+  const byEvent = new Map((remoteEvents || []).filter(e => e && e.status !== 'cancelled').map(e => [e.id, e]));
+  const out = [];
+  for (const q of quests) {
+    const m = mapping[String(q.id)];
+    if (!m || !syncable(q) || q.repeat) continue;
+    const ev = byEvent.get(m.eventId);
+    if (!ev || ev.recurrence || ev.extendedProperties?.private?.taskflowId !== String(q.id)) continue;
+    if (eventHash(questToEvent(q, tz)) !== m.hash) continue;   // changed in Levern too: Levern wins
+    const said = eventToQuest(ev);
+    if (!said || !said.due) continue;
+    const patch = {};
+    if (said.title && said.title !== q.title) patch.title = said.title.slice(0, 200);
+    if (said.due !== q.due) patch.due = said.due;
+    if ((said.time || null) !== (q.time || null)) patch.time = said.time;
+    if (Object.keys(patch).length) out.push({ id: q.id, patch });
+  }
+  return out;
+}

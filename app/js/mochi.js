@@ -59,18 +59,25 @@ const warmed = new Map();   // url -> decode promise
 const warm = u => {
   if (!warmed.has(u)) warmed.set(u, new Promise(res => {
     const im = new Image(); im.decoding = 'async';
-    im.onload = im.onerror = () => res(); setTimeout(res, 800);
+    im.onload = im.onerror = () => res(undefined); setTimeout(res, 800);
     im.src = u;
   }));
   return warmed.get(u);
 };
+// The rest of his ~90 strips (about 8 MB) wait until the person first touches, clicks or types, so a first visit
+// isn't spent downloading tricks nobody has seen yet. One that's needed before then loads when it's played.
+const engaged = new Promise(res => {
+  if (typeof addEventListener !== 'function') return;   // tests run this outside a browser
+  const go = () => { ['pointerdown', 'keydown'].forEach(t => removeEventListener(t, go, true)); res(undefined); };
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, go, { capture: true, passive: true }));
+});
 let warmGen = 0;
 function warmAll() {
   const gen = ++warmGen;
-  const order = [...FIRST.filter(has), ...Object.keys(A).filter(n => !FIRST.includes(n))].map(n => baseUrl(n));
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1500 }) : f => setTimeout(f, 60);
-  const step = () => { if (gen !== warmGen) return; const batch = order.splice(0, 3); if (batch.length) Promise.all(batch.map(warm)).then(() => idle(step)); };
-  idle(step);
+  const run = order => { const step = () => { if (gen !== warmGen) return; const batch = order.splice(0, 3); if (batch.length) Promise.all(batch.map(warm)).then(() => idle(step)); }; idle(step); };
+  run(FIRST.filter(has).map(n => baseUrl(n)));
+  engaged.then(() => { if (gen === warmGen) run(Object.keys(A).filter(n => !FIRST.includes(n)).map(n => baseUrl(n))); });
 }
 // The other cat takes over only once his resting strip is ready, so the bar is never empty while it loads.
 let switching = 0;
@@ -93,6 +100,7 @@ const S = () => getState().settings;
 
 /* ---------- small looping sprites (onboarding, tour, empty states, toasts) ---------- */
 // el gets the animation as a background strip; returns stop()
+/** @param {any} el @param {string} name @param {{ scale?: number, loop?: any, fps?: number, pause?: number, frame?: any }} [opts] */
 export function sprite(el, name, { scale = 1, loop, fps, pause = 0, frame } = {}) {
   if (!M) useCat();
   const a = A[name]; if (!a) return () => {};
@@ -142,7 +150,15 @@ export function createMochi(env) {
   /* drawing */
   const nav = () => document.getElementById('nav');
   const sheetEl = () => document.getElementById('sheet');
-  function groundY() { return M.perch === 'sheet' ? sheetEl().getBoundingClientRect().top : nav().getBoundingClientRect().top + SINK; }
+  const isSheetOpen = () => Boolean(sheetEl() && sheetEl().classList.contains('open'));
+  function groundY() {
+    if (M.perch === 'sheet') {
+      const top = sheetEl()?.getBoundingClientRect()?.top;
+      if (top != null && top > 0) return top;
+    }
+    const navTop = nav()?.getBoundingClientRect()?.top;
+    return (navTop != null ? navTop : innerHeight - 70) + SINK;
+  }
   // Where his body centre may go. His picture (from its body centre out to its paws/tail) always stays inside
   // the screen with a small margin, and on the bar he sits a little in from the bar's ends, so he never runs off.
   const EDGE = 6, BAR_INSET = 26;
@@ -150,9 +166,13 @@ export function createMochi(env) {
     const a = A[M.anim] || A.rest;
     const left = a.ax + EDGE, right = a.w - a.ax + EDGE;   // picture room on each side of the body centre
     const vw = document.documentElement.clientWidth;
-    if (M.perch === 'sheet') { const r = sheetEl().getBoundingClientRect(); return [Math.max(left, r.right - 130), Math.min(vw - right, r.right - 70)]; }
-    const r = nav().getBoundingClientRect();
-    return [Math.max(left, r.left + BAR_INSET), Math.min(vw - right, r.right - BAR_INSET)];
+    if (M.perch === 'sheet') {
+      const r = sheetEl()?.getBoundingClientRect();
+      if (r && r.width > 0) return [Math.max(left, r.right - 130), Math.min(vw - right, r.right - 70)];
+    }
+    const r = nav()?.getBoundingClientRect();
+    if (r && r.width > 0) return [Math.max(left, r.left + BAR_INSET), Math.min(vw - right, r.right - BAR_INSET)];
+    return [left, vw - right];
   }
   const addX = () => { const a = document.querySelector('.navadd .add'); if (!a) return innerWidth / 2; const r = a.getBoundingClientRect(); return r.left + r.width / 2; };
   // Where a fixed element at (0, 0) actually is, in the same coordinates as getBoundingClientRect.
@@ -171,9 +191,10 @@ export function createMochi(env) {
   function followBar() {
     const r = M.perch === 'nav' ? nav()?.getBoundingClientRect() : null;
     if (!r || !r.width) { barWas = null; return; }
-    if (barWas && M.state !== 'drag' && (Math.abs(r.left - barWas.left) > 0.5 || Math.abs(r.width - barWas.width) > 0.5)) {
+    if (barWas && barWas.width > 0 && M.state !== 'drag' && (Math.abs(r.left - barWas.left) > 0.5 || Math.abs(r.width - barWas.width) > 0.5)) {
       const map = x => r.left + (x - barWas.left) / barWas.width * r.width;
       M.cx = map(M.cx); M.target = map(M.target);
+      if (!isFinite(M.cx)) M.cx = (r.left + r.right) / 2;
       if (M.slide) { M.slide.from = map(M.slide.from); M.slide.to = map(M.slide.to); }
     }
     barWas = { left: r.left, width: r.width };
@@ -188,13 +209,17 @@ export function createMochi(env) {
     el.style.width = a.w + 'px'; el.style.height = a.h + 'px';
     let y = groundY() - a.gy;
     const edge = animEdge(a);
-    if (M.perch === 'sheet' && edge != null) y = sheetEl().getBoundingClientRect().top - edge;
+    if (M.perch === 'sheet' && edge != null) {
+      const top = sheetEl()?.getBoundingClientRect()?.top;
+      if (top != null) y = top - edge;
+    }
     y += M.lift;
     const o = origin();
     el.style.transform = `translate(${M.cx - a.ax - o.x}px, ${y - o.y}px)`;
     flip.style.transform = mirrored(a, M.fi) ? 'scaleX(-1)' : '';
     // On the bar, anything drawn below his paws (a hanging tail, a flop) is cut off, so he never covers the tab icons and labels
-    el.style.clipPath = (M.perch === 'sheet' && edge != null) ? `inset(0 0 ${Math.max(0, a.h - edge + M.lift)}px 0)`
+    el.style.clipPath = (M.state === 'drag' || M.state === 'fall') ? ''
+      : (M.perch === 'sheet' && edge != null) ? `inset(0 0 ${Math.max(0, a.h - edge + M.lift)}px 0)`
       : (M.perch === 'nav' && !M.held && !M.lift) ? `inset(0 0 ${Math.max(0, a.h - a.gy)}px 0)` : '';
     if (M.holding && !M.hidden) {
       const cw = card.offsetWidth || 150, ch = card.offsetHeight || 40;
@@ -203,8 +228,9 @@ export function createMochi(env) {
     }
     if (Date.now() < M.bubbleUntil && !M.holding) {
       const w = bub.offsetWidth, h = bub.offsetHeight || 26, by = y + a.gy - V.sit - 44;
-      // inside the app's own column (the nav bar's width), never past the screen edge
-      const bar = nav()?.getBoundingClientRect(), L = Math.max(8, bar?.width ? bar.left : 8), R = Math.min(vw() - 8, bar?.width ? bar.right : vw() - 8);
+      // inside the app's own column (the nav bar or open sheet's width), never past the screen edge
+      const anchor = M.perch === 'sheet' ? sheetEl()?.getBoundingClientRect() : nav()?.getBoundingClientRect();
+      const L = Math.max(8, anchor?.width ? anchor.left : 8), R = Math.min(vw() - 8, anchor?.width ? anchor.right : vw() - 8);
       let bx = Math.max(L, Math.min(R - w, M.cx - w / 2));
       // never cover a red count badge (Quests tab, bell)
       for (const b of document.querySelectorAll('[data-rcount]:not([hidden])')) {
@@ -215,6 +241,7 @@ export function createMochi(env) {
     } else bub.classList.remove('show');
   }
   let ghostEl = null;
+  const removeGhost = () => { ghostEl?.remove(); ghostEl = null; };
   // A 0.1 s fade of the last frame over the next, softening a change of pose. Only for Mochi: his moves start and
   // end on his exact resting pose, so the fading copy sits right on top of him. Cookie's three-quarter art never
   // lands on one exact pose, so the copy would show as a second Cookie beside him. Never after a throw either: he
@@ -222,7 +249,7 @@ export function createMochi(env) {
   function ghost() {
     if (M.landed || M.perch === 'sheet') { M.landed = false; return; }
     if (!shown || M.sprint || catName === 'cookie') return;
-    ghostEl?.remove();
+    removeGhost();
     const g = el.cloneNode(true); g.removeAttribute('id'); g.className = 'mochi ghost'; g.removeAttribute('tabindex');
     el.after(g); ghostEl = g;
     requestAnimationFrame(() => { g.style.opacity = '0'; });
@@ -231,7 +258,7 @@ export function createMochi(env) {
   const identical = (a1, f1, a2, f2) => !!(A[a1].exact?.[f1 - 1] && A[a2].exact?.[f2 - 1]);
 
   /* playback */
-  const stop = () => { clearInterval(M.timer); M.timer = null; };
+  const stop = () => { clearInterval(M.timer); M.timer = null; removeGhost(); };
   function play(name, o = {}) {
     if (!has(name)) { console.warn(`Mochi: no animation "${name}"`); return false; }
     const a = A[name], from = o.from || 1, to = o.to || a.frames, step = to >= from ? 1 : -1;
@@ -453,7 +480,12 @@ export function createMochi(env) {
     if (M.state === 'sulk') { if (++M.sulkTaps >= M.sulkNeed) forgive(); else say('…', 800, true); return; }
     if (now < M.annoyedUntil) { say('…', 800, true); return; }
     if (M.asleep) { wakeUp('!!'); return; }
-    if (M.state === 'walk' || M.state === 'prep' || M.perch !== 'nav') return;
+    if (M.perch === 'sheet') {
+      tapVoice('mrrp', { vol: 0.85 });
+      say(['mrrp!', '*peeks*', 'hey!'][Math.floor(Math.random() * 3)], 1100);
+      return;
+    }
+    if (M.state === 'walk' || M.state === 'prep') return;
     M.clicks = M.clicks.filter(t => now - t < 6000); M.clicks.push(now);
     const n = M.clicks.length, limit = S().annoy || 5;
     if (n > limit) return getAnnoyed();
@@ -481,7 +513,9 @@ export function createMochi(env) {
   function startDrag(e) {
     clearTimeout(press.t);
     stop(); stopLook();
-    Object.assign(M, { held: false, busy: true, pending: null, slide: null, state: 'drag', asleep: false, perch: 'nav', fall: null });
+    const wasSheet = M.perch === 'sheet' || isSheetOpen();
+    Object.assign(M, { held: false, busy: true, pending: null, slide: null, state: 'drag', asleep: false, perch: wasSheet ? 'sheet' : 'nav', fall: null });
+    el.classList.add('over');
     // dangling: the long stretch frame, held by the scruff
     const [dn, df] = POSES[catName].dangle;
     play(dn, { from: df, to: df, hold: true });
@@ -509,13 +543,20 @@ export function createMochi(env) {
     // holding a reminder? paw back up
     const after = () => { if (M.holding) holdPose(true); else { goRest(); schedule(2.5, 5); } };
     M.landed = true;
+    if (isSheetOpen()) {
+      M.perch = 'sheet'; el.classList.add('over');
+      play('edge-peek', { loop: A['edge-peek'].loop });
+      return;
+    }
+    M.perch = 'nav'; el.classList.remove('over');
     if (has('land')) play('land', { then: after }); else play('startled', { from: 4, to: A.startled.frames, then: after });
   }
   el.addEventListener('pointerdown', e => {
     e.stopPropagation();
-    if (e.button > 0 || M.perch !== 'nav' || M.state === 'fall') return;
+    if (e.button > 0 || (M.perch !== 'nav' && M.perch !== 'sheet') || M.state === 'fall') return;
+    if (e.cancelable && e.pointerType === 'touch') e.preventDefault();
     try { el.setPointerCapture(e.pointerId); } catch (err) {}
-    press = { x: e.clientX, y: e.clientY, id: e.pointerId, drag: false, t: null };
+    press = { x: e.clientX, y: e.clientY, id: e.pointerId, drag: false, t: null, touch: e.pointerType === 'touch' };
     if (Date.now() < M.annoyedUntil) return;
     press.t = setTimeout(() => {
       if (!press || press.drag || M.state === 'walk' || M.state === 'prep' || M.asleep || M.holding) return;
@@ -524,18 +565,40 @@ export function createMochi(env) {
       press.t = setTimeout(endHeld, 6000);   // never loops forever
     }, 450);
   });
+  // phones: prevent default on touchstart to strictly stop native scroll and gesture cancellation
+  el.addEventListener('touchstart', e => {
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+    const t = e.touches[0];
+    if (t && !press) {
+      press = { x: t.clientX, y: t.clientY, id: t.identifier, drag: false, t: null, touch: true };
+    }
+  }, { passive: false });
+
+  function onPointerMove(clientX, clientY) {
+    if (!press) return;
+    if (!press.drag) {
+      if (Math.hypot(clientX - press.x, clientY - press.y) < DRAG_START || Date.now() < M.annoyedUntil) return;
+      startDrag({ clientX, clientY });
+    }
+    const d = M.dragTo;
+    if (!d) return;
+    const now = performance.now(), dt = Math.max(1, now - d.t) / 1000;
+    d.vx = d.vx * 0.6 + ((clientX - d.x) / dt) * 0.4; d.vy = d.vy * 0.6 + ((clientY - d.y) / dt) * 0.4;
+    d.x = clientX; d.y = clientY; d.t = now;
+  }
   document.addEventListener('pointermove', e => {
     if (!press || e.pointerId !== press.id) return;
-    if (!press.drag) {
-      if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < DRAG_START || Date.now() < M.annoyedUntil) return;
-      startDrag(e);
-    }
-    const d = M.dragTo, now = performance.now(), dt = Math.max(1, now - d.t) / 1000;
-    d.vx = d.vx * 0.6 + ((e.clientX - d.x) / dt) * 0.4; d.vy = d.vy * 0.6 + ((e.clientY - d.y) / dt) * 0.4;
-    d.x = e.clientX; d.y = e.clientY; d.t = now;
+    onPointerMove(e.clientX, e.clientY);
   });
+  document.addEventListener('touchmove', e => {
+    if (!press) return;
+    if (e.cancelable) e.preventDefault();
+    const t = e.touches[0];
+    if (t) onPointerMove(t.clientX, t.clientY);
+  }, { passive: false });
   const release = (e, cancelled) => {
-    if (!press || (e && e.pointerId !== press.id)) return;
+    if (!press || (e && e.pointerId !== undefined && e.pointerId !== press.id)) return;
     const p = press; press = null; clearTimeout(p.t);
     document.body.classList.remove('mochi-held');
     if (p.drag) { drop(); return; }
@@ -545,7 +608,15 @@ export function createMochi(env) {
   // Safari and Brave don't keep pointer capture reliably on touch, so the press follows the finger
   // on the whole page. Losing capture no longer drops him: only the finger lifting does.
   document.addEventListener('pointerup', e => release(e, false));
-  document.addEventListener('pointercancel', e => release(e, true));
+  document.addEventListener('touchend', e => {
+    if (press) release(null, false);
+  });
+  document.addEventListener('pointercancel', e => {
+    // On mobile / Android, pointercancel often fires when touch slop or gesture arbitration triggers.
+    // If touch is active, do not abort; let touchmove/touchend continue to track the drag cleanly.
+    if (press && press.touch) return;
+    release(e, true);
+  });
   // phones: no long-press callout, context menu or native image drag fighting the pickup
   el.addEventListener('contextmenu', e => e.preventDefault());
   el.addEventListener('dragstart', e => e.preventDefault());
@@ -642,7 +713,7 @@ export function createMochi(env) {
   }
   // window resized or zoomed: keep him on the bar, and redraw straight away (pinch zoom fires no resize)
   // the bar and the sheet are still moving when the resize event fires, so clamp again once they settle
-  const refit = () => { followBar(); const [a, b] = bounds(); M.cx = Math.max(a, Math.min(b, M.cx)); render(); };
+  const refit = () => { followBar(); const [a, b] = bounds(); M.cx = Math.max(a, Math.min(b, M.cx)); if (M.target) M.target = Math.max(a, Math.min(b, M.target)); render(); };
   const refitSettled = () => { refit(); requestAnimationFrame(refit); setTimeout(refit, 120); setTimeout(refit, 450); setTimeout(refit, 900); };
   addEventListener('resize', refitSettled);
   window.visualViewport?.addEventListener('resize', refitSettled);
@@ -652,7 +723,7 @@ export function createMochi(env) {
   const busyMoving = () => M.state === 'walk' || M.state === 'prep' || M.state === 'drag' || M.state === 'fall';
   const api = {
     el, say,
-    setVisible(on) { M.hidden = !on; el.hidden = !on; bub.hidden = !on; if (!on) card.hidden = true; else if (M.holding) card.hidden = false; if (on) { const [a, b] = bounds(); M.cx = Math.max(a, Math.min(b, M.cx)); goRest(); } },
+    setVisible(on) { M.hidden = !on; el.hidden = !on; bub.hidden = !on; if (!on) { card.hidden = true; removeGhost(); } else if (M.holding) card.hidden = false; if (on) { const [a, b] = bounds(); M.cx = Math.max(a, Math.min(b, M.cx)); goRest(); } },
     enterPage(page) {
       M.lastActive = Date.now();
       if (Date.now() < M.annoyedUntil || M.held || M.perch !== 'nav' || busyMoving() || M.hidden || env.paused() || M.holding) return;
@@ -746,11 +817,11 @@ export function createMochi(env) {
     rect: () => el.getBoundingClientRect(),
     raise(on) { el.classList.toggle('raised', on); bub.classList.toggle('raised', on); },
     // pull to refresh borrows him as its indicator; the one on the bar steps out meanwhile
-    away(on) { el.style.visibility = on ? 'hidden' : ''; card.style.visibility = on ? 'hidden' : ''; if (on) bub.classList.remove('show'); },
+    away(on) { el.style.visibility = on ? 'hidden' : ''; card.style.visibility = on ? 'hidden' : ''; if (on) { bub.classList.remove('show'); removeGhost(); } },
     settingsChanged() {
       // the other cat: once his resting strip is ready he takes over from his resting pose, with his own animations
       switchCat(() => {
-        stop(); stopLook(); rebuildPools(); warmAll();
+        stop(); stopLook(); rebuildPools(); warmAll(); removeGhost();
         Object.assign(M, { anim: 'rest', fi: 1, busy: false, asleep: false, melted: false, held: false, pending: null, slide: null, state: M.holding ? 'hold' : 'idle' });
         el.setAttribute('aria-label', `${catLabel()} the cat. Tap to boop.`);
         shown = '';

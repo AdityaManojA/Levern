@@ -12,6 +12,7 @@ export const todayStr = (now = new Date(Date.now())) => toStr(now);
 
 // Indian Standard Time (IST, UTC+05:30) helpers for daily EXP cap, fair play, and midnight reset
 export const IST_OFFSET_MS = 5.5 * 3600000;
+/** @param {Date | number} [date] */
 export function toStrIST(date = new Date()) {
   const ms = typeof date === 'number' ? date : (date instanceof Date ? date.getTime() : Date.now());
   const d = new Date(ms + IST_OFFSET_MS);
@@ -20,6 +21,7 @@ export function toStrIST(date = new Date()) {
 export const todayStrIST = (now = new Date()) => toStrIST(now);
 
 // Next 12:00 AM IST (midnight) timestamp in ms
+/** @param {Date | number} [now] */
 export function nextMidnightIST(now = new Date()) {
   const ms = typeof now === 'number' ? now : (now instanceof Date ? now.getTime() : Date.now());
   const todayIST = toStrIST(ms);
@@ -56,10 +58,10 @@ export function minutesUntil(hhmm, now = new Date()) {
   const [h, m] = hhmm.split(':').map(Number), end = new Date(now);
   end.setHours(h, m, 0, 0);
   if (end <= now) end.setDate(end.getDate() + 1);
-  return (end - now) / 60000;
+  return (+end - +now) / 60000;
 }
 // whole days from a to b (b - a)
-export const diffDays = (a, b) => Math.round((fromStr(b) - fromStr(a)) / DAY_MS);
+export const diffDays = (a, b) => Math.round((+fromStr(b) - +fromStr(a)) / DAY_MS);
 export const weekday = s => fromStr(s).getDay();
 // Monday-based week start
 export function startOfWeek(s) { const wd = weekday(s); return addDays(s, wd === 0 ? -6 : 1 - wd); }

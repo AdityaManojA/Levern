@@ -78,7 +78,7 @@ function card() {
 }
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const frame = () => new Promise(r => requestAnimationFrame(() => r()));
+const frame = () => new Promise(r => requestAnimationFrame(() => r(undefined)));
 // resolves once the element has stopped moving (scrolling, page fade, sheet sliding) for a few frames
 async function settle(target, max = 1200) {
   const t0 = performance.now(); let last = '', still = 0;

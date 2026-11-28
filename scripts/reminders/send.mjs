@@ -5,13 +5,15 @@
 //
 // Reads quests and settings from the same encoded chunks the app saves (see app/js/cloud.js), so it needs
 // a service account. Needs these environment variables:
-//   FIREBASE_SERVICE_ACCOUNT  the service account JSON (a GitHub secret)
+//   FIREBASE_SERVICE_ACCOUNT  the service account JSON (a GitHub secret), while the data is in Firestore
+//   SUPABASE_URL, SUPABASE_SERVICE_KEY  once the data is in Supabase (supa-store.mjs); these take over when set
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT  (GitHub secrets / variables)
 import { inflateRawSync } from 'node:zlib';
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import webpush from 'web-push';
 import { usesAlerts, alertsOf, alertLabel } from '../../app/js/alerts.js';
+import { supabaseConfigured, supabaseStore } from './supa-store.mjs';
 
 const WINDOW_MIN = 5;                        // the job runs every 5 minutes
 // GitHub often runs scheduled jobs late, so a quest reminder is still sent up to an hour after its moment.
@@ -158,46 +160,77 @@ export function decodeDoc(parts, z) {
 
 // ---- the job ---------------------------------------------------------------------------------------
 
-async function main() {
-  const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || 'null');
-  if (!sa) throw new Error('FIREBASE_SERVICE_ACCOUNT is not set');
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:taskflow@example.com', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
-  initializeApp({ credential: cert(sa) });
-  const db = getFirestore();
-  const now = Date.now();
-  let sent = 0, skipped = 0, failed = 0;
+// Where the job reads people's data from. Both stores offer the same four calls:
+//   people()            [{ uid, sub }]: everyone with a push address
+//   load(uid)           { doc, tz }: their Levern data and time zone
+//   sent(uid)           the keys already sent to them
+//   saveSent(uid, keys) remember what was sent;  dropSub(uid): forget an address that no longer works
+function firestoreStore(db) {
+  const refs = new Map();
+  const user = uid => db.collection('taskflowUsers').doc(uid);
+  return {
+    async people() {
+      const subs = await db.collectionGroup('push').get(), out = [];
+      for (const snap of subs.docs) {
+        if (snap.id !== 'sub') continue;
+        const uid = snap.ref.parent.parent.id;
+        refs.set(uid, snap.ref);
+        out.push({ uid, sub: snap.data() });
+      }
+      return out;
+    },
+    async load(uid) {
+      const metaSnap = await user(uid).get();
+      const md = metaSnap.exists ? metaSnap.data() : {};
+      const chunks = await Promise.all(Array.from({ length: md.chunks || 0 }, (_, i) => user(uid).collection('chunks').doc(String(i)).get()));
+      return { doc: decodeDoc(chunks.map(c => (c.exists ? c.get('b') : Buffer.alloc(0))), md.z) || {}, tz: md.tz || 'UTC' };
+    },
+    async sent(uid) { return ((await user(uid).collection('push').doc('state').get()).data() || {}).sent || []; },
+    saveSent: (uid, keys) => user(uid).collection('push').doc('state').set({ sent: keys, updatedAt: FieldValue.serverTimestamp() }, { merge: true }),
+    dropSub: uid => refs.get(uid)?.delete(),
+  };
+}
 
-  const subs = await db.collectionGroup('push').get();
-  for (const snap of subs.docs) {
-    if (snap.id !== 'sub') continue;
-    const uid = snap.ref.parent.parent.id;
-    const sub = snap.data();
+// One run. send(sub, payload) delivers one notification (web push, or a stand-in in the tests).
+export async function runJob(store, { now = Date.now(), send }) {
+  let sent = 0, skipped = 0, failed = 0;
+  for (const { uid, sub } of await store.people()) {
     if (!sub?.endpoint) continue;
     try {
-      const metaSnap = await db.collection('taskflowUsers').doc(uid).get();
-      const md = metaSnap.exists ? metaSnap.data() : {};
-      const chunks = await Promise.all(Array.from({ length: md.chunks || 0 }, (_, i) => db.collection('taskflowUsers').doc(uid).collection('chunks').doc(String(i)).get()));
-      const doc = decodeDoc(chunks.map(c => (c.exists ? c.get('b') : Buffer.alloc(0))), md.z) || {};
-      const stateRef = db.collection('taskflowUsers').doc(uid).collection('push').doc('state');
-      const state = (await stateRef.get()).data() || {};
-      const seen = new Set(state.sent || []);
-
-      const items = dueNow({ quests: doc.quests || [], settings: doc.settings || {}, tz: md.tz || 'UTC', now })
+      const { doc, tz } = await store.load(uid);
+      const seen = new Set(await store.sent(uid));
+      const items = dueNow({ quests: doc.quests || [], settings: doc.settings || {}, tz, now })
         .filter(m => !seen.has(m.key));
       skipped += items.length === 0 ? 1 : 0;
       for (const m of items) {
         try {
-          await webpush.sendNotification(sub, JSON.stringify({ title: m.title, body: m.body, url: m.url, tag: m.key.split('-')[0] }), { TTL: 3600 });
+          await send(sub, { title: m.title, body: m.body, url: m.url, tag: m.key.split('-')[0] });
           seen.add(m.key); sent++;
         } catch (e) {
-          if (e.statusCode === 404 || e.statusCode === 410) { await snap.ref.delete(); console.log('removed a subscription that is no longer valid'); break; }
+          if (e.statusCode === 404 || e.statusCode === 410) { await store.dropSub(uid); console.log('removed a subscription that is no longer valid'); break; }
           failed++; console.warn('send failed', e.statusCode || e.message);
         }
       }
-      if (items.length) await stateRef.set({ sent: [...seen].slice(-KEEP), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+      if (items.length) await store.saveSent(uid, [...seen].slice(-KEEP));
     } catch (e) { failed++; console.warn('person skipped:', e.message); }
   }
-  console.log(JSON.stringify({ at: new Date(now).toISOString(), sent, failed, peopleWithNothingDue: skipped }));
+  return { sent, failed, peopleWithNothingDue: skipped };
+}
+
+async function main() {
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:taskflow@example.com', process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
+  const now = Date.now();
+  // once the data has moved to Supabase (SUPABASE_URL and SUPABASE_SERVICE_KEY set), read it from there
+  let store, from = 'firestore';
+  if (supabaseConfigured()) { store = await supabaseStore(); from = 'supabase'; }
+  else {
+    const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || 'null');
+    if (!sa) throw new Error('FIREBASE_SERVICE_ACCOUNT is not set');
+    initializeApp({ credential: cert(sa) });
+    store = firestoreStore(getFirestore());
+  }
+  const out = await runJob(store, { now, send: (sub, payload) => webpush.sendNotification(sub, JSON.stringify(payload), { TTL: 3600 }) });
+  console.log(JSON.stringify({ at: new Date(now).toISOString(), from, ...out }));
 }
 
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('send.mjs')) {

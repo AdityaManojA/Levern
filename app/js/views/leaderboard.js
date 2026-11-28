@@ -15,6 +15,7 @@ import { mascot } from '../mascot.js';
 import { rankChip, ogChip, auraOf, auraName, auraSpark } from './common.js';
 import * as profile from '../profile.js';
 import { confirmBox } from '../ui.js';
+import { available as socialOn } from '../social.js';
 
 let all = null, top3 = {}, rows = null, loading = false, failed = false, asked = false, mode = 'season', editing = false;
 const PAGE = 15;
@@ -43,7 +44,26 @@ function announce() {
   }
 }
 // called by the app each time the board is opened
-export function mount() { visit += 1; announce(); }
+export function mount() {
+  visit += 1;
+  const signed = !!account.user();
+  if (rows && all && signed) {
+    const mine = mode === 'season' ? board.mySeasonExp() : board.myExp();
+    const myDoc = all.find(r => r.me);
+    if (myDoc && ((mode === 'season' && myDoc.seasonExp !== mine) || (mode === 'legacy' && myDoc.exp !== mine))) {
+      myDoc.seasonExp = board.mySeasonExp();
+      myDoc.exp = board.myExp();
+      myDoc.season = seasonOf();
+      rows = board.standings(all, mode);
+      swap(render());
+    }
+  }
+  if (signed) {
+    load();
+  } else {
+    announce();
+  }
+}
 
 // a refresh keeps the board on screen (only the Refresh button shows it's working) and swaps the new numbers in
 // without the rise-in; the first load shows a skeleton of the board
@@ -117,6 +137,20 @@ function pastSeasons() {
 
 export function render() {
   const on = board.isOn(), signed = !!account.user(), mine = mode === 'season' ? board.mySeasonExp() : board.myExp();
+  if (rows && signed) {
+    const meRow = rows.find(r => r.me);
+    if (meRow && meRow.exp !== mine) {
+      meRow.exp = mine;
+      if (all) {
+        const myDoc = all.find(r => r.me);
+        if (myDoc) {
+          myDoc.seasonExp = board.mySeasonExp();
+          myDoc.exp = board.myExp();
+          myDoc.season = seasonOf();
+        }
+      }
+    }
+  }
   if (!asked && signed && rows === null && !loading && !failed) { asked = true; setTimeout(load, 0); }
   const list = rows || [];
   const emptySeason = `<div class="card lb-note"><b>Nobody on the board yet</b><p class="small">${mode === 'season' ? 'A new season just started. Earn some EXP and be the first.' : `Turn on "Show me on the board" in Settings above and you'll be the first.`}</p></div>`;
@@ -132,7 +166,7 @@ export function render() {
   const html = `
     <div class="h-sub">Who's on top</div>
     <h1 class="h-title">Leaderboard</h1>
-    <a class="lb-back" href="#/home">‹ Home</a>
+    <a class="lb-back" href="#/home">‹ Home</a>${socialOn() ? '<a class="lb-back lb-friends" href="#/friends">Friends &amp; guilds ›</a>' : ''}
     <details class="card lb-settings" ${settingsOpen ? 'open' : ''} style="margin-bottom:10px">
       <summary><b>Settings</b><span class="small">${signed ? (on ? `On the board as ${esc(board.myBoardName())}` : 'Not on the board') : 'Sign in first'}</span></summary>
       <div class="srow"><div class="l"><b>Make my profile public</b><small>${signed ? (profile.isPublic() ? 'Anyone signed in can open your profile' : 'Off. Others only see your board name and rank') : 'Sign in first'}</small></div>

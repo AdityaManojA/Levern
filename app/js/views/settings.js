@@ -1,4 +1,7 @@
-import { getState, setSetting, exportData, importData, clearCompleted, resetAll, tidyHistory, TIER_COLORS } from '../store.js';
+import { PLUS } from '../../config.js';
+import { available as plusOn, isPlus } from '../plus.js';
+import { getState, setSetting, exportData, importData, clearCompleted, resetAll, tidyHistory, TIER_COLORS, addQuest } from '../store.js';
+import { importQuests, KIND_LABEL } from '../importers.js';
 import { summary } from '../stats.js';
 import { permission, requestPermission, supported, show } from '../notify.js';
 import { canInstall, install, isInstalled } from '../install.js';
@@ -19,6 +22,7 @@ import { rankChip } from './common.js';
 import { buildICS } from '../ics.js';
 import * as account from '../account.js';
 import * as cloud from '../cloud.js';
+import * as apitokens from '../apitokens.js';
 import * as nudges from '../nudges.js';
 import { notifyCard } from '../notifyhelp.js';
 import { debugOn, setDebug, logCount, clearLog, reportText, dlog } from '../debuglog.js';
@@ -30,7 +34,7 @@ const debugRows = () => {
   return `<div class="sec">Debugging</div>
     <div class="card">
       <div class="srow"><div class="l"><b>Record diagnostic logs</b><small>Notes what sign-in, sync and notifications do on this device. No quest names, emails or tokens. Turn on when you're asked to send a log.</small></div><button class="tog" role="switch" aria-checked="${on}" aria-label="Record diagnostic logs" data-act="dbg-toggle"></button></div>
-      ${on ? `<div class="srow"><div class="l"><b>${logCount()} entries</b><small>Copy the log and send it back</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="mini" data-act="dbg-copy">Copy log</button><button class="mini" data-act="dbg-show">${logShown ? 'Hide' : 'Show'} log</button></div></div>
+      ${on ? `<div class="srow srow-dbg-actions"><div class="l"><b>${logCount()} entries</b><small>Copy the log and send it back</small></div><div class="mini-pair"><button class="mini" data-act="dbg-copy">Copy log</button><button class="mini" data-act="dbg-show">${logShown ? 'Hide' : 'Show'} log</button></div></div>
       <div class="srow"><div class="l"><b>Test notification</b><small>Shows one notification now, to check this device</small></div><button class="mini" data-act="dbg-test">Send test</button></div>
       <div class="srow"><div class="l"><b>Clear log</b><small>Starts a fresh log</small></div><button class="mini" data-act="dbg-clear">Clear</button></div>
       ${logShown ? `<textarea class="field" readonly rows="12" style="width:100%;font:12px/1.4 ui-monospace,monospace" aria-label="Diagnostic log">${esc(lastReport)}</textarea>` : ''}` : ''}
@@ -212,6 +216,7 @@ export function render() {
     </div>
     <div class="sec">Calendars</div>
     <div class="card">${calendarRows()}</div>
+    ${claudeRows()}
 
     <div class="sec">Focus timer</div>
     <div class="card">
@@ -228,7 +233,15 @@ export function render() {
     <div class="sec">Sound and voice</div>
     <div class="card">
       <div class="srow"><div class="l"><b>Sound effects</b><small>Taps, ticks, reminders and the cat. Starts off if your device asks for reduced motion.</small></div>${tog('sound', s.sound, 'Sound effects')}</div>
-      <div class="srow"><div class="l"><b>Try them</b></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="mini" data-act="hear" data-s="tick">Tick</button><button class="mini" data-act="hear" data-s="chime">Reminder</button><button class="mini" data-act="hear" data-s="mrrp">Mochi</button><button class="mini" data-act="hear" data-s="mrrp" data-rate="${CAT_VOICE.cookie}">Cookie</button></div></div>
+      <div class="srow srow-sounds">
+        <div class="l"><b>Try sounds</b><small>Preview taps, reminders and cat meows</small></div>
+        <div class="sound-btns">
+          <button type="button" class="mini" data-act="hear" data-s="tick">Tick</button>
+          <button type="button" class="mini" data-act="hear" data-s="chime">Reminder</button>
+          <button type="button" class="mini" data-act="hear" data-s="mrrp">Mochi</button>
+          <button type="button" class="mini" data-act="hear" data-s="mrrp" data-rate="${CAT_VOICE.cookie}">Cookie</button>
+        </div>
+      </div>
       <div class="srow"><div class="l"><b>Voice input</b><small>Mic button when adding a quest</small></div>${tog('voice', s.voice, 'Voice input')}</div>
       <div class="srow"><div class="l"><b>Volume</b></div><input type="range" min="0" max="1" step="0.05" value="${s.volume}" data-change="volume" aria-label="Volume"></div>
     </div>
@@ -256,6 +269,10 @@ export function render() {
         <label class="mini" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">Import<input type="file" accept="application/json,.json" data-change="import" hidden></label>
       </div>
       <div class="srow">
+        <div class="l"><b>Import from another app</b><small>A Todoist or Notion export (CSV), a spreadsheet, or a list with one task per line. Added to your quests; nothing is replaced</small></div>
+        <label class="mini" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">Choose file<input type="file" accept=".csv,.txt,.md,text/csv,text/plain" data-change="import-quests" hidden></label>
+      </div>
+      <div class="srow">
         <div class="l"><b>Clear done quests</b><small>Remove finished quests to keep your active list clean</small></div>
         <button class="mini" data-act="clear-done">Clear</button>
       </div>
@@ -277,11 +294,85 @@ export function render() {
     ${debugRows()}
     ${account.user() ? `<button class="btn block signout" data-act="acct-out" style="margin-top:22px">Sign out</button>
     <p class="small" style="text-align:center;margin-top:8px">Signed in as ${esc(account.user().email || account.user().name)}</p>` : ''}
+    ${plusOn() ? `<div class="sec">${esc(PLUS.name)}</div><div class="card"><div class="srow" style="border-top:none"><div class="l"><b>${isPlus() ? 'Plus is on' : esc(PLUS.name)}</b><small>${isPlus() ? 'Thank you for supporting Levern' : esc(PLUS.price || 'Support Levern')}</small></div><a class="mini" href="#/plus">${isPlus() ? 'Manage' : 'See'}</a></div></div>` : ''}
     <div class="sec">What's new</div>
     <div class="card">
       <div class="srow"><div class="l"><b>Updates</b><small>Version ${esc(APP_VERSION)} · ${esc(CHANGELOG[0].title)}</small></div><a class="mini" href="#/whatsnew">See all</a></div>
     </div>
     <p class="small" style="text-align:center;margin:16px 0">Levern web ${esc(APP_VERSION)}</p>`;
+}
+
+// Connect to Claude: personal API tokens for the Levern MCP server (apitokens.js, mcp/). Hidden until MCP_URL is set.
+// tokensState: 'idle' (not asked yet), 'loading', 'failed'. Loads once on its own; after a failure (offline, signed
+// out mid-way) it waits for the Retry button, so a failed load can never re-render the page in a loop.
+let tokensState = 'idle';
+function loadTokens() {
+  tokensState = 'loading';
+  // redraw only while Settings is still the screen being shown (as main.js does for calendar changes)
+  apitokens.list().then(() => { tokensState = 'idle'; }, () => { tokensState = 'failed'; })
+    .finally(() => { if (/^#\/settings/.test(globalThis.location?.hash || '')) rerender(); });
+}
+function claudeRows() {
+  if (!apitokens.available()) return '';
+  const list = apitokens.cached();
+  if (!list && tokensState === 'idle') loadTokens();
+  const when = ms => (ms ? fmtStamp(ms) : 'never');
+  const rows = (list || []).map(t => `<div class="srow"><div class="l"><b>${esc(t.name || 'Claude')}</b><small>${t.scope === 'read' ? 'Read only' : 'Read and change'} · made ${esc(when(t.createdAt))} · last used ${esc(when(t.lastUsedAt))}</small></div><button class="mini danger-mini" data-act="mcp-revoke" data-id="${esc(t.id)}">Revoke</button></div>`).join('');
+  return `<div class="sec">Connect to Claude</div>
+    <div class="card">
+      <div class="srow" style="border-top:none"><div class="l"><b>Claude</b><small>Let Claude see your quests, give you a daily brief and add or tick off quests when you ask. Each connection gets its own key that you can revoke here.</small></div><button class="mini" data-act="mcp-new">Connect…</button></div>
+      ${list ? rows : tokensState === 'failed'
+        ? '<div class="srow"><div class="l"><small>Couldn\'t load your connections. Check that you\'re online.</small></div><button class="mini" data-act="mcp-retry">Retry</button></div>'
+        : '<div class="srow"><div class="l"><small>Loading your connections…</small></div></div>'}
+    </div>`;
+}
+function claudeDialog() {
+  const d = document.getElementById('dialog');
+  if (!d) return;
+  d.innerHTML = `<form method="dialog" style="padding:4px">
+    <h3 style="margin-top:0">Connect Claude</h3>
+    <p class="small">Makes a private key for one Claude connection. Anyone with the key can see your quests, so keep it to yourself.</p>
+    <div style="margin:14px 0"><input class="field" name="keyname" maxlength="40" value="Claude" style="width:100%" autocomplete="off" aria-label="Name for this connection"></div>
+    <div class="seg" role="radiogroup" aria-label="What Claude can do">
+      <button type="button" class="on" aria-checked="true" role="radio" data-scope="write">Read and change</button>
+      <button type="button" aria-checked="false" role="radio" data-scope="read">Read only</button>
+    </div>
+    <div class="row-btns" style="margin-top:16px"><button value="cancel" class="btn ghost">Cancel</button><button value="make" class="btn dark">Make key</button></div>
+  </form>`;
+  let scope = 'write';
+  d.querySelectorAll('[data-scope]').forEach(b => b.addEventListener('click', () => {
+    scope = /** @type {HTMLElement} */ (b).dataset.scope;
+    d.querySelectorAll('[data-scope]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+  }));
+  const f = d.querySelector('form');
+  d.onclose = async () => {
+    if (d.returnValue !== 'make') return;
+    try { showKey(await apitokens.create(/** @type {HTMLInputElement} */ (f.elements.namedItem('keyname')).value, scope)); } catch (e) { toast(e.message || "Couldn't make the key. Try again."); }
+    rerender();
+  };
+  d.returnValue = '';
+  d.showModal();
+}
+// shown once: the address for claude.ai and the command for Claude Code
+function showKey({ token, url, endpoint }) {
+  const d = document.getElementById('dialog');
+  if (!d) return;
+  const cmd = `claude mcp add --transport http levern ${endpoint} --header "Authorization: Bearer ${token}"`;
+  const box = (label, text, id) => `<p class="small" style="margin:12px 0 4px"><b>${label}</b></p><div style="display:flex;gap:8px;align-items:flex-start"><code style="flex:1;word-break:break-all;font-size:12px;user-select:all">${esc(text)}</code><button type="button" class="mini" data-copy="${id}">Copy</button></div>`;
+  d.innerHTML = `<form method="dialog" style="padding:4px">
+    <h3 style="margin-top:0">Your Claude key</h3>
+    <p class="small">This is shown only once. If you lose it, revoke it and make a new one.</p>
+    ${box('Claude app or claude.ai: Settings › Connectors › Add custom connector, paste this address', url, 'url')}
+    ${box('Claude Code: run this in a terminal', cmd, 'cmd')}
+    <div class="row-btns" style="margin-top:16px"><button value="ok" class="btn dark">Done</button></div>
+  </form>`;
+  const texts = { url, cmd };
+  d.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(texts[/** @type {HTMLElement} */ (b).dataset.copy]); toast('Copied'); } catch (e) { toast('Select the text and copy it'); }
+  }));
+  d.onclose = null;
+  d.returnValue = '';
+  d.showModal();
 }
 
 function calendarRows() {
@@ -305,6 +396,7 @@ function calendarRows() {
   }
   return `
     <div class="srow"><div class="l"><b>Google Calendar</b><small>${gText}</small></div>${gRight}</div>
+    ${g.connected ? `<div class="srow"><div class="l"><b>Two-way sync</b><small>${cal.twoWay() ? 'Moving or renaming a quest in the Levern calendar changes it here' : 'Off. Changes made in Google Calendar are overwritten'}</small></div><button class="tog" role="switch" aria-checked="${cal.twoWay()}" aria-label="Two-way sync with Google Calendar" data-act="gtwoway"></button></div>` : ''}
     ${g.connected ? '<div class="srow" style="padding-top:0;border-top:none"><div class="l"></div><button class="link" data-act="gdisconnect">Disconnect</button></div>' : ''}
     <div class="srow"><div class="l"><b>Apple Calendar</b><small>${feed === false
       ? 'A live link for your iPhone or Mac needs a server, which isn\'t on yet. For now, download a calendar file and open it to add your quests.'
@@ -327,6 +419,13 @@ function accountRow() {
 
 export const actions = {
   'change-name': () => nameDialog(),
+  'mcp-new': () => claudeDialog(),
+  'mcp-retry': () => { loadTokens(); rerender(); },
+  'mcp-revoke': async el => {
+    if (!await confirmBox('Revoke this key? Claude stops being able to reach your quests with it straight away.', 'Revoke')) return;
+    try { await apitokens.revoke(el.dataset.id); toast('Key revoked'); } catch (e) { toast("Couldn't revoke it. Try again."); }
+    rerender();
+  },
   'acct-delete': () => deleteFlow(),
   'acct-in': async el => {
     el.disabled = true; el.textContent = 'Signing in…';
@@ -342,8 +441,9 @@ export const actions = {
     }
     toast('Signed out');
   },
+  gtwoway: async () => { cal.setTwoWay(!cal.twoWay()); toast(cal.twoWay() ? 'Two-way sync is on' : 'Two-way sync is off'); if (cal.twoWay()) { try { await cal.syncGoogle(); } catch (e) { toast(e.message); } } rerender(); },
   gconnect: async () => { try { await cal.connectGoogle(); toast('Google Calendar connected', 'good'); } catch (e) { toast(e.message); } rerender(); },
-  gsync: async () => { try { const c = await cal.syncGoogle(); if (c) toast(`Synced: ${c.inserted} added, ${c.updated} updated, ${c.deleted} removed`); } catch (e) { toast(e.message); } rerender(); },
+  gsync: async () => { try { const c = await cal.syncGoogle(); if (c) toast(`Synced: ${c.inserted} added, ${c.updated} updated, ${c.deleted} removed${c.pulled ? `, ${c.pulled} changed from Google` : ''}`); } catch (e) { toast(e.message); } rerender(); },
   gdisconnect: async () => { if (await confirmBox('Stop syncing with Google Calendar? The Levern calendar stays in your Google account.', 'Disconnect')) { try { await cal.disconnectGoogle(); toast('Disconnected'); } catch (e) { toast(e.message); } rerender(); } },
   'copy-feed': async () => { try { await navigator.clipboard.writeText(cal.feedUrl()); toast('Link copied'); } catch (e) { toast(cal.feedUrl()); } },
   'ics-download': () => { download('levern.ics', buildICS(getState().quests), 'text/calendar'); toast('Calendar file saved'); },
@@ -425,6 +525,18 @@ export function onChange(el) {
     if (prev) prev.outerHTML = renderThemePreview(val);
   }
   if (el.dataset.change === 'volume') { setSetting('volume', +el.value, { quiet: true }); play('click'); }
+  if (el.dataset.change === 'import-quests') {
+    const f = el.files[0]; if (!f) return;
+    if (f.size > 5000000) { toast('That file is too large to import.'); el.value = ''; return; }
+    f.text().then(async txt => {
+      const { kind, quests, skipped } = importQuests(txt, { existing: getState().quests });
+      el.value = '';
+      if (!quests.length) { toast(skipped ? 'Everything in that file is already in Levern.' : 'No tasks were found in that file.'); return; }
+      if (!(await confirmBox(`Add ${quests.length} quest${quests.length === 1 ? '' : 's'} from this ${KIND_LABEL[kind]}?${skipped ? ` ${skipped} already here or over the limit will be skipped.` : ''}`, 'Add'))) return;
+      quests.forEach(q => addQuest(q));
+      toast(`${quests.length} quest${quests.length === 1 ? '' : 's'} added`, 'good');
+    }).catch(() => toast("That file couldn't be read."));
+  }
   if (el.dataset.change === 'import') {
     const f = el.files[0]; if (!f) return;
     f.text().then(async txt => {
@@ -436,7 +548,7 @@ export function onChange(el) {
 export function onInput(el) {
   if (el.dataset.input === 'tier') { const n = getState().settings.tierNames.slice(); n[+el.dataset.i] = el.value.trim() || `P${+el.dataset.i + 1}`; setSetting('tierNames', n, { quiet: true }); }
 }
-function rerender() { swap(render({})); }
+function rerender() { swap(render()); }
 export { show, supported };
 
 function nameDialog() {

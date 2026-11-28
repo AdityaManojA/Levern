@@ -62,4 +62,4 @@ export const actions = {
   range: el => { range = +el.dataset.n; rerender(); },
   'hist-all': () => { showAll = true; rerender(); },
 };
-function rerender() { swap(render({})); }
+function rerender() { swap(render()); }

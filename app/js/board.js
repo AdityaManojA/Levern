@@ -16,9 +16,11 @@ import * as account from './account.js';
 import { getState, onSave, setSetting } from './store.js';
 import { summary, seasonExp, seasonOf } from './stats.js';
 import { shownName, isClean, tidyName } from './namefilter.js';
-import { FIRESTORE_COLLECTIONS } from './constants.js';
+import { remote, onSupabase } from './remote.js';
+import { fn } from './supa.js';
+import { BOARD_SERVER_EXP } from '../config.js';
+import { carryPast } from './boardserver.js';
 
-const COL = FIRESTORE_COLLECTIONS.BOARD;
 export const BUCKET = 60, REFILL = 60, START_CAP = 3000, START_SEASON_CAP = 420;
 export const isOn = () => !!getState().settings.board;
 export const myExp = () => { const st = getState(); return summary(st.history, st.sessions, st.settings.target, new Date(), st.quests).exp; };
@@ -54,19 +56,8 @@ export function waitForRoom(o, want, bank) {
   return Math.min(3600000, Math.max(30000, Math.ceil(ms)));
 }
 
-// the past scores to write: as they are, plus the season just finished when the entry moves on to a new one
-export function carryPast(o, season) {
-  const past = { ...(o?.past || {}) };
-  if (o && o.season && o.season !== season && past[o.season] === undefined) past[o.season] = o.seasonExp || 0;
-  return past;
-}
-
-async function current(F, ref) {
-  const snap = await F.getDoc(ref);
-  if (!snap.exists()) return null;
-  const d = snap.data();
-  return { name: d.name || '', exp: d.exp || 0, season: d.season || 0, seasonExp: d.seasonExp || 0, bank: d.bank || 0, updatedMs: d.updated?.toMillis?.() ?? 0, hidden: !!d.hidden, past: d.past || {} };
-}
+// (carryPast, the past scores to write when an entry moves to a new season, lives in boardserver.js: the server uses it too)
+export { carryPast };
 
 // write (or refresh) my entry, only when something on it changed
 export async function publish() {
@@ -76,14 +67,14 @@ export async function publish() {
   const name = myBoardName(), want = { exp: myExp(), season: seasonOf(), seasonExp: mySeasonExp() };
   const sig = [name, want.exp, want.season, want.seasonExp].join('|');
   if (sig === lastSent) return true;
-  const { db, F } = await account.database();
-  const ref = F.doc(db, COL, fu.uid);
-  const o = await current(F, ref), got = allowed(o, want), past = carryPast(o, want.season);
+  const db = remote();
+  const o = await db.boardGet(fu.uid), got = allowed(o, want), past = carryPast(o, want.season);
   clearTimeout(catchUpT);
   const done = got.exp === want.exp && got.seasonExp === want.seasonExp;
   // nothing new can go up yet: leave the entry alone (writing would restart the bucket's refill clock and lose it)
   const same = o && !o.hidden && o.name === name && o.season === want.season && o.exp === got.exp && o.seasonExp === got.seasonExp && JSON.stringify(o.past) === JSON.stringify(past);
-  if (!same) await F.setDoc(ref, { name, exp: got.exp, season: want.season, seasonExp: got.seasonExp, bank: got.bank, hidden: false, updated: F.serverTimestamp(), ...(Object.keys(past).length ? { past } : {}) });
+  if (!same) await db.boardSet(fu.uid, { name, exp: got.exp, season: want.season, seasonExp: got.seasonExp, bank: got.bank, hidden: false, past }, !!o);
+  if (serverExp()) return serverSync(sig);
   // all of it went up: done until something changes. Otherwise send the rest as soon as the bucket has room for it.
   if (done) lastSent = sig;
   else { lastSent = ''; catchUpT = setTimeout(publishSoon, waitForRoom(same ? o : { ...got, updatedMs: Date.now() }, want, same ? o.bank : got.bank)); }
@@ -94,13 +85,25 @@ export async function publish() {
 export async function unpublish() {
   const fu = await account.firebaseUser();
   if (!fu) return false;
-  const { db, F } = await account.database();
-  const ref = F.doc(db, COL, fu.uid), o = await current(F, ref);
+  const db = remote(), o = await db.boardGet(fu.uid);
   if (!o || o.hidden) { lastSent = ''; return true; }
   const season = seasonOf(), got = allowed(o, { exp: o.exp, season, seasonExp: o.season === season ? o.seasonExp : 0 });
   const past = carryPast(o, season);
-  await F.setDoc(ref, { name: '', exp: got.exp, season, seasonExp: got.seasonExp, bank: got.bank, hidden: true, updated: F.serverTimestamp(), ...(Object.keys(past).length ? { past } : {}) });
+  await db.boardSet(fu.uid, { name: '', exp: got.exp, season, seasonExp: got.seasonExp, bank: got.bank, hidden: true, past }, true);
   lastSent = '';
+  return true;
+}
+
+// EXP worked out on the server (config BOARD_SERVER_EXP, Supabase only): the app has put my name on the board
+// above; the board-sync function reads my synced data and writes the numbers. It runs a little after the save,
+// so the account sync (cloud.js) has sent the data it reads.
+export const serverExp = () => !!BOARD_SERVER_EXP && onSupabase();
+async function serverSync(sig) {
+  clearTimeout(catchUpT);
+  catchUpT = setTimeout(async () => {
+    try { await fn('board-sync'); lastSent = sig; }
+    catch (e) { console.warn('[Levern board] server EXP not updated', e?.code || e?.message || e); lastSent = ''; }
+  }, 4000);
   return true;
 }
 
@@ -135,25 +138,38 @@ export function setBoardName(raw) {
 }
 
 // Everyone on the board (people who left it are skipped), loaded once for all the boards: this season, Legacy
-// and every past season are worked out from these entries (standings).
+// and every past season are worked out from these entries (standings). Normally one read (the snapshot).
 let lastLoad = null;   // { at, list }: the board as last loaded, for a profile opened right after
 export async function entries({ fresh = true } = {}) {
   if (!fresh && lastLoad && Date.now() - lastLoad.at < 120000) return lastLoad.list;
   const fu = await account.firebaseUser();
-  const { db, F } = await account.database();
-  const snap = await F.getDocs(F.query(F.collection(db, COL), F.limit(1000)));
-  const list = snap.docs.filter(d => !d.data().hidden).map(d => {
-    const x = d.data();
-    return { id: d.id, name: shownName(x.name), exp: x.exp || 0, season: x.season || 0, seasonExp: x.seasonExp || 0, past: x.past || {}, me: !!fu && d.id === fu.uid, og: isOg(x) };
-  });
+  // On Firestore this is normally one read: the snapshot the scheduled job keeps (boardsnap.js). It can be a
+  // few minutes behind for other people, so my own entry is put in from this device.
+  const got = await remote().boardList();
+  const raw = got.snapshot ? withMine(got.rows, fu?.uid, isOn() ? { name: myBoardName(), exp: myExp(), season: seasonOf(), seasonExp: mySeasonExp() } : null) : got.rows;
+  const list = raw.map(x => ({ id: x.id, name: shownName(x.name), exp: x.exp || 0, season: x.season || 0, seasonExp: x.seasonExp || 0, past: x.past || {}, me: !!fu && x.id === fu.uid, og: isOg(x) }));
   lastLoad = { at: Date.now(), list };
   return list;
+}
+// The snapshot's rows with my own entry as this device has it (mine: { name, exp, season, seasonExp }), or
+// without it when I'm not on the board (mine: null). A finished season's score is kept, as publish() does.
+export function withMine(rows, uid, mine) {
+  if (!uid) return rows;
+  const old = rows.find(r => r.id === uid), rest = rows.filter(r => r.id !== uid);
+  return mine ? [...rest, { id: uid, ...mine, past: carryPast(old, mine.season) }] : rest;
 }
 // Last season's top three ({ id: place }, people with EXP only): they wear an aura (a colour ring, a shimmering name
 // and a sparkle) for the whole of this season, then it passes to the next season's top three.
 export function topThreeFrom(list, now = seasonOf()) {
-  if (now < 2) return {};
-  return Object.fromEntries(standings(list, now - 1, now).filter(r => r.exp > 0).slice(0, 3).map((r, i) => [r.id, i + 1]));
+  const currentSeason = Number(now);
+  if (currentSeason < 2) return {};
+  const prevSeason = currentSeason - 1;
+  return Object.fromEntries(
+    standings(list, prevSeason, currentSeason)
+      .filter(r => (Number(r.exp) || 0) > 0)
+      .slice(0, 3)
+      .map((r, i) => [r.id, i + 1])
+  );
 }
 // OG: someone who was on the board in the first seasons, while Levern was still being tested (Seasons 1 to 3, OG_UNTIL):
 // a season's score is kept in past when the entry moves on, and an entry nobody has opened since still says its
@@ -164,12 +180,21 @@ export const isOg = e => !!e && (!e.season || e.season <= OG_UNTIL || Object.key
 // the board, starting from 0 until they earn some, so a new season shows everyone at Iron) or a past season's number
 // (its final scores: kept in past, or still the season's score if the entry hasn't moved on).
 export function standings(list, which, now = seasonOf()) {
-  const score = which === 'legacy' ? r => r.exp
-    : which === 'season' ? r => (r.season === now ? r.seasonExp : 0)
-    : r => r.past?.[which] ?? (r.season === which ? r.seasonExp : null);
+  const isSeason = which === 'season';
+  const isLegacy = which === 'legacy';
+  const targetSeason = !isSeason && !isLegacy ? Number(which) : null;
+  const score = isLegacy ? r => (Number(r.exp) || 0)
+    : isSeason ? r => (Number(r.season) === Number(now) ? (Number(r.seasonExp) || 0) : 0)
+    : r => {
+        const pVal = r.past?.[which] ?? r.past?.[String(which)] ?? (targetSeason != null ? r.past?.[targetSeason] : undefined);
+        if (pVal !== undefined && pVal !== null) return Number(pVal) || 0;
+        if (targetSeason != null && Number(r.season) === targetSeason) return Number(r.seasonExp) || 0;
+        return null;
+      };
   // a tie goes to the one with more all-time EXP (a new season starts with everyone on 0)
-  return (list || []).map(r => ({ id: r.id, name: r.name, me: r.me, og: r.og, exp: score(r), total: r.exp }))
-    .filter(r => r.exp != null && (which === 'legacy' || which === 'season' || r.exp > 0 || r.me)).sort((a, b) => b.exp - a.exp || b.total - a.total);
+  return (list || []).map(r => ({ id: r.id, name: r.name, me: r.me, og: r.og, exp: score(r), total: Number(r.exp) || 0 }))
+    .filter(r => r.exp != null && (isLegacy || isSeason || r.exp > 0 || r.me))
+    .sort((a, b) => b.exp - a.exp || b.total - a.total);
 }
 
 export function startBoard() {

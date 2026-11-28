@@ -27,6 +27,8 @@ export async function registerSW() {
     navigator.serviceWorker.addEventListener('message', e => listeners.forEach(f => f(e.data)));
     await navigator.serviceWorker.ready;
     reg = await navigator.serviceWorker.getRegistration() || reg;
+    reg?.update?.().catch(() => {});
+    setInterval(() => { if (document.visibilityState === 'visible') reg?.update?.().catch(() => {}); }, 60000);
     tryPeriodicSync();
   } catch (e) { console.warn('Levern: service worker not registered', e); }
   return reg;
@@ -45,6 +47,7 @@ export async function requestPermission() {
 
 // Shows a notification through the service worker when there is one (needed on Android and for the
 // Done / Snooze buttons), else with the page's Notification constructor. Returns true when shown.
+/** @param {string} title @param {any} [opts] */
 export async function show(title, opts = {}) {
   if (permission() !== 'granted') return false;
   const o = { icon: 'icons/icon-v4-192.png', badge: 'icons/badge-v4-96.png', ...opts };
@@ -78,7 +81,7 @@ export async function drainFromSW() {
 async function tryPeriodicSync() {
   try {
     if (!reg || !('periodicSync' in reg)) return;
-    const st = await navigator.permissions.query({ name: 'periodic-background-sync' });
+    const st = await navigator.permissions.query(/** @type {any} */ ({ name: 'periodic-background-sync' }));
     if (st.state === 'granted') await reg.periodicSync.register('taskflow-reminders', { minInterval: 15 * 60 * 1000 });
   } catch (e) {}
 }

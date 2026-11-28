@@ -1,0 +1,10 @@
+# Levern MCP server on Cloudflare Workers (free plan is plenty: one small request per tool call).
+# Deploy:  cd mcp && npx wrangler login && npx wrangler secret put FIREBASE_SERVICE_ACCOUNT && npx wrangler deploy
+# The worker imports app/js modules from the repo (../../app/js); wrangler bundles them in.
+name = "levern-mcp"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[observability]
+enabled = true

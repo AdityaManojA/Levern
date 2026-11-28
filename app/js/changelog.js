@@ -3,6 +3,137 @@
 // as a pop-up (updatepop.js), so bump v for every release. Optional: note (an intro line) and tip (shown at the end).
 export const CHANGELOG = [
   {
+    v: '1.29', date: '2026-11-10', title: 'Two Free Deadline Adjustments & Unrestricted Task Details',
+    note: 'Stay flexible while keeping your goals on track! You can now adjust a quest’s deadline date and time up to twice completely free without any effect on your EXP. Only rescheduling more than twice applies the half EXP penalty, while changes to duration, priority, notes, and titles remain completely unrestricted.',
+    tip: 'Feel free to tweak task durations or priority tiers as much as you like—only repeated changes to the deadline date and time count toward rescheduling.',
+    items: [
+      'Two Free Deadline Changes: Life happens! You can now adjust a quest’s due date and time up to two times with full EXP preserved.',
+      'Fair Rescheduling Protection: Only rescheduling a quest more than twice flags it for half EXP, encouraging you to finish what you set out to do.',
+      'Unrestricted Duration & Priority: Updating how long a quest takes or changing its priority tier never triggers any rescheduling penalties.',
+      'Clear Progress Hints: The schedule card shows your remaining free changes so you always know where you stand.',
+    ],
+  },
+  {
+    v: '1.28', date: '2026-11-09', title: 'Guaranteed EXP on Every Quest & Real-Time Leaderboard Sync',
+    note: 'Every single quest you complete now steadily powers your EXP progress! Regular quests award full points, and quests rescheduled more than once reliably grant half EXP—never zero. Plus, your leaderboard score syncs instantly whenever you complete a task.',
+    tip: 'Complete extra quests beyond your daily target to keep climbing the leaderboard standings all the way up to the daily fair-play cap!',
+    items: [
+      'Guaranteed EXP Rewards: Completing any quest always increases your total EXP. Every task finished beyond your daily target continues to award full points.',
+      'Reliable Reschedule Half EXP: Quests rescheduled more than once reliably award half their base points upon completion, never dropping to zero.',
+      'Instant Leaderboard Updates: Ticking a quest immediately updates your season rank and standings on the leaderboard without any refresh delay.',
+      'Fair-Play Cap Protection: Generous 55 EXP daily allowance at full rate keeps competition healthy while continuing to reward dedicated daily progress.',
+    ],
+  },
+  {
+    v: '1.27', date: '2026-11-09', title: 'Season 2 Champion Glowing Badges & Refined Mobile Layout',
+    note: 'Season 2 has officially wrapped up! The top three champions from Season 2 now wear their exclusive glowing auras throughout Season 3, while old auras from previous seasons have been retired. In addition, sound preview controls and cat touch pickup on mobile devices have been polished for a seamless experience.',
+    tip: 'Check the leaderboard to see who claimed top honors in Season 2 with their new gold, silver, and aurora glowing badges!',
+    items: [
+      'Season 2 Champion Auras: The top three finishers of Season 2 now wear radiant rotating auras, shimmering names, and sparkling stars across the leaderboard and their profiles.',
+      'Previous Season Transition: Outdated glowing badges from Season 1 have been gracefully retired so only the reigning Season 2 champions shine.',
+      'Polished Mobile Settings: Sound preview buttons now display cleanly with generous spacing across all screen sizes without crowding or text clipping.',
+      'Seamless Touch Pickup on Mobile: Picking up and moving your cat on Android and mobile screens now glides smoothly under your finger with zero gesture stutter.',
+    ],
+  },
+  {
+    v: '1.26', date: '2026-11-09', title: 'Fair Play Deadline Adjustments & Rescheduling Protection',
+    note: 'You can now adjust a quest’s deadline or timing once without penalty. Rescheduling a second time flags the quest and awards half EXP upon completion, keeping your streaks honest and your productivity on track.',
+    tip: 'Need to adjust a due date? You always get one free reschedule per quest, while titles, notes, and subtasks can be updated anytime without limits!',
+    items: [
+      'One Free Reschedule: Need a little more time? Every quest allows one deadline or timing adjustment with full EXP preserved.',
+      'Second Change Fair Play: Changing a deadline or timing a second time flags the quest with a clear ½ EXP badge so you know exactly where you stand.',
+      'Unrestricted Notes & Details: Edit quest titles, descriptions, priorities, and subtasks as often as you like with zero effect on your EXP.',
+      'Helpful Deadline Hints: The Schedule card now displays your remaining free reschedule status clearly so there are never any surprises.',
+    ],
+  },
+  {
+    v: '1.25', date: '2026-11-05', title: 'Flawless Mascot Display Across All Mobile & Desktop Screens',
+    note: 'Cookie and Mochi now look crisp, perfectly positioned, and completely glitch-free across every mobile phone and desktop browser.',
+    tip: 'Switch between tabs or open any quest—your cat companion stays steadily by your side without visual blurs or interruptions!',
+    items: [
+      'Silky Screen Transitions: Switching between Home, Quests, Calendar, and Settings now keeps your cat rock-steady without blurring, ghosting, or screen-edge motion artifacts.',
+      'Unhindered Dragging & Carried Gestures: Picking up and moving your cat across the screen now always displays full paws, tail, and whiskers cleanly without accidental clipping.',
+      'Crystal Clear Speech Bubbles: When your cat peeks over an open quest or sheet, greetings and thoughts now float cleanly above the window with perfect alignment.',
+      'Adaptive Screen Fit: Rotating your phone or resizing your browser smoothly repositions your companion onto your navigation bar without sudden jumps.',
+    ],
+  },
+  {
+    v: '1.24', date: '2026-11-04', title: 'Relaxed Voice Recording & Natural Speaking Pauses',
+    note: 'Voice quest dictation now stays open much longer when you pause, giving you plenty of time to breathe, think, or check your schedule without the microphone cutting off early.',
+    tip: 'Tap the mic in New quest and speak naturally—you can pause between phrases and keep adding to your quest!',
+    items: [
+      'Relaxed Pause Cutoff: The voice recorder now waits patiently through natural pauses instead of ending prematurely after a moment of silence.',
+      'Multi-phrase Dictation: Speak in pieces—such as a task name, followed by a time or date—and watch your full quest come together seamlessly.',
+      'Generous Initial Patience: Take your time before you begin speaking; the microphone stays open and waits for your words calmly.',
+      'Instant Finish: Whenever you are done dictating, tap the mic button to finish immediately without waiting for the silence timer.',
+    ],
+  },
+  {
+    v: '1.23', date: '2026-11-04', title: 'Effortless Mascot Touch & Sheet Perch Interaction',
+    note: 'Picking up and interacting with Cookie and Mochi now feels silky smooth and responsive on all touch devices, whether the cat is strolling the nav bar or peeking over your open quest sheet.',
+    tip: 'Try gently picking up Cookie or Mochi with your finger and letting him fall back into place, or tap him while editing a quest for a friendly hello!',
+    items: [
+      'Silky Mobile Pickup: Touching and dragging your feline companion now responds instantly on mobile touchscreens without page scrolling getting in the way.',
+      'Sheet Perch Friendliness: When editing or viewing a quest, your cat peeking over the sheet can now be tapped for cheerful greetings or picked up directly into your hand.',
+      'Graceful Landing: Dropping your cat cleanly floats him back to his resting spot with natural physics and soft squish animations.',
+      'Expanded Touch Comfort: Touch areas around the cat now comfortably accommodate fingertip taps and holds on high-resolution displays.',
+    ],
+  },
+  {
+    v: '1.22', date: '2026-11-04', title: 'Edge-to-Edge Display Harmony & Refined Mobile Sound Controls',
+    note: 'Levern now looks sharper and cleaner on tall modern Android displays like the Nothing Phone, with edge-to-edge dark system bars and neatly spaced sound controls.',
+    tip: 'Check out Settings → Sound and voice to test your tap sounds and cat voices on a crisp responsive grid!',
+    items: [
+      'Edge-to-Edge System Navigation: The bottom navigation area now matches your chosen theme seamlessly in both light and dark modes, eliminating mismatched system bar backgrounds.',
+      'Refined Sound Preview Controls: Sound preview buttons now sit in an adaptive grid that never cramps or overlaps labels on mobile screens.',
+      'Elevated Navigation Island: The floating nav bar features enhanced contrast and soft elevation so quests scrolling underneath stay clearly separated.',
+      'Generous Priority Tap Targets: Priority inputs now offer comfortable touch targets for quick and effortless editing on mobile devices.',
+    ],
+  },
+  {
+    v: '1.21', date: '2026-11-04', title: 'Seamless Android Voice Recording & Smarter Listening',
+    note: 'Voice recording when creating quests now listens smoothly and accurately on Android phones, even if you hesitate before speaking or have your keyboard open.',
+    tip: 'Tap the mic in New quest to speak your task naturally—Levern will fill in the details automatically!',
+    items: [
+      'Reliable Android Voice Input: Speaking your quests now works seamlessly on mobile devices including Samsung Internet and Chrome for Android.',
+      'Gentle Silence Resilience: The microphone no longer cuts off abruptly if you pause for a moment before speaking—Levern patiently keeps listening.',
+      'Keyboard Harmony: Tapping the microphone button automatically dismisses any open mobile keyboard to ensure crisp audio capture without device conflicts.',
+      'Real-time Speech Feedback: Words now appear on screen as you speak so you can watch your spoken quest take shape live.',
+    ],
+  },
+  {
+    v: '1.20', date: '2026-11-02', title: 'Thoughtful Leaderboard Nudges',
+    note: 'The leaderboard prompt no longer pops up when opening the app. Instead, it appears at most once a day right after you finish a quest, so you can check your standings when it matters most.',
+    tip: 'Complete your first quest of the day to see where you stand on the season leaderboard!',
+    items: [
+      'Calm App Opening: No more surprise popups when launching Levern. The app starts cleanly and peacefully.',
+      'Once-a-Day Milestone: The leaderboard prompt now shows at most once per day, immediately after completing a quest.',
+    ],
+  },
+  {
+    v: '1.19', date: '2026-11-02', title: 'Clean Quest Details & Redesigned Time Picker',
+    note: 'Editing quests is now calmer and more organized with card-grouped sections, clearer spacing, and a smoothly rolling time wheel picker with clean action buttons.',
+    tip: 'Tap any quest to check out the refreshed schedule, frequency, reminders, and subtask cards!',
+    items: [
+      'Clean Card Layout: Quest details are now grouped into structured cards for Schedule & Duration, Frequency, Reminders, and Subtasks with gentle borders and generous spacing.',
+      'Redesigned Time Wheel Picker: Setting a quest time now features an iOS-style rolling wheel with a soft highlight capsule, a colon separator, and dedicated buttons for No time and Done.',
+      'Streamlined Controls: Quick date and duration selectors now sit in clean chips, and frequency repeats use a unified segmented toggle.',
+    ],
+  },
+  {
+    v: '1.18', date: '2026-10-31', title: 'An Honest Privacy Policy, a Lighter App & Clearer Notifications',
+    note: 'Our privacy policy said your quests stay only on your device. Since syncing arrived, they are also kept in your Levern account so they follow you across devices. The policy now says exactly what is stored, who can see it and how to delete it. Nothing extra was collected.',
+    tip: 'Read the full policy any time from Settings → Privacy → Privacy policy.',
+    items: [
+      'Updated Privacy Policy: It now lists everything kept in your account: your quests and settings, your leaderboard entry, your public profile (only if you turn it on) and your notification address.',
+      'Complete Account Deletion: Delete account now also removes your notification address and reminder history.',
+      'Faster First Visit: Levern now downloads about a third as much when it first opens. Most of the cat\'s tricks load once you start using the app.',
+      'Clearer Notifications: The notifications panel lists every overdue and due-today quest that the bell counts.',
+      'No More Double Quests: Tapping Save twice quickly now adds one quest, not two.',
+      'Easier Keyboard Use: The focus ring is easy to see in the dark and Halloween themes, and Tab stays inside the welcome screens.',
+    ],
+  },
+  {
     v: '1.17', date: '2026-10-29', title: 'Cookie as Default Cat & Flexible Interval Wellness Reminders',
     note: 'Cookie is now the default companion for all new setups (with Mochi easily switchable in Settings), and you can now set recurring interval reminders with custom start and sleep hours for drinking water, eating, and taking walks.',
     tip: 'Try switching to Fixed intervals under Settings → Every day to get reminders spaced throughout your waking hours!',

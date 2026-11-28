@@ -2,6 +2,7 @@
 // account (taskflowUsers/{uid}/push/sub). The reminder job (scripts/reminders) sends through it.
 import { VAPID_PUBLIC_KEY } from '../config.js';
 import * as account from './account.js';
+import { remote } from './remote.js';
 import { slog, serr } from './signinlog.js';
 import { dlog } from './debuglog.js';
 
@@ -27,8 +28,7 @@ export async function enablePush() {
 export async function saveSubscription(sub) {
   const fu = await account.firebaseUser();
   if (!fu || !sub) return false;
-  const { db, F } = await account.database();
-  await F.setDoc(F.doc(db, 'taskflowUsers', fu.uid, 'push', 'sub'), { endpoint: sub.endpoint, keys: sub.toJSON().keys, updated: F.serverTimestamp() });
+  await remote().pushSave(fu.uid, { endpoint: sub.endpoint, keys: sub.toJSON().keys });
   slog('push subscription saved');
   return true;
 }

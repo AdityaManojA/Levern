@@ -6,3 +6,6 @@ dist/
 functions/shared/
 *.local
 brag-output/
+proof/
+supabase/functions/_shared/app/
+.wrangler/

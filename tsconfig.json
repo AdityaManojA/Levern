@@ -1,0 +1,21 @@
+{
+  // Type checking for Levern's JavaScript. The app ships as plain .js files with no build step, so nothing
+  // is compiled: TypeScript only reads the code (and the JSDoc and app/js/types.d.ts) and reports mistakes.
+  // Run: npm run typecheck
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "WebWorker"],
+    "strict": false,
+    "noImplicitThis": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["app/js/**/*.js", "app/js/types.d.ts", "app/config.js", "supabase/functions/_shared/*.js", "scripts/reminders/*.mjs"],
+  "exclude": ["node_modules", "supabase/functions/_shared/app", "scripts/reminders/node_modules", "scripts/reminders/*.test.mjs"]
+}

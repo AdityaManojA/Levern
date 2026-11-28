@@ -41,13 +41,13 @@ export const kv = {
   async set(k, v) {
     try {
       const d = await db();
-      return new Promise(res => { const t = d.transaction(STORE, 'readwrite'); t.objectStore(STORE).put(v, k); t.oncomplete = () => res(); t.onerror = () => res(); });
+      return new Promise(res => { const t = d.transaction(STORE, 'readwrite'); t.objectStore(STORE).put(v, k); t.oncomplete = () => res(undefined); t.onerror = () => res(undefined); });
     } catch (e) {}
   },
   async del(k) {
     try {
       const d = await db();
-      return new Promise(res => { const t = d.transaction(STORE, 'readwrite'); t.objectStore(STORE).delete(k); t.oncomplete = () => res(); t.onerror = () => res(); });
+      return new Promise(res => { const t = d.transaction(STORE, 'readwrite'); t.objectStore(STORE).delete(k); t.oncomplete = () => res(undefined); t.onerror = () => res(undefined); });
     } catch (e) {}
   },
 };

@@ -3,7 +3,6 @@ import * as store from './store.js';
 import { registerSW } from './notify.js';
 import { startReminders, paintBadges } from './reminders.js';
 import { watchInstall } from './install.js';
-import { maybeLeaderboardNudge } from './leaderboardnudge.js';
 import { startUpdatePop, isShowing as updateShowing } from './updatepop.js';
 import { $, toast, play, sheet, ICON } from './ui.js';
 import { completeQuest } from './complete.js';
@@ -19,6 +18,12 @@ import * as settings from './views/settings.js';
 import * as leaderboard from './views/leaderboard.js';
 import * as whatsnew from './views/whatsnew.js';
 import * as profileView from './views/profile.js';
+import * as usageView from './views/usage.js';
+import * as socialView from './views/social.js';
+import * as plusView from './views/plus.js';
+import * as adminView from './views/admin.js';
+import { startPlus } from './plus.js';
+import { startUsage, trackView } from './usage.js';
 import { startProfile } from './profile.js';
 import { startRankups } from './rankup.js';
 import { startDailyCapListener } from './dailycappop.js';
@@ -46,15 +51,22 @@ import * as cloud from './cloud.js';
 import { initTimeWheels } from './timewheel.js';
 initTimeWheels();   // the iOS-style time pickers, app-wide
 import { startBack } from './back.js';
+import { startNative } from './native.js';
 // the phone's back button or gesture closes the sheet, the reminders panel or a dialog before leaving the page
 startBack([
   { el: $('#sheet'), isOpen: el => el.classList.contains('open'), close: () => sheet.close() },
   { el: $('#rpanel'), isOpen: el => el.classList.contains('open'), close: () => remindersPanel.close() },
 ]);
+// inside the native app shell (android/, ios/): the phone's back button, status bar and app links. Nothing in a browser.
+startNative({
+  overlays: [{ isOpen: () => $('#sheet').classList.contains('open'), close: () => sheet.close() }, { isOpen: () => $('#rpanel').classList.contains('open'), close: () => remindersPanel.close() }],
+  onResume: () => { checkReminders(); if (cloud.cloudOn()) cloud.syncNow().catch(() => {}); },
+  theme: () => document.documentElement.dataset.theme || '',
+});
 
 store.init();
 
-const VIEWS = { home, quests, quest: detail, calendar, focus, stats, settings, leaderboard, whatsnew, profile: profileView };
+const VIEWS = { home, quests, quest: detail, calendar, focus, stats, settings, leaderboard, whatsnew, profile: profileView, usage: usageView, friends: socialView, plus: plusView, admin: adminView };
 const NAV = [['home', 'Home'], ['quests', 'Quests'], ['add'], ['calendar', 'Calendar'], ['focus', 'Focus']];
 let route = { name: 'home', params: {} };
 
@@ -80,6 +92,7 @@ function renderNav() {
 let spriteStops = [];
 function draw(keep) {
   const v = VIEWS[route.name], main = $('#view');
+  trackView(route.name);   // anonymous screen-usage counts (usage.js)
   spriteStops.forEach(s => s());
   if (v.unmount) v.unmount();
   if (!cloud.cloudReady()) {
@@ -171,7 +184,7 @@ const ACTIONS = {
   'sub-toggle': el => {
     const q = store.findQuest(el.dataset.id), s = q?.subtasks.find(x => x.id === el.dataset.sid);
     if (!s) return;
-    const nowDone = !s.done; store.updateSubtask(q.id, s.id, { done: nowDone }); if (nowDone) { ui.play('coin', 0.5); ui.toast('+2 EXP · Subtask complete', 'good'); } else ui.play('tap', 0.6);
+    const nowDone = !s.done; store.updateSubtask(q.id, s.id, { done: nowDone }); if (nowDone) { play('coin', 0.5); toast('+2 EXP · Subtask complete', 'good'); } else play('tap', 0.6);
     play(s.done ? 'tick' : 'click', 0.5);
   },
 };
@@ -230,8 +243,10 @@ preloadSounds();
 startControls();
 startMenu();
 startAccount();
+startUsage(account);
 startBoard();
 startProfile();
+startPlus();
 startRankups();
 startDailyCapListener();
 startTheme();
@@ -298,8 +313,6 @@ else if (!onboarding.deviceSetupDone() || !account.user()) onboarding.open(() =>
 if (!account.user()) account.preload();   // ready before the sign-in tap, so Google's popup isn't blocked
 account.onAccount(u => { if (!u) setTimeout(toStart, 0); });   // after sign-out has cleared the device
 registerSW().finally(() => { startReminders(); if ('Notification' in window && Notification.permission === 'granted') import('./push.js').then(m => m.enablePush()); });
-// a friendly nudge to check the leaderboard (at most twice a day), once the app has settled
-setTimeout(() => { if (account.user() && !onboarding.isOpen() && !updateShowing()) maybeLeaderboardNudge(); }, 4000);
 // What's new: once per person per update, on whichever device opens first
 startUpdatePop(onboarding.isOpen);
 startCalendars();
