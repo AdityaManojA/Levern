@@ -303,17 +303,27 @@ export function render() {
 }
 
 // Connect to Claude: personal API tokens for the Levern MCP server (apitokens.js, mcp/). Hidden until MCP_URL is set.
-let tokensLoading = false;
+// tokensState: 'idle' (not asked yet), 'loading', 'failed'. Loads once on its own; after a failure (offline, signed
+// out mid-way) it waits for the Retry button, so a failed load can never re-render the page in a loop.
+let tokensState = 'idle';
+function loadTokens() {
+  tokensState = 'loading';
+  // redraw only while Settings is still the screen being shown (as main.js does for calendar changes)
+  apitokens.list().then(() => { tokensState = 'idle'; }, () => { tokensState = 'failed'; })
+    .finally(() => { if (/^#\/settings/.test(globalThis.location?.hash || '')) rerender(); });
+}
 function claudeRows() {
   if (!apitokens.available()) return '';
   const list = apitokens.cached();
-  if (!list && !tokensLoading) { tokensLoading = true; apitokens.list().catch(() => {}).finally(() => { tokensLoading = false; rerender(); }); }
+  if (!list && tokensState === 'idle') loadTokens();
   const when = ms => (ms ? fmtStamp(ms) : 'never');
   const rows = (list || []).map(t => `<div class="srow"><div class="l"><b>${esc(t.name || 'Claude')}</b><small>${t.scope === 'read' ? 'Read only' : 'Read and change'} · made ${esc(when(t.createdAt))} · last used ${esc(when(t.lastUsedAt))}</small></div><button class="mini danger-mini" data-act="mcp-revoke" data-id="${esc(t.id)}">Revoke</button></div>`).join('');
   return `<div class="sec">Connect to Claude</div>
     <div class="card">
       <div class="srow" style="border-top:none"><div class="l"><b>Claude</b><small>Let Claude see your quests, give you a daily brief and add or tick off quests when you ask. Each connection gets its own key that you can revoke here.</small></div><button class="mini" data-act="mcp-new">Connect…</button></div>
-      ${list ? rows : '<div class="srow"><div class="l"><small>Loading your connections…</small></div></div>'}
+      ${list ? rows : tokensState === 'failed'
+        ? '<div class="srow"><div class="l"><small>Couldn\'t load your connections. Check that you\'re online.</small></div><button class="mini" data-act="mcp-retry">Retry</button></div>'
+        : '<div class="srow"><div class="l"><small>Loading your connections…</small></div></div>'}
     </div>`;
 }
 function claudeDialog() {
@@ -410,6 +420,7 @@ function accountRow() {
 export const actions = {
   'change-name': () => nameDialog(),
   'mcp-new': () => claudeDialog(),
+  'mcp-retry': () => { loadTokens(); rerender(); },
   'mcp-revoke': async el => {
     if (!await confirmBox('Revoke this key? Claude stops being able to reach your quests with it straight away.', 'Revoke')) return;
     try { await apitokens.revoke(el.dataset.id); toast('Key revoked'); } catch (e) { toast("Couldn't revoke it. Try again."); }

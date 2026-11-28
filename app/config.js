@@ -33,7 +33,7 @@ export const SUPABASE = {
 // together with the admin screen's "server" board mode, once the functions are deployed. Supabase only.
 // Connect to Claude (Settings): the address of the Levern MCP server (mcp/, a Cloudflare Worker), for example
 // 'https://levern-mcp.<your-subdomain>.workers.dev'. Empty: the Settings card stays hidden.
-export const MCP_URL = '';
+export const MCP_URL = 'https://levern-mcp.thewhiskybusiness.workers.dev';
 
 export const BOARD_SERVER_EXP = false;
 
