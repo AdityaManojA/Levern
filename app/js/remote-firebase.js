@@ -67,12 +67,14 @@ export async function feedback(reason, note) {
 // Everything Firestore holds for this person. Returns { boardDeleted } (false when the rules refused it).
 export async function removeFirestore(uid) {
   const { db, F } = await account.database();
-  // push holds the device's push address (push.js) and the reminder job's sent list (scripts/reminders)
-  const [chunks, shares, push] = await Promise.all(['chunks', 'share', 'push'].map(c => F.getDocs(F.collection(db, C.USERS, uid, c))));
+  // push holds the device's push address (push.js) and the reminder job's sent list (scripts/reminders);
+  // apiTokens the hashes of the API tokens made for Claude (apitokens.js, mcp/)
+  const [chunks, shares, push, tokens] = await Promise.all(['chunks', 'share', 'push', 'apiTokens'].map(c => F.getDocs(F.collection(db, C.USERS, uid, c))));
   const batch = F.writeBatch(db);
   chunks.forEach(d => batch.delete(d.ref));
   shares.forEach(d => batch.delete(d.ref));
   push.forEach(d => batch.delete(d.ref));
+  tokens.forEach(d => batch.delete(d.ref));
   batch.delete(F.doc(db, C.USERS, uid));
   await batch.commit();
   await F.deleteDoc(F.doc(db, C.PROFILES, uid)).catch(() => {});   // the public profile, if there is one

@@ -21,6 +21,7 @@ Terracove deploys the rules (`Terracove/firestore.rules`). Levern's `firebase.js
 |---|---|---|
 | `taskflowUsers/{uid}` | Levern | `rev` (goes up on every change), `chunks`, `z`, `tz`, `updatedAt` |
 | `taskflowUsers/{uid}/chunks/{i}` | Levern | The full Levern data, deflate-raw compressed, split into chunks. Levern-only; Terracove shouldn't read or write it. |
+| `taskflowUsers/{uid}/apiTokens/{sha256}` | Levern | API tokens for the Levern MCP server (`mcp/`): `name`, `scope`, `createdAt`, `lastUsedAt`. Only the hash of each token is stored. The server reads them with the service account. |
 | `taskflowUsers/{uid}/share/open` | Levern | **For Terracove.** Plain JSON, updated a second or two after any change. |
 | `solodeskWorkspaces/{uid}` | Terracove | Terracove's own workspace. Levern never touches it. |
 

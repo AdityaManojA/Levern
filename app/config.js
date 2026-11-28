@@ -31,6 +31,10 @@ export const SUPABASE = {
 
 // The leaderboard's EXP worked out on the server (the board-sync function) instead of sent by the app. Turn on
 // together with the admin screen's "server" board mode, once the functions are deployed. Supabase only.
+// Connect to Claude (Settings): the address of the Levern MCP server (mcp/, a Cloudflare Worker), for example
+// 'https://levern-mcp.<your-subdomain>.workers.dev'. Empty: the Settings card stays hidden.
+export const MCP_URL = '';
+
 export const BOARD_SERVER_EXP = false;
 
 // Levern Plus (a paid subscription through Stripe; Supabase only). `price` and `perks` are what the Plus screen

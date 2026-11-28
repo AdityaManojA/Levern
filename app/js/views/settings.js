@@ -22,6 +22,7 @@ import { rankChip } from './common.js';
 import { buildICS } from '../ics.js';
 import * as account from '../account.js';
 import * as cloud from '../cloud.js';
+import * as apitokens from '../apitokens.js';
 import * as nudges from '../nudges.js';
 import { notifyCard } from '../notifyhelp.js';
 import { debugOn, setDebug, logCount, clearLog, reportText, dlog } from '../debuglog.js';
@@ -215,6 +216,7 @@ export function render() {
     </div>
     <div class="sec">Calendars</div>
     <div class="card">${calendarRows()}</div>
+    ${claudeRows()}
 
     <div class="sec">Focus timer</div>
     <div class="card">
@@ -300,6 +302,69 @@ export function render() {
     <p class="small" style="text-align:center;margin:16px 0">Levern web ${esc(APP_VERSION)}</p>`;
 }
 
+// Connect to Claude: personal API tokens for the Levern MCP server (apitokens.js, mcp/). Hidden until MCP_URL is set.
+let tokensLoading = false;
+function claudeRows() {
+  if (!apitokens.available()) return '';
+  const list = apitokens.cached();
+  if (!list && !tokensLoading) { tokensLoading = true; apitokens.list().catch(() => {}).finally(() => { tokensLoading = false; rerender(); }); }
+  const when = ms => (ms ? fmtStamp(ms) : 'never');
+  const rows = (list || []).map(t => `<div class="srow"><div class="l"><b>${esc(t.name || 'Claude')}</b><small>${t.scope === 'read' ? 'Read only' : 'Read and change'} · made ${esc(when(t.createdAt))} · last used ${esc(when(t.lastUsedAt))}</small></div><button class="mini danger-mini" data-act="mcp-revoke" data-id="${esc(t.id)}">Revoke</button></div>`).join('');
+  return `<div class="sec">Connect to Claude</div>
+    <div class="card">
+      <div class="srow" style="border-top:none"><div class="l"><b>Claude</b><small>Let Claude see your quests, give you a daily brief and add or tick off quests when you ask. Each connection gets its own key that you can revoke here.</small></div><button class="mini" data-act="mcp-new">Connect…</button></div>
+      ${list ? rows : '<div class="srow"><div class="l"><small>Loading your connections…</small></div></div>'}
+    </div>`;
+}
+function claudeDialog() {
+  const d = document.getElementById('dialog');
+  if (!d) return;
+  d.innerHTML = `<form method="dialog" style="padding:4px">
+    <h3 style="margin-top:0">Connect Claude</h3>
+    <p class="small">Makes a private key for one Claude connection. Anyone with the key can see your quests, so keep it to yourself.</p>
+    <div style="margin:14px 0"><input class="field" name="keyname" maxlength="40" value="Claude" style="width:100%" autocomplete="off" aria-label="Name for this connection"></div>
+    <div class="seg" role="radiogroup" aria-label="What Claude can do">
+      <button type="button" class="on" aria-checked="true" role="radio" data-scope="write">Read and change</button>
+      <button type="button" aria-checked="false" role="radio" data-scope="read">Read only</button>
+    </div>
+    <div class="row-btns" style="margin-top:16px"><button value="cancel" class="btn ghost">Cancel</button><button value="make" class="btn dark">Make key</button></div>
+  </form>`;
+  let scope = 'write';
+  d.querySelectorAll('[data-scope]').forEach(b => b.addEventListener('click', () => {
+    scope = /** @type {HTMLElement} */ (b).dataset.scope;
+    d.querySelectorAll('[data-scope]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+  }));
+  const f = d.querySelector('form');
+  d.onclose = async () => {
+    if (d.returnValue !== 'make') return;
+    try { showKey(await apitokens.create(/** @type {HTMLInputElement} */ (f.elements.namedItem('keyname')).value, scope)); } catch (e) { toast(e.message || "Couldn't make the key. Try again."); }
+    rerender();
+  };
+  d.returnValue = '';
+  d.showModal();
+}
+// shown once: the address for claude.ai and the command for Claude Code
+function showKey({ token, url, endpoint }) {
+  const d = document.getElementById('dialog');
+  if (!d) return;
+  const cmd = `claude mcp add --transport http levern ${endpoint} --header "Authorization: Bearer ${token}"`;
+  const box = (label, text, id) => `<p class="small" style="margin:12px 0 4px"><b>${label}</b></p><div style="display:flex;gap:8px;align-items:flex-start"><code style="flex:1;word-break:break-all;font-size:12px;user-select:all">${esc(text)}</code><button type="button" class="mini" data-copy="${id}">Copy</button></div>`;
+  d.innerHTML = `<form method="dialog" style="padding:4px">
+    <h3 style="margin-top:0">Your Claude key</h3>
+    <p class="small">This is shown only once. If you lose it, revoke it and make a new one.</p>
+    ${box('Claude app or claude.ai: Settings › Connectors › Add custom connector, paste this address', url, 'url')}
+    ${box('Claude Code: run this in a terminal', cmd, 'cmd')}
+    <div class="row-btns" style="margin-top:16px"><button value="ok" class="btn dark">Done</button></div>
+  </form>`;
+  const texts = { url, cmd };
+  d.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(texts[/** @type {HTMLElement} */ (b).dataset.copy]); toast('Copied'); } catch (e) { toast('Select the text and copy it'); }
+  }));
+  d.onclose = null;
+  d.returnValue = '';
+  d.showModal();
+}
+
 function calendarRows() {
   const g = cal.googleState(), feed = cal.feedAvailable();
   let gRight, gText;
@@ -344,6 +409,12 @@ function accountRow() {
 
 export const actions = {
   'change-name': () => nameDialog(),
+  'mcp-new': () => claudeDialog(),
+  'mcp-revoke': async el => {
+    if (!await confirmBox('Revoke this key? Claude stops being able to reach your quests with it straight away.', 'Revoke')) return;
+    try { await apitokens.revoke(el.dataset.id); toast('Key revoked'); } catch (e) { toast("Couldn't revoke it. Try again."); }
+    rerender();
+  },
   'acct-delete': () => deleteFlow(),
   'acct-in': async el => {
     el.disabled = true; el.textContent = 'Signing in…';
