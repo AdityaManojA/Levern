@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levern logos, round 2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F4F1EC; color: #16151A; font: 15px/1.5 Inter, system-ui, sans-serif; padding: 28px 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .lead { color: #6B6676; margin: 0 0 22px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; max-width: 1200px; }
+  .c { background: #fff; border-radius: 24px; padding: 18px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 30px rgba(22,21,26,.06); }
+  .c .k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9A94A6; }
+  .c h2 { margin: 2px 0 0; font-size: 19px; letter-spacing: -.01em; }
+  .c p { margin: 6px 0 12px; font-size: 13.5px; color: #4A4654; }
+  .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .stage > div { display: grid; place-items: center; height: 160px; border-radius: 18px; }
+  .light { background: #F7F5F1; } .dark { background: #111016; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #F7F5F1; margin-bottom: 8px; }
+  .row.dk { background: #111016; color: #EDEAF2; }
+  .row small { font-size: 11px; color: #9A94A6; }
+  .sz { display: flex; gap: 14px; align-items: end; }
+  .lock { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 25px; letter-spacing: -.02em; }
+  .pick { outline: 3px solid #16151A; }
+  .tag { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 800; letter-spacing: .08em; background: #16151A; color: #fff; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
+  .mono { --mono: #16151A; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-lev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6CFF"/><stop offset="1" stop-color="#FF6FB1"/></linearGradient>
+    <linearGradient id="g-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF7A2F"/></linearGradient>
+    <linearGradient id="g-ecl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB703"/><stop offset="1" stop-color="#FB3640"/></linearGradient>
+    <linearGradient id="g-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C2A8"/><stop offset="1" stop-color="#3A7BFF"/></linearGradient>
+    <clipPath id="clip-a"><rect x="21" y="38" width="44" height="44" rx="12" transform="rotate(45 43 60)"/></clipPath>
+
+    <!-- 1 · Levitate: "lev" as in levitate. A disc floating over its own shadow. -->
+    <symbol id="m1" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="98" rx="24" ry="5.5" style="fill: var(--mono, #A07CFF)" opacity=".35"/>
+      <circle cx="60" cy="50" r="30" style="fill: var(--mono, url(#g-lev))"/>
+      <path d="M44 42 a18 18 0 0 1 14 -10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" style="stroke: var(--mono-hi, #fff)"/>
+    </symbol>
+
+    <!-- 2 · Folded L: one ribbon, folded once into an L -->
+    <symbol id="m2" viewBox="0 0 120 120">
+      <polygon points="32,18 54,18 54,80 32,102" style="fill: var(--mono, #FF5A36)"/>
+      <polygon points="32,102 54,80 94,80 94,102" style="fill: var(--mono2, #FF8E63)"/>
+      <polygon points="32,102 54,80 54,102" style="fill: var(--mono3, #B8321A)"/>
+    </symbol>
+
+    <!-- 3 · Split sun: a sun sliced in two, the halves sliding past each other -->
+    <symbol id="m3" viewBox="0 0 120 120">
+      <path d="M32 56 A32 32 0 0 1 96 56 Z" style="fill: var(--mono, url(#g-ecl))"/>
+      <path d="M24 64 A32 32 0 0 0 88 64 Z" style="fill: var(--mono, url(#g-ecl))"/>
+    </symbol>
+
+    <!-- 4 · Arch: a window with a sun setting into it (calm, an end-of-day feeling) -->
+    <symbol id="m4" viewBox="0 0 120 120">
+      <path d="M28 104 V54 A32 32 0 0 1 92 54 V104 Z" style="fill: var(--mono-bg, #0F4C49)"/>
+      <circle cx="60" cy="86" r="20" style="fill: var(--mono, url(#g-sun))"/>
+      <rect x="28" y="86" width="64" height="18" style="fill: var(--mono-bg, #0F4C49)"/>
+      <rect x="40" y="92" width="40" height="4" rx="2" style="fill: var(--mono, #FFD166)" opacity=".7"/>
+    </symbol>
+
+    <!-- 5 · Stack: four bars that grow as they go down, like steps seen from the side -->
+    <symbol id="m5" viewBox="0 0 120 120">
+      <rect x="24" y="24" width="34" height="13" rx="6.5" style="fill: var(--mono, url(#g-bar))"/>
+      <rect x="24" y="44" width="50" height="13" rx="6.5" style="fill: var(--mono, url(#g-bar))"/>
+      <rect x="24" y="64" width="64" height="13" rx="6.5" style="fill: var(--mono, url(#g-bar))"/>
+      <rect x="24" y="84" width="74" height="13" rx="6.5" style="fill: var(--mono, url(#g-bar))"/>
+    </symbol>
+
+    <!-- 6 · Overlap: two soft diamonds, where they cross becomes a third colour -->
+    <symbol id="m6" viewBox="0 0 120 120">
+      <rect x="21" y="38" width="44" height="44" rx="12" transform="rotate(45 43 60)" style="fill: var(--mono, #3A86FF)"/>
+      <rect x="55" y="38" width="44" height="44" rx="12" transform="rotate(45 77 60)" style="fill: var(--mono, #FF2E7E)"/>
+      <g clip-path="url(#clip-a)"><rect x="55" y="38" width="44" height="44" rx="12" transform="rotate(45 77 60)" style="fill: var(--mono-x, #7B2CF5)"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<h1>Levern · logos, round 2</h1>
+<p class="lead">Free from the app's theme this time: six marks, each with its own idea and palette. Each is shown on light and dark, as an app icon, at 64, 32 and 16 px, and in one colour.</p>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const marks = [
+  { id: 'm1', name: 'Levitate', k: '01', pick: true, tile: '#16131F', note: '"Lev" as in levitate: a glowing disc floating above its own shadow. Calm, a little magical, and unlike any to-do logo out there. At 16 px it\'s a clean dot.' },
+  { id: 'm2', name: 'Folded L', k: '02', tile: '#FFF1EA', note: 'One ribbon folded once into an L, with a darker crease. Bold, warm, and confident like a sports or fintech brand. It stays crisp at every size.' },
+  { id: 'm3', name: 'Split sun', k: '03', tile: '#1A1020', note: 'A sun sliced in half, the two halves slipping past each other. It suggests a shift, a new day, momentum. Very graphic, and poster-worthy.' },
+  { id: 'm4', name: 'Arch', k: '04', tile: '#E8F1EE', note: 'A tall window with a sun setting into it. Quiet and premium, like a wellness or design studio. The most "calm" of the set, and the least loud on a home screen.' },
+  { id: 'm5', name: 'Stack', k: '05', tile: '#0E1424', note: 'Four rounded bars growing step by step, teal into blue. It reads as progress, a list and a staircase at once. Clean and techy, Linear and Stripe territory.' },
+  { id: 'm6', name: 'Overlap', k: '06', tile: '#FFFFFF', note: 'Two soft diamonds whose crossing becomes violet. Playful and modern, with a hint of a heart or an infinity loop. The brightest on a home screen.' },
+];
+// one colour: ink only (the arch keeps its sun as a cut-out, the folded L its crease as a gap)
+const mono = m => m.id === 'm4' ? '--mono:#F7F5F1;--mono-bg:#16151A' : m.id === 'm2' ? '--mono:#16151A;--mono2:#16151A;--mono3:#F7F5F1' : '--mono:#16151A;--mono-x:#16151A;--mono-hi:#F7F5F1';
+const use = (id, s, style = '') => `<svg width="${s}" height="${s}" style="${style}"><use href="#${id}"/></svg>`;
+const tile = (m, s) => `<div style="width:${s}px;height:${s}px;border-radius:${s * .26}px;background:${m.tile};display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)">${use(m.id, s * .82)}</div>`;
+document.getElementById('grid').innerHTML = marks.map(m => `
+  <section class="c${m.pick ? ' pick' : ''}">
+    <div class="k">Concept ${m.k}${m.pick ? '<span class="tag">MY PICK</span>' : ''}</div>
+    <h2>${m.name}</h2>
+    <p>${m.note}</p>
+    <div class="stage"><div class="light">${use(m.id, 128)}</div><div class="dark">${use(m.id, 128)}</div></div>
+    <div class="row"><div class="lock">${use(m.id, 40)}<span>levern</span></div><div class="sz">${tile(m, 56)}</div></div>
+    <div class="row"><div class="sz">${use(m.id, 64)}${use(m.id, 32)}${use(m.id, 16)}</div><small>64 · 32 · 16 px</small></div>
+    <div class="row dk"><div class="lock" style="color:#EDEAF2">${use(m.id, 40)}<span>levern</span></div><small>on dark</small></div>
+    <div class="row"><div class="sz">${use(m.id, 48, mono(m))}${use(m.id, 24, mono(m))}</div><small>one colour</small></div>
+  </section>`).join('');
+</script>
+</body>
+</html>

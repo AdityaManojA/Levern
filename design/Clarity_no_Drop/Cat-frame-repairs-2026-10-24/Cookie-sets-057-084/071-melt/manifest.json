@@ -1,0 +1,318 @@
+{
+  "character": "Cookie",
+  "sourceSet": 71,
+  "name": "melt",
+  "kind": "new",
+  "frameCount": 10,
+  "columns": 4,
+  "rows": 3,
+  "loop": [
+    9,
+    10
+  ],
+  "fps": null,
+  "oldV3Folders": [],
+  "nativeSheet": [
+    1774,
+    887
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 443,
+        "height": 351
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        126,
+        28,
+        378,
+        360
+      ],
+      "opaquePixels": 52686,
+      "transparentPixels": 98599,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 443,
+        "top": 0,
+        "width": 444,
+        "height": 351
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        128,
+        53,
+        395,
+        361
+      ],
+      "opaquePixels": 52664,
+      "transparentPixels": 99059,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 476,
+        "top": 0,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 887,
+        "top": 0,
+        "width": 443,
+        "height": 351
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        114,
+        105,
+        403,
+        358
+      ],
+      "opaquePixels": 47792,
+      "transparentPixels": 101641,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 952,
+        "top": 0,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 1330,
+        "top": 0,
+        "width": 444,
+        "height": 351
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        106,
+        162,
+        413,
+        362
+      ],
+      "opaquePixels": 40997,
+      "transparentPixels": 110333,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1428,
+        "top": 0,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 351,
+        "width": 443,
+        "height": 274
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        90,
+        88,
+        426,
+        281
+      ],
+      "opaquePixels": 40910,
+      "transparentPixels": 76181,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 383,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 443,
+        "top": 351,
+        "width": 444,
+        "height": 274
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        72,
+        131,
+        451,
+        282
+      ],
+      "opaquePixels": 37014,
+      "transparentPixels": 79299,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 476,
+        "top": 383,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-07.png",
+      "sourceRect": {
+        "left": 887,
+        "top": 351,
+        "width": 443,
+        "height": 274
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        52,
+        169,
+        452,
+        283
+      ],
+      "opaquePixels": 32131,
+      "transparentPixels": 84767,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 952,
+        "top": 383,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-08.png",
+      "sourceRect": {
+        "left": 1330,
+        "top": 351,
+        "width": 444,
+        "height": 274
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        60,
+        184,
+        436,
+        284
+      ],
+      "opaquePixels": 27548,
+      "transparentPixels": 90148,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1428,
+        "top": 383,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-09.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 625,
+        "width": 443,
+        "height": 262
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        60,
+        67,
+        448,
+        255
+      ],
+      "opaquePixels": 33457,
+      "transparentPixels": 77425,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 766,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-10.png",
+      "sourceRect": {
+        "left": 443,
+        "top": 625,
+        "width": 444,
+        "height": 262
+      },
+      "canvas": [
+        476,
+        383
+      ],
+      "alphaBounds": [
+        58,
+        69,
+        448,
+        255
+      ],
+      "opaquePixels": 33668,
+      "transparentPixels": 77269,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 476,
+        "top": 766,
+        "width": 476,
+        "height": 383
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create Cookie animation sprite sheet set 71 \"melt\" as high-resolution transparent PNG, ideally 2048px wide. Reference defines Cookie identity: orange tabby, cream chest/muzzle, blue eyes, red collar/gold bell, warm dark outline. EXACTLY 10 ordered poses in invisible equal grid 4 columns x 3 rows; unused final cells stay EMPTY. Read left to right top to bottom. Generous 15% safe clearance around each full cat INCLUDING tail, effects and props; no cross-cell overlap or clipped anatomy. Fixed orthographic view, fixed head diameter and consistent character scale in EVERY cell and animation, no auto-fitting each pose. One common ground line at 82% of cell height for grounded poses; jumping moves above it, never moves baseline. For top-hanging moves paws at 10% cell height. Seated REST pose: front-facing sitting, both front paws down, tail curled to CAT'S LEFT (viewer's RIGHT), same rest at start/end wherever action asks seated rest. Reference tail is upright; deliberately curl it beside paws instead for rest. Tail continuously attached at rump and visible outside body silhouette, never through torso. Crisp clean style matching reference. Actual alpha transparency, no background, checkerboard, guides, frames, labels, title, cursors or hands. No text except explicitly requested tiny effects or badge. The ONLY props/effects are those in action. Shape changes in squish/melt/pull-stretch are intentional deformation, NOT camera zoom. Action sequence: Seated rest gradually softens into increasingly low sleepy orange cat puddle, eyes close, ends sleeping puddle. Last2 frames gentle breathing with small Zzz symbols, loop9-10. Does NOT return seated.",
+  "sheetSize": [
+    1904,
+    1149
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}

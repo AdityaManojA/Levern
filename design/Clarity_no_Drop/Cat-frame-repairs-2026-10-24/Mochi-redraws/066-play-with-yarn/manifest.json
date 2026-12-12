@@ -1,0 +1,201 @@
+{
+  "character": "Mochi",
+  "sourceSet": 66,
+  "name": "play-with-yarn",
+  "kind": "redraw",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "loop": null,
+  "fps": null,
+  "oldV3Folders": [
+    "066-play-with-yarn"
+  ],
+  "nativeSheet": [
+    1536,
+    1024
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        544,
+        544
+      ],
+      "alphaBounds": [
+        74,
+        193,
+        500,
+        517
+      ],
+      "opaquePixels": 49050,
+      "transparentPixels": 203044,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 544,
+        "height": 544
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 512,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        544,
+        544
+      ],
+      "alphaBounds": [
+        76,
+        229,
+        461,
+        518
+      ],
+      "opaquePixels": 45378,
+      "transparentPixels": 208036,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 544,
+        "top": 0,
+        "width": 544,
+        "height": 544
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 1024,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        544,
+        544
+      ],
+      "alphaBounds": [
+        54,
+        229,
+        470,
+        513
+      ],
+      "opaquePixels": 44886,
+      "transparentPixels": 206393,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1088,
+        "top": 0,
+        "width": 544,
+        "height": 544
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        544,
+        544
+      ],
+      "alphaBounds": [
+        136,
+        156,
+        506,
+        440
+      ],
+      "opaquePixels": 47538,
+      "transparentPixels": 206545,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 544,
+        "width": 544,
+        "height": 544
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 512,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        544,
+        544
+      ],
+      "alphaBounds": [
+        110,
+        116,
+        454,
+        443
+      ],
+      "opaquePixels": 45278,
+      "transparentPixels": 207105,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 544,
+        "top": 544,
+        "width": 544,
+        "height": 544
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 1024,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        544,
+        544
+      ],
+      "alphaBounds": [
+        50,
+        124,
+        467,
+        454
+      ],
+      "opaquePixels": 47279,
+      "transparentPixels": 204925,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1088,
+        "top": 544,
+        "width": 544,
+        "height": 544
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create transparent PNG replacement animation sheet Mochi 66-play-with-yarn. Reference is character identity/style only. Mochi: slim black cartoon cat with long triangular ears, white inner ears, big simple white eyes and small black pupils, narrow grey highlights separating black legs, no collar, no coloured fur. Preserve reference identity, not an orange-cat recolour. Exactly 6 sequential full-body poses, 3 columns by 2 rows of equally sized invisible cells. One cat in each cell, generous transparent clearance on ALL four sides including tail and props; no cat crosses any cell boundary or touches another frame. No labels, text, grid, borders, shadows, background, motion trails or duplicate cats. Fixed orthographic camera, consistent head diameter, limb lengths and body proportions across all frames. Preserve natural stretching of poses without resizing character. Fixed ground baseline except intentional vertical movement in jumps/falls. Tail attached to rump, visible outside torso silhouette, never passes through torso, maintain continuity. Read left to right then top to bottom. Clean crisp illustration matching reference. Real alpha transparency. Action: Black cat reaches toward red yarn ball, taps, follows rolling ball, catches it with other paw, holds it briefly, releases and sits. Short yarn strand never crosses cat silhouette or adjacent cells. This is a frame sequence for a reactive app, not a collage of unrelated poses.",
+  "sheetSize": [
+    1632,
+    1088
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}

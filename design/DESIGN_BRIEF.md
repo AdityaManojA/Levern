@@ -58,78 +58,53 @@ Rose #F7B5C2 from v1 is retired. Lilac #D4C4F2 sits close to the mascot card's l
 ## Customise page
 Navigation (above) · Priorities (rename all six tiers; colours stay fixed) · Mochi (roam on/off, walk speed — Slow by default, with the walk cycle played in step with his speed, sounds, patience) · Goals and sound (daily target, volume, preview sounds, theme).
 
-## Mochi (source of truth: `design/mochi design.png`)
-The art is the character sheet itself. `design/mochi/extract.py` cuts every pose and rig part out of the sheet into transparent PNGs in `design/mochi/png/` (background removed, white eyes and leg lines kept). The prototype, `design/mochi/sheet.html` and Figma all use those cut-outs; nothing is redrawn. Figma: Components → "Mochi (sheet)" (22 poses) and "Mochi parts (rig)" (10 parts), plus the "Mochi · character sheet" board.
+## Mochi v2 (source of truth: `design/New frames/`)
+Character sheet: `mochi original design.png`. Animation art: the six sheets `Mochi Cat Animation Sprite Sheet Collection1–6.png`, 110 animations in blocks of 5–14 cells, each cell with a green ground line and a dashed centre line. Mochi v1 (earlier sheets, cutters, frames) is archived in `design/mochi/v1-archive/` and nothing uses it.
 
-| Sheet section | Poses | When Mochi uses them |
-|---|---|---|
-| Main poses | sit, sitside, stand, walk, lookup, lookback | Rests on the nav bar, roams along it (hopping over +), looks up when listening or when a P1 is due, looks back while sulking |
-| Idle & ambient | blink, twitch, lookaround, track, melt | Blinks every 3–6 s, random ear twitch and look-around, turns to your finger and to scrolling, melts asleep after 25 s idle (9 s on Plan) |
-| Touch | boop, squish, pickup | Tap = boop with a heart; double tap = squish; long press = pick him up and drag him, let go to drop |
-| Feedback | celebrate, grumpy | Celebrate: quest done or saved, daily target hit, questline done. Grumpy: errors (e.g. saving a quest with no name), tapped past Patience, a P1 still open |
-| UI integration | stretch, chase, box, helper, toast-success, toast-error | Pull-to-refresh on Quests, loading screen, empty Quests list, corner helper (roaming off) and peeking over the add sheet, success/error toasts |
+**Pipeline** (`design/mochi/v2/`, run in order after adding or changing a sheet):
+1. `cut.py`: finds every block and cell (header bars, then ground lines, then the dashed centre lines, which give the true cell count even where the art hides a separator) and cuts each cell to a transparent image: paper, separators, shadows and guides removed; props, walls and effects kept; cursor icons removed; each shape belongs to the cell that holds most of it. New sheets: add their animation names to `anims.py`.
+2. `build.py`: turns cells into finished frames.
+   - One canonical resting pose **R**: the most typical Idle Breathing frame.
+   - One size: each animation is scaled so its resting frames are exactly R's height (64px in the app). The walk cycle is scaled frame by frame to the standing height, because generated walk frames pulse up to 10%.
+   - One axis and one ground: every frame is placed at sub-pixel precision with the centre line of his body on the axis and his paws on the ground line. Jumps keep their height.
+   - Locking: a frame that is the same drawing as R, merely redrawn, takes R's own pixels everywhere except where it really changes (eyes, ears, mouth, effects). Same drawing means the outline agrees within 1.25px outside the changed parts; anything else is a different drawing and plays as drawn, because grafting two drawings makes doubled ears. Consecutive near-identical frames are locked to each other the same way, so holds never boil.
+   - Hand-offs: an animation whose first or last frame is the same drawing as R starts or ends on R exactly (pixel-identical). The others blend in and out with a 110ms crossfade.
+   - Breathing is drawn from R itself (chest and head rise 1.6%, paws planted, 12 frames). The generated breathing frames were only redraw wobble.
+   - Output: `out/strips/<anim>.png` (one strip per app animation, played by moving the strip, so nothing loads mid-animation), `out/frames/`, `out/library/` (all 110 source animations), and `prototype/mochi-v2.js` (the manifest).
+3. `check.py`: must-pass checks, exits non-zero on failure: axis, ground, resting size, resting identity, walk height, symmetric canvases, strip sizes, leftover guide pixels.
+4. `prototype/mochi-lab.html`: every animation playing at 2x on its axis and ground line, with the resting pose behind it, mirroring, speed and frame step; also browses all 110 source animations.
 
-**Animations** (source: `design/mochi animations.webp`, cut by `design/mochi/extract_frames.py` into `design/mochi/frames/<name>/01–10.png`; Figma page "Mochi · animations"):
+**Hand-off quality, measured.** Blink and Ear Twitch start and end on R exactly, pixel-identical. Most other animations start from a slightly different drawing of the sitting cat: 0.78–0.92 overlap with R, and an outline 2–3px away along long stretches. That is too far to lock without grafting two drawings into one, so they blend in and out with the crossfade. Position, ground and size stay exact through every hand-off; only the drawing changes. Art whose first and last frames repeat the resting pose exactly will lock automatically.
 
-| Animation | Plays | Speed |
-|---|---|---|
-| blink | every 3–6 s while resting | 16 fps |
-| twitch, lookaround | random idle | 12 / 8 fps |
-| track | turns to your finger or a scroll | 12 fps |
-| melt | 25 s idle (9 s on Plan); holds frames 9–10 (zzz); plays backwards to wake | 8 fps |
-| boop, squish | tap, double tap | 13 / 14 fps |
-| pickup | long press: 1–5, dangles on 5–6 while held, 7–10 when dropped | 13 fps |
-| celebrate, grumpy | success, error | 12 / 11 fps |
+**Figma:**
+- Components → **Mochi v2**: 12 pose variants on one baseline (rest, walk, box, sleep, side, boop, celebrate, grumpy, heart, peek, wave, blink). Every Mochi on the screens, onboarding and tour now uses it.
+- Page **Mochi v2 · animations**: all 54 app animations as filmstrips, with when each plays and how it meets the resting pose, plus all 110 source animations (library-only ones are marked).
+- The old page is renamed **Mochi v1 · animations (archived)**.
 
-Resting pose = blink frame 1, so every animation starts and ends on the same frame.
+`seqs.py` lists the ~55 animations the app plays, assembled from source cells. It also records three things: generated blocks that restart halfway, which are trimmed; blocks drawn as two takes, where the cleaner one is chosen; and `BROKEN` source animations whose art ignores its own grid (Fall Asleep, Knock Over, Play with Yarn, Pull Object, Hunt Stalk, Peek, Peek from Behind), which stay library-only.
 
-**Second sheet** (`design/mochi animations 2.webp`, cut by `design/mochi/extract_frames2.py`, which finds each card from its frame number because the cards touch):
+**Engine** (`prototype/mochi-engine.js`). Rules, each fixing an old bug:
+- He is placed by his body: every canvas has his body centre at `ax` and his paws at `gy`.
+- Image and position change in one step.
+- No CSS animation or transition ever touches his art; a self-check at start reports it.
+- Mirroring is around his body, and resting or sitting-end frames are never mirrored, so his tail never swaps sides.
+- Idles start on the first breathing frame.
+- Animations missing from the manifest are refused.
 
-| Animation | Plays |
+He lives just under the nav bar's layer, so he walks behind the raised + button.
+
+| Situation | Animation |
 |---|---|
-| standup, turn, walk, hop, sitdown | Moving along the nav: stands up, turns if facing the wrong way (the turn plays backwards for left to right), walks, hops over the + mid-walk, sits down on arrival |
-| breathe | Resting loop (replaces the still pose) |
-| stormoff, sulk, turnback | Annoyed past Patience: storms off, sulks with his back turned, turns back with "…fine." |
-| ptr-stretch, ptr-hang, ptr-snap | Pull-to-refresh on Quests: the stretch frame follows your finger, he hangs at full stretch, then snaps back and spins on release |
-| chase | Loading screen |
-| boxpop | Empty Quests list |
-| peek-rise, peek-duck | Rises over the add sheet when it opens, ducks back down when it closes |
-| helper-idle | Corner helper when roaming is off |
-| toast-celebrate, toast-grumpy | Animated Mochi in success and error toasts |
-
-Hop card 2 on the sheet only holds the + button, so the hop has 7 frames.
-
-**Hover** (`design/mochi hover.webp`, `extract_frames2.py hover`): Mochi follows the pointer one frame at a time. Within about 90px only his eyes move (eyes-lr / eyes-rl); further out his head and body turn (look-lr / look-rl). The left-to-right strips play while the pointer moves right, the right-to-left strips while it moves left. If the pointer rests near him for 1.3 s he does the curious head tilt; after 2.6 s without movement he eases back to looking ahead and resumes breathing.
-
-**Sheet 3** (`design/mochi frames3.png`, `extract_frames3.py`): 13 more animations, 11–14 frames each. Mouse-cursor icons drawn in the cards are removed, since the real pointer or finger plays that part.
-
-| Animation | When it plays |
-|---|---|
-| yawn | Random idle; also the first half of falling asleep (yawn, then melt) |
-| loaf | Random idle: settles into a loaf, breathes there for 4–7 s, sits back up |
-| suspicious | Random idle; when you un-tick a done quest ("hmm… sure?") |
-| balance | Rare random idle: tail balance on a post |
-| bonk | Tap on his head (a tap on his body is still a boop) |
-| stomp | One tap before his patience runs out ("hey!") |
-| pounce | Rest the pointer low beside him (50–170px away) for about 1 s: he pounces up to 70px toward it |
-| cursor-chase | Wiggle the pointer side to side next to him: he chases it up to 50px |
-| sprint | Zoomies: about 1 in 5 long walks on Home or Quests becomes a dash (crouch, run loop, skid, sit) |
-| notify | A new quest is saved: he catches its badge ("new quest!") |
-| button | Daily target hit: he presses the big button ("target hit!") |
-| wipe | Last quest ticked: he wipes the slate clean ("all clean!") |
-| cry | Settings reset ("my settings…") |
-
-**No jitter between animations:** `design/mochi/build_manifest.py` gives every animation the same reference point. It is measured on Mochi himself (the largest shape, so props, tears and marks never move it): the centre line of his body (the middle of the widest solid slice through each torso row, which ignores the tail) and the line his feet stand on.
-- **Every frame** stores its own body centre line (`axs`), and the prototype puts that line on his position each time the frame changes, in the same step as the image. The cut frames are not evenly registered (in blink, the cat sat up to 16px apart from card to card), so placing by one anchor per animation made him wander left and right during idles. Measured on screen, his body now holds within 1px through every idle and the whole walk chain (stand up → turn → walk → hop → sit → turn).
-- The feet line slides from the first to the last frame of one-shot animations (sitting down sinks about 4px); loops keep one feet line.
-- The small loops drawn outside Mochi (loading chase, box pop, pull to refresh, toasts) are not registered.
-- **One scale per sheet**, normalised so the sitting cat is 64px on every sheet. An earlier per-animation sizing made him shrink when the stand-up handed over to the walk, so it is not used.
-- Side-on animations that end sitting (sprint, pounce, wipe) end unmirrored, so they meet the left-facing rest pose. The sprint switches on its back-view frame, where the change cannot be seen.
-
-Re-run it after adding or re-cutting frames.
-
-- **Annoyed:** taps within 6 s are counted. One before the limit he stomps and says "hey!", at the limit "stop it…", past the limit (default 5, Patience in Customise) he goes grumpy, says "Hmph! Enough.", storms off and sulks looking back for about 5 s, ignoring taps. Then: "…fine."
-- **Page moods:** Home wanders · Quests walks more and reacts to open P1s · Plan melts asleep quickly · Customise watches your finger.
+| Resting | breathing loop; blink every 3–6 s; random idles (ear twitch, look around, yawn, sneeze, sniff, face wash, groom, scratch, spot, stretch, back stretch, tail wrap, look back, sitting pretty), favouring ones that start and end on R |
+| Roaming | get up (seated turn to the right, or straight up to the left), walk (in step with Walk speed), sit back down by playing the get-up backwards; about 1 in 7 long walks are zoomies (sprint, skid, sit) |
+| Tap / head tap / double tap | boop / head bonk ("ow!") / startled |
+| Long press | heart eyes, purring, held until you let go |
+| Patience | one tap before the limit: stomp "hey!"; at the limit: grumpy "stop it…"; past it: grumpy, then turns his back (ignore) for 4.5 s, then "…fine." |
+| Pointer | watches it (look around frames, one step at a time); wiggle it: chase; rest it low beside him: pounce |
+| Sleep | lie down, sleep loop (zzz), get up; after 25 s idle (9 s on Plan) |
+| App events | quest done: celebrate · questline done: victory dance · daily target: button push · last quest done: screen wipe · un-tick: suspicious · new quest: notification catch · P1 open: surprised, then grumpy · dragging a quest or the mic: spot · settings reset: dramatic cry · closing the add sheet: look back "pfft" |
+| Add sheet open | peeks over its top edge (edge peek, wall removed, clipped at the edge), rising up and ducking back down |
+| Elsewhere | loading: tail chase · empty list: box peek · toasts: celebrate / grumpy · pull to refresh: stretch as you pull, happy spin on release |
 
 ## Onboarding (Figma page "Onboarding")
 1. Welcome: Mochi, "Welcome to TaskFlow" ("a calm to-do list that feels like a game"), Get started
@@ -155,13 +130,6 @@ Each step is the real screen, duplicated, with a dimmed overlay, a butter-yellow
 | 7 | Dashboard | Bottom nav and + button | Get around |
 | 8 | Customise | Navigation card | Make it yours |
 | 9 | Dashboard | Mochi on the nav (round spotlight, pulse rings, "tap!" badge) | Meet Mochi. There is no Next button: the tour ends when the user taps the cat, which plays the mascot sound |
-
-## Reminders (prototype: `design/prototype/reminders.js`, `reminders.css`)
-- **Set one:** the "Reminder" row in the add sheet (None, In 1 min, In 15 min, In 1 hour, Tonight 8 pm, Tomorrow 9 am, Pick a time), or the bell on any quest card. Cards show "⏰ in 12 min" until it is due.
-- **When it is due:** a system notification (browser Notification API; permission is asked the first time you set a reminder), an in-app toast, Mochi plays "notify" ("reminder!"), and the quest card gets a bold outline and a "due now" chip.
-- **Count badge:** the red number on the bell in the status bar and on the Quests tab is the number of due reminders. It also shows in the tab title ("(2) TaskFlow") and on the app icon where the Badging API exists. A reminder leaves the count when the quest is done, snoozed (10 min) or dismissed in the bell panel.
-- **Fallback:** if notifications are blocked, unsupported, or switched off in Customise → Reminders, everything still works in the app. Customise → Reminders → "Test reminder" fires one in 10 s.
-- Prototype limit: reminders only fire while the page is open; real background delivery needs a service worker and push (or the native app's local notifications).
 
 ## Rules to build
 - **Streak:** a day counts when at least the daily target (default 5) is completed. Missing a day resets it.

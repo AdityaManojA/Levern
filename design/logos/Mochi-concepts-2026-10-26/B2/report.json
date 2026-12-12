@@ -1,0 +1,24 @@
+{
+  "label": "B2",
+  "direction": "Focused Mochi",
+  "rationale": "Calm concentration and a friendly companion for focus sessions; compact seated silhouette and thick curled tail.",
+  "corner": "lower-right",
+  "colors": {
+    "subject": [
+      "#201F1D",
+      "#FFF6E8"
+    ],
+    "background": "#B9E7CC"
+  },
+  "provider": "built-in image_gen",
+  "model": "undisclosed by tool schema",
+  "constraintDelivery": "main-prompt constraints",
+  "constraints": "Use no text or watermark. Add no borders, frames, cards, or presentation masks. Include one character only, with no extra subjects or scenery. Use no fragile lines, sharp tips, unnecessary outlines, tiny details, or decorative marks. Add no photorealistic material, dramatic bevel, glossy hotspot, deep occlusion, extrusion, strong three-dimensional rendering, or external cast shadow. Keep the background solid and uniform, with no texture, vignette, or lighting variation.",
+  "prompt": "Create one complete full-bleed 1:1 square image, approximately 1536 × 1536.\nBackground: fill the entire square with solid gently muted mint green #B9E7CC. Keep mint green visible in every open area and in the corners not occupied by the character; the assigned emergence corner must be occupied by the character.\nSubject: one extremely simplified, cute, endearing black cat named Mochi. Use the reference ONLY for Mochi's identity, not its sprite-sheet layout: preserve his original compact round body, full soft cheeks, large rounded head, short body and stubby limbs; do not make him slender, long-legged or elongated. Translate him into a calm compact seated silhouette with a thick curled tail merging into the body as one large curved form. Both cat ears must remain visible, their ends visibly blunt and rounded. No collar. His personality is calm attention and gentle concentration.\nComplexity: use only 4–7 large basic shapes and at most two broad internal color regions. Use two simple small cream eyes with black pupils, no mouth. Remove nonessential anatomy, outlines, texture, whisker strokes, and decoration. Keep the character readable at 32 × 32.\nColor behavior: exactly three semantic colors: soft black #201F1D for the dominant cat silhouette, warm cream #FFF6E8 for the simple face marks and restrained continuous inner defining region, and mint green #B9E7CC for the background. Keep the character predominantly BLACK, not a white-chested bicolor cat. Keep these three color families clearly separated.\nComposition: keep the character upright and emerging from the assigned lower-right, filling about 85–95% of the square. A seated lower body can crop naturally at bottom and assigned side, but keep both ears and the thick tail curl recognizable. Never center or bottom-center the character.\nStyle: make simplification, cuteness, and lovable baby-like appeal the strongest qualities. Use large soft forms, compact proportions, thick rounded contours, and an ultra-clean graphic treatment. Prefer one clear shape over several explanatory details. Add an extremely, extremely subtle, almost imperceptible sense of depth through a barely-there neo-skeuomorphic treatment.\nFinish: show only the character on the full-canvas background, with clean surfaces and normal square outer corners.\nConstraints: Use no text or watermark. Add no borders, frames, cards, or presentation masks. Include one character only, with no extra subjects or scenery. Use no fragile lines, sharp tips, unnecessary outlines, tiny details, or decorative marks. Add no photorealistic material, dramatic bevel, glossy hotspot, deep occlusion, extrusion, strong three-dimensional rendering, or external cast shadow. Keep the background solid and uniform, with no texture, vignette, or lighting variation.",
+  "source": "C:\\Users\\adity\\.codex\\generated_images\\01a17484-7b7f-7fc3-9d02-2e1e31eeafe8\\exec-5cef0320-3559-4b51-aa46-08179025d58b.png",
+  "savedPath": "C:\\Users\\adity\\Documents\\Codex\\2026-10-23\\referenced-chatgpt-conversation-this-is-an\\outputs\\TaskFlow-logo-concepts\\B2\\image.png",
+  "dimensions": [
+    1254,
+    1254
+  ]
+}

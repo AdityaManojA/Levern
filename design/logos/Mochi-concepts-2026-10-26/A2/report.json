@@ -1,0 +1,29 @@
+{
+  "label": "A2",
+  "corner": "lower-right",
+  "prompt": "Create one complete full-bleed 1:1 square image, approximately 1536 × 1536.\nBackground: fill the entire square with solid muted butter yellow #E8CD76. Keep this yellow visible in every open area and in corners not occupied by the character; the assigned emergence corner must be occupied by the character.\nSubject: one extremely simplified, cute curious Mochi black kitten. The supplied reference shows the existing Mochi character: preserve his compact round black form, full cheeks, short body, large round head and simple white eyes. Abstract him into a close, friendly round face with both ears visible, looking gently upward with curious eyes. Ears have visibly blunt rounded tips, not sharp tips. Do not make him thin or long. No collar.\nComplexity: use only 4–7 large basic shapes, one soft continuous silhouette and at most two broad internal color regions. Use two simple cream eyes with black pupils; omit nose, whiskers and mouth. Make his paired rounded ears the only defining extra silhouette feature. No body anatomy detail. Keep the character readable at 32 × 32.\nColor behavior: exactly three semantic colors: black #171614 for the dominant subject, warm cream #FFF7E8 for facial marks and a simple broad continuous inner face accent where needed, and the muted butter yellow background. Keep the black identity dominant. No additional semantic colors.\nComposition: keep the character upright and emerging from the lower-right, filling about 85–95% of the square. The head and cheeks dominate, with a compact shoulder mass merging into the occupied corner. Both ears remain visible. Cropping at bottom or assigned side is welcome. Never center or bottom-center the character; no rotation.\nStyle: simplification, cuteness, lovable baby-like appeal, large soft forms, compact proportions, thick rounded contours, ultra-clean graphic treatment. Prefer one clear shape over explanatory detail. Add an extremely, extremely subtle, almost imperceptible sense of depth through a barely-there neo-skeuomorphic treatment.\nFinish: show only the character on the full-canvas background, with clean surfaces and normal square outer corners.\nConstraints: Use no text or watermark. Add no borders, frames, cards, or presentation masks. Include one character only, with no extra subjects or scenery. Use no fragile lines, sharp tips, unnecessary outlines, tiny details, or decorative marks. Add no photorealistic material, dramatic bevel, glossy hotspot, deep occlusion, extrusion, strong three-dimensional rendering, or external cast shadow. Keep the background solid and uniform, with no texture, vignette, or lighting variation.",
+  "source": "C:\\Users\\adity\\.codex\\generated_images\\01a17484-48bb-79d3-ba47-309393aa602d\\exec-ad43594c-7420-4c25-bada-140ab5ae6060.png",
+  "provider": "built-in image_gen",
+  "model": "undisclosed",
+  "constraintMode": "main-prompt constraints",
+  "colors": {
+    "subject": [
+      "#171614",
+      "#FFF7E8"
+    ],
+    "background": "#E8CD76"
+  },
+  "direction": "Curious Mochi",
+  "rationale": "Friendly productivity companion with an inquisitive round face.",
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "requestedDimensions": {
+    "width": 1536,
+    "height": 1536
+  },
+  "constraints": "Use no text or watermark. Add no borders, frames, cards, or presentation masks. Include one character only, with no extra subjects or scenery. Use no fragile lines, sharp tips, unnecessary outlines, tiny details, or decorative marks. Add no photorealistic material, dramatic bevel, glossy hotspot, deep occlusion, extrusion, strong three-dimensional rendering, or external cast shadow. Keep the background solid and uniform, with no texture, vignette, or lighting variation.",
+  "image": "C:/Users/adity/Documents/Codex/2026-10-23/referenced-chatgpt-conversation-this-is-an/outputs/TaskFlow-logo-concepts/A2/image.png",
+  "preservation": "Original generated PNG copied without edits or resizing; one generation, no retries or selection."
+}

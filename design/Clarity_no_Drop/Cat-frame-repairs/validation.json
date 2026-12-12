@@ -1,0 +1,79 @@
+{
+  "sheets": 21,
+  "frames": 168,
+  "issues": [
+    {
+      "animation": "fall",
+      "character": "Cookie",
+      "frame": "frame-04.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 21
+    },
+    {
+      "animation": "play-pounce",
+      "character": "Cookie",
+      "frame": "frame-05.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 12
+    },
+    {
+      "animation": "run-fast",
+      "character": "Cookie",
+      "frame": "frame-05.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 8
+    },
+    {
+      "animation": "climb-onto-surface",
+      "character": "Cookie",
+      "frame": "frame-01.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 211
+    },
+    {
+      "animation": "climb-onto-surface",
+      "character": "Cookie",
+      "frame": "frame-05.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 205
+    },
+    {
+      "animation": "slide",
+      "character": "Cookie",
+      "frame": "frame-02.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 9
+    },
+    {
+      "animation": "push",
+      "character": "Cookie",
+      "frame": "frame-06.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 168
+    },
+    {
+      "animation": "pull-object",
+      "character": "Mochi",
+      "frame": "frame-01.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 41
+    },
+    {
+      "animation": "pull-object",
+      "character": "Mochi",
+      "frame": "frame-02.png",
+      "empty": false,
+      "noTransparency": false,
+      "borderPixels": 36
+    }
+  ],
+  "notes": "Border pixels require review: props at boundaries may be intentional. Automated checks cannot verify choreography or character-scale consistency."
+}

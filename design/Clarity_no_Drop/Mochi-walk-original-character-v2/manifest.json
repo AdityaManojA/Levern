@@ -1,0 +1,207 @@
+{
+  "character": "Mochi",
+  "animation": "walk",
+  "sourceAnimation": "007-walk-cycle",
+  "frameCount": 12,
+  "fps": 10,
+  "loop": [
+    1,
+    12
+  ],
+  "facing": "R",
+  "columns": 4,
+  "rows": 3,
+  "frameSize": [
+    394,
+    394
+  ],
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 362,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 394,
+        "top": 0,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 724,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 788,
+        "top": 0,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 1086,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 1182,
+        "top": 0,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 0,
+        "top": 394,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 362,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 394,
+        "top": 394,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-07.png",
+      "sourceRect": {
+        "left": 724,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 788,
+        "top": 394,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-08.png",
+      "sourceRect": {
+        "left": 1086,
+        "top": 362,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 1182,
+        "top": 394,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-09.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 0,
+        "top": 788,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-10.png",
+      "sourceRect": {
+        "left": 362,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 394,
+        "top": 788,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-11.png",
+      "sourceRect": {
+        "left": 724,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 788,
+        "top": 788,
+        "width": 394,
+        "height": 394
+      }
+    },
+    {
+      "file": "frame-12.png",
+      "sourceRect": {
+        "left": 1086,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      },
+      "sheetRect": {
+        "left": 1182,
+        "top": 788,
+        "width": 394,
+        "height": 394
+      }
+    }
+  ],
+  "validation": {
+    "transparent": true,
+    "nonempty": true,
+    "noCropEdgeContact": true,
+    "playbackTested": false
+  },
+  "prompt": "Faithful cleanup/redraw of the ORIGINAL Mochi walk animation shown in the reference contact sheet. This is identity preservation, NOT a character redesign. Reference is the ORIGINAL character and must be followed closely. Produce exactly 12 consecutive walking frames in 4 columns x 3 rows, facing right, transparent background. Preserve the compact CHUBBY rounded black kitten silhouette: short deep rounded torso, broad chest and belly, large round head with full cheeks and short blunt muzzle, short stubby legs and rounded paws, moderately sized triangular ears, simple small white eyes with black pupils, short subtle whiskers, thick upright J-shaped tail curved up behind rump. Tail is upright as in the original, NOT a long horizontal tail. Do NOT make torso elongated, legs long or skinny, head narrow, ears oversized, eyes huge, or character sleek/slender. Match original relative head/body/leg/tail dimensions closely. Flat solid black silhouette with only very subtle grey interior lines like reference; white inner-ear accents. No collar. Improve clarity and make leg phases read as one gentle quadruped walk, retaining original poses' feel. Fixed scale, same head and body size across all 12 cells; common ground line and small natural body bob; loop1-12 at10fps. Generous transparent margins around each frame including upright tail; full body visible, no overlap or clipping. No text, labels, cell borders, guide lines, ground shadows, checkerboard or cream background. The reference cream colour is just a viewing background and must be removed in output. Actual transparent alpha. The original image's body proportions are the controlling reference."
+}

@@ -1,0 +1,259 @@
+{
+  "character": "Cookie",
+  "sourceSet": 41,
+  "name": "sniff",
+  "kind": "redraw",
+  "frameCount": 8,
+  "columns": 4,
+  "rows": 2,
+  "loop": null,
+  "fps": null,
+  "oldV3Folders": [
+    "041-c-sniff"
+  ],
+  "nativeSheet": [
+    1774,
+    887
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 443,
+        "height": 443
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        124,
+        130,
+        413,
+        440
+      ],
+      "opaquePixels": 51360,
+      "transparentPixels": 137009,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 443,
+        "top": 0,
+        "width": 444,
+        "height": 443
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        104,
+        140,
+        401,
+        437
+      ],
+      "opaquePixels": 48373,
+      "transparentPixels": 140356,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 480,
+        "top": 0,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 887,
+        "top": 0,
+        "width": 443,
+        "height": 443
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        96,
+        142,
+        397,
+        436
+      ],
+      "opaquePixels": 46561,
+      "transparentPixels": 139519,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 960,
+        "top": 0,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 1330,
+        "top": 0,
+        "width": 444,
+        "height": 443
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        57,
+        152,
+        374,
+        437
+      ],
+      "opaquePixels": 48769,
+      "transparentPixels": 141339,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1440,
+        "top": 0,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 443,
+        "width": 443,
+        "height": 444
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        104,
+        83,
+        419,
+        383
+      ],
+      "opaquePixels": 49415,
+      "transparentPixels": 138333,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 476,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 443,
+        "top": 443,
+        "width": 448,
+        "height": 444
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        113,
+        91,
+        458,
+        380
+      ],
+      "opaquePixels": 49611,
+      "transparentPixels": 140402,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 480,
+        "top": 476,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-07.png",
+      "sourceRect": {
+        "left": 891,
+        "top": 443,
+        "width": 439,
+        "height": 444
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        106,
+        83,
+        408,
+        383
+      ],
+      "opaquePixels": 52078,
+      "transparentPixels": 133132,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 960,
+        "top": 476,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-08.png",
+      "sourceRect": {
+        "left": 1330,
+        "top": 443,
+        "width": 444,
+        "height": 444
+      },
+      "canvas": [
+        480,
+        476
+      ],
+      "alphaBounds": [
+        109,
+        72,
+        396,
+        388
+      ],
+      "opaquePixels": 51922,
+      "transparentPixels": 137083,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1440,
+        "top": 476,
+        "width": 480,
+        "height": 476
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create transparent PNG replacement animation sheet Cookie 41-sniff. Reference is character identity/style only. Orange tabby kitten, cream muzzle/chest, blue eyes, red collar with gold bell, warm dark outlines. Exactly 8 sequential full-body poses, 4 columns by 2 rows of equally sized invisible cells. One cat in each cell, generous transparent clearance on ALL four sides including tail and props; no cat crosses any cell boundary or touches another frame. No labels, text, grid, borders, shadows, background, motion trails or duplicate cats. Fixed orthographic camera, consistent head diameter, limb lengths and body proportions across all frames. Preserve natural stretching of poses without resizing character. Fixed ground baseline except intentional vertical movement in jumps/falls. Tail attached to rump, visible outside torso silhouette, never passes through torso, maintain continuity. Read left to right then top to bottom. Clean crisp illustration matching reference. Real alpha transparency. Action: Standing cat lowers nose toward ground, sniffs left then right, pauses, raises head back to standing. This is a frame sequence for a reactive app, not a collage of unrelated poses.",
+  "sheetSize": [
+    1920,
+    952
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}

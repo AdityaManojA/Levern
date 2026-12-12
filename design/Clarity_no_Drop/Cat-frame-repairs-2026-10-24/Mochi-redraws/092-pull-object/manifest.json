@@ -1,0 +1,375 @@
+{
+  "character": "Mochi",
+  "sourceSet": 92,
+  "name": "pull-object",
+  "kind": "redraw",
+  "frameCount": 12,
+  "columns": 4,
+  "rows": 3,
+  "loop": null,
+  "fps": null,
+  "oldV3Folders": [
+    "092-pull-object"
+  ],
+  "nativeSheet": [
+    1448,
+    1086
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 418,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        72,
+        183,
+        428,
+        366
+      ],
+      "opaquePixels": 24780,
+      "transparentPixels": 119367,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 418,
+        "top": 0,
+        "width": 306,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        46,
+        174,
+        298,
+        365
+      ],
+      "opaquePixels": 22845,
+      "transparentPixels": 81834,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 450,
+        "top": 0,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 724,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        85,
+        152,
+        338,
+        365
+      ],
+      "opaquePixels": 22939,
+      "transparentPixels": 102486,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 900,
+        "top": 0,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 1086,
+        "top": 0,
+        "width": 362,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        55,
+        136,
+        341,
+        365
+      ],
+      "opaquePixels": 25149,
+      "transparentPixels": 99702,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1350,
+        "top": 0,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 362,
+        "width": 371,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        62,
+        107,
+        382,
+        335
+      ],
+      "opaquePixels": 24800,
+      "transparentPixels": 102886,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 394,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 371,
+        "top": 362,
+        "width": 353,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        51,
+        129,
+        355,
+        335
+      ],
+      "opaquePixels": 22584,
+      "transparentPixels": 99393,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 450,
+        "top": 394,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-07.png",
+      "sourceRect": {
+        "left": 724,
+        "top": 362,
+        "width": 358,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        37,
+        129,
+        351,
+        335
+      ],
+      "opaquePixels": 23646,
+      "transparentPixels": 99430,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 900,
+        "top": 394,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-08.png",
+      "sourceRect": {
+        "left": 1082,
+        "top": 362,
+        "width": 366,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        23,
+        137,
+        349,
+        336
+      ],
+      "opaquePixels": 22751,
+      "transparentPixels": 101826,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1350,
+        "top": 394,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-09.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 724,
+        "width": 374,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        67,
+        96,
+        385,
+        302
+      ],
+      "opaquePixels": 23707,
+      "transparentPixels": 103557,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 788,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-10.png",
+      "sourceRect": {
+        "left": 374,
+        "top": 724,
+        "width": 350,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        72,
+        75,
+        333,
+        300
+      ],
+      "opaquePixels": 24462,
+      "transparentPixels": 94655,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 450,
+        "top": 788,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-11.png",
+      "sourceRect": {
+        "left": 724,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        76,
+        87,
+        337,
+        301
+      ],
+      "opaquePixels": 23246,
+      "transparentPixels": 101322,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 900,
+        "top": 788,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-12.png",
+      "sourceRect": {
+        "left": 1086,
+        "top": 724,
+        "width": 362,
+        "height": 362
+      },
+      "canvas": [
+        450,
+        394
+      ],
+      "alphaBounds": [
+        65,
+        90,
+        323,
+        303
+      ],
+      "opaquePixels": 23766,
+      "transparentPixels": 99925,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1350,
+        "top": 788,
+        "width": 450,
+        "height": 394
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create transparent PNG replacement animation sheet Mochi 92-pull-object. Reference is character identity/style only. Mochi: slim black cartoon cat with long triangular ears, white inner ears, big simple white eyes and small black pupils, narrow grey highlights separating black legs, no collar, no coloured fur. Preserve reference identity, not an orange-cat recolour. Exactly 12 sequential full-body poses, 4 columns by 3 rows of equally sized invisible cells. One cat in each cell, generous transparent clearance on ALL four sides including tail and props; no cat crosses any cell boundary or touches another frame. No labels, text, grid, borders, shadows, background, motion trails or duplicate cats. Fixed orthographic camera, consistent head diameter, limb lengths and body proportions across all frames. Preserve natural stretching of poses without resizing character. Fixed ground baseline except intentional vertical movement in jumps/falls. Tail attached to rump, visible outside torso silhouette, never passes through torso, maintain continuity. Read left to right then top to bottom. Clean crisp illustration matching reference. Real alpha transparency. Action: Black cat approaches a small plain cardboard box with a short rope loop, grips loop with front paws, leans backward, pulls box incrementally left, pauses, pulls again, releases, sits satisfied. Maintain coherent consecutive action, rope in front of paws not across face. One cat and one box per cell. This is a frame sequence for a reactive app, not a collage of unrelated poses.",
+  "sheetSize": [
+    1800,
+    1182
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}

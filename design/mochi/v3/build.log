@@ -1,0 +1,202 @@
+canonical resting pose: idle-breathing frame 6 (mean overlap 0.971)
+  walk-cycle: no resting frame, sheet scale 0.683
+  cursor-chase: no resting frame, sheet scale 0.819
+  tail-balance: no resting frame, sheet scale 0.661
+  sneaky-walk: no resting frame, sheet scale 0.677
+  moonwalk: no resting frame, sheet scale 0.677
+  confused-spin-2: no resting frame, sheet scale 0.651
+  climb-up: no resting frame, sheet scale 0.750
+  side-roll: no resting frame, sheet scale 0.747
+  happy-spin: no resting frame, sheet scale 0.747
+  sad: no resting frame, sheet scale 0.747
+  angry: no resting frame, sheet scale 0.747
+  relax: no resting frame, sheet scale 0.747
+  play-pounce: no resting frame, sheet scale 0.747
+  box-peek: no resting frame, sheet scale 0.717
+  pull-object: no resting frame, sheet scale 0.838
+  carry-object: no resting frame, sheet scale 0.838
+  play-with-ball: no resting frame, sheet scale 0.838
+  hunt-stalk: no resting frame, sheet scale 0.838
+  pounce: no resting frame, sheet scale 0.838
+  land: no resting frame, sheet scale 0.838
+  slip: no resting frame, sheet scale 0.838
+  recover: no resting frame, sheet scale 0.838
+  play-in-water: no resting frame, sheet scale 0.691
+  peek-from-behind: no resting frame, sheet scale 0.691
+  a2-walk-right: no resting frame, sheet scale 0.641
+  a2-sit-down: no resting frame, sheet scale 0.637
+  a2-stand-up: no resting frame, sheet scale 0.637
+  a2-hop-over-button: no resting frame, sheet scale 0.637
+  a2-angry-walk: no resting frame, sheet scale 0.637
+  a2-sulk: no resting frame, sheet scale 0.637
+  a2-pull-refresh-stretch: no resting frame, sheet scale 0.637
+  a2-pull-refresh-hang: no resting frame, sheet scale 0.637
+  a2-pull-refresh-snap-spin: no resting frame, sheet scale 0.637
+  a2-loading-chase-dot: no resting frame, sheet scale 0.637
+  a2-box-pop: no resting frame, sheet scale 0.637
+  a2-peek-rise: no resting frame, sheet scale 0.637
+  a2-peek-duck: no resting frame, sheet scale 0.641
+  a2-corner-helper-idle: no resting frame, sheet scale 0.641
+  a2-toast-celebrate: no resting frame, sheet scale 0.637
+  a2-toast-grumpy: no resting frame, sheet scale 0.637
+  a3-cursor-chase: no resting frame, sheet scale 0.698
+  a3-tail-balance: no resting frame, sheet scale 0.674
+  a3-notification-catch: no resting frame, sheet scale 0.674
+  a3-button-push: no resting frame, sheet scale 0.702
+  a3-screen-wipe: no resting frame, sheet scale 0.693
+  mr-play-with-yarn: no resting frame, sheet scale 0.514
+  mr-pull-object: no resting frame, sheet scale 0.514
+  mr-walk: no resting frame, sheet scale 0.514
+  1 idle-breathing           scale 0.683  locked 9/10
+  2 blink                    scale 0.681  locked 9/10
+  3 ear-twitch               scale 0.675  locked 4/10
+  4 look-around              scale 0.667  locked 1/10
+  5 seated-turn              scale 0.671  locked 1/10
+  6 stand-up                 scale 0.712  locked 0/12
+  7 walk-cycle               scale 0.683  locked 0/12
+  8 boop                     scale 0.659  locked 1/10
+  9 big-yawn                 scale 0.694  locked 0/14
+ 10 head-bonk                scale 0.698  locked 0/14
+ 11 celebrate                scale 0.692  locked 0/14
+ 12 grumpy                   scale 0.693  locked 0/13
+ 13 cursor-pounce            scale 0.817  locked 0/12
+ 14 cursor-chase             scale 0.819  locked 0/12
+ 15 head-bonk-cursor         scale 0.819  locked 0/12
+ 16 sprint-skid              scale 0.830  locked 0/13
+ 17 tail-balance             scale 0.661  locked 0/12
+ 18 belly-flop               scale 0.708  locked 0/12
+ 19 tiny-sneeze              scale 0.691  locked 0/12
+ 20 curious-sniff            scale 0.681  locked 0/12
+ 21 ignore-user              scale 0.637  locked 0/12
+ 22 startled-jump            scale 0.655  locked 0/12
+ 23 dramatic-cry             scale 0.671  locked 0/12
+ 24 victory-dance            scale 0.673  locked 0/12
+ 25 suspicious-look          scale 0.656  locked 0/12
+ 26 confused-spin            scale 0.655  locked 0/12
+ 27 angry-stomp              scale 0.667  locked 0/12
+ 28 notification-catch       scale 0.688  locked 0/12
+ 29 button-push              scale 0.666  locked 0/7
+ 30 screen-wipe              scale 0.655  locked 0/10
+ 31 face-wash                scale 0.658  locked 0/12
+ 32 tail-hypnosis            scale 0.708  locked 0/12
+ 33 cursor-swipe             scale 0.677  locked 0/12
+ 34 follow-finger            scale 0.676  locked 0/12
+ 35 sneaky-walk              scale 0.677  locked 0/6
+ 36 moonwalk                 scale 0.677  locked 0/6
+ 37 trip-recover             scale 0.762  locked 0/6
+ 38 edge-peek                scale 0.676  locked 0/6
+ 39 heart-eyes               scale 0.634  locked 0/6
+ 40 suspicious-look-ext      scale 0.651  locked 0/6
+ 41 confused-spin-2          scale 0.651  locked 0/6
+ 42 notification-catch-ext   scale 0.641  locked 0/6
+ 43 button-push-ext          scale 0.651  locked 0/6
+ 44 screen-wipe-ext          scale 0.642  locked 0/6
+ 45 play-bow                 scale 0.688  locked 0/6
+ 46 roll                     scale 0.651  locked 0/6
+ 47 sleep                    scale 0.601  locked 0/6
+ 48 stretch                  scale 0.614  locked 0/6
+ 49 groom                    scale 0.625  locked 0/6
+ 50 spot-something           scale 0.602  locked 0/6
+ 51 play-dead                scale 0.780  locked 0/14
+ 52 shake-off                scale 0.727  locked 0/12
+ 53 scared                   scale 0.709  locked 0/12
+ 54 happy-wiggle             scale 0.703  locked 0/12
+ 55 fall-asleep              scale 0.691  locked 0/6
+ 56 wake-up                  scale 0.673  locked 0/6
+ 57 tail-puff                scale 0.709  locked 0/6
+ 58 chasing-butterfly        scale 0.740  locked 0/7
+ 59 sitting-pretty           scale 0.662  locked 0/6
+ 60 scratch                  scale 0.671  locked 0/6
+ 61 tail-chase               scale 0.680  locked 0/6
+ 62 peek                     scale 0.686  locked 0/7
+ 63 hide                     scale 0.676  locked 0/6
+ 64 jump-on-box              scale 0.686  locked 0/6
+ 65 knock-over               scale 0.655  locked 0/6
+ 66 play-with-yarn           scale 0.632  locked 0/6
+ 67 eat                      scale 0.597  locked 0/6
+ 68 drink                    scale 0.605  locked 0/6
+ 69 groom-ext                scale 0.609  locked 0/6
+ 70 stretch-yawn             scale 0.651  locked 0/6
+ 71 climb-up                 scale 0.750  locked 0/12
+ 72 climb-down               scale 0.738  locked 0/12
+ 73 sit-to-lie               scale 0.810  locked 0/12
+ 74 lie-to-sit               scale 0.730  locked 0/12
+ 75 back-stretch             scale 0.762  locked 0/6
+ 76 side-roll                scale 0.747  locked 0/6
+ 77 happy-spin               scale 0.747  locked 0/6
+ 78 sad                      scale 0.747  locked 0/6
+ 79 angry                    scale 0.747  locked 0/6
+ 80 excited                  scale 0.711  locked 0/6
+ 81 surprised                scale 0.747  locked 0/6
+ 82 relax                    scale 0.747  locked 0/6
+ 83 nap                      scale 0.762  locked 0/6
+ 84 dream                    scale 0.730  locked 0/6
+ 85 play-pounce              scale 0.747  locked 0/6
+ 86 play-flip                scale 0.653  locked 0/6
+ 87 look-back                scale 0.681  locked 0/6
+ 88 tail-wrap                scale 0.670  locked 0/6
+ 89 box-peek                 scale 0.717  locked 0/6
+ 90 window-watch             scale 0.717  locked 0/6
+ 91 push-object              scale 0.831  locked 0/12
+ 92 pull-object              scale 0.838  locked 0/12
+ 93 carry-object             scale 0.838  locked 0/12
+ 94 drop-object              scale 0.846  locked 0/12
+ 95 play-with-ball           scale 0.838  locked 0/6
+ 96 catch                    scale 0.873  locked 0/6
+ 97 miss-catch               scale 0.784  locked 0/6
+ 98 hunt-stalk               scale 0.838  locked 0/6
+ 99 pounce                   scale 0.838  locked 0/6
+100 land                     scale 0.838  locked 0/6
+101 slip                     scale 0.838  locked 0/6
+102 recover                  scale 0.838  locked 0/6
+103 shake-wet                scale 0.693  locked 0/6
+104 dry-off                  scale 0.701  locked 0/6
+105 cold                     scale 0.689  locked 0/6
+106 hot                      scale 0.729  locked 0/6
+107 play-in-leaves           scale 0.658  locked 0/6
+108 play-in-water            scale 0.691  locked 0/6
+109 peek-from-behind         scale 0.691  locked 0/7
+110 wave                     scale 0.668  locked 0/6
+111 a1-track-cursor-scroll   scale 0.541  locked 0/10
+112 a1-sleep-mode-melt       scale 0.530  locked 0/10
+113 a1-single-tap-boop       scale 0.528  locked 0/10
+114 a1-double-tap-squish     scale 0.572  locked 0/10
+115 a1-long-press-pick-up    scale 0.630  locked 0/10
+116 a1-success-celebrate     scale 0.541  locked 0/10
+117 a1-error-grumpy          scale 0.534  locked 0/10
+118 a2-walk-right            scale 0.641  locked 0/8
+119 a2-turn-around           scale 0.649  locked 0/6
+120 a2-sit-down              scale 0.637  locked 0/6
+121 a2-stand-up              scale 0.637  locked 0/6
+122 a2-breathing-tail-sway   scale 0.625  locked 0/6
+123 a2-hop-over-button       scale 0.637  locked 0/7
+124 a2-angry-walk            scale 0.637  locked 0/8
+125 a2-sulk                  scale 0.637  locked 0/6
+126 a2-turn-back             scale 0.633  locked 0/6
+127 a2-pull-refresh-stretch  scale 0.637  locked 0/6
+128 a2-pull-refresh-hang     scale 0.637  locked 0/2
+129 a2-pull-refresh-snap-spin scale 0.637  locked 0/8
+130 a2-loading-chase-dot     scale 0.637  locked 0/8
+131 a2-box-pop               scale 0.637  locked 0/6
+132 a2-peek-rise             scale 0.637  locked 0/5
+133 a2-peek-duck             scale 0.641  locked 0/5
+134 a2-corner-helper-idle    scale 0.641  locked 0/4
+135 a2-toast-celebrate       scale 0.637  locked 0/6
+136 a2-toast-grumpy          scale 0.637  locked 0/6
+137 a3-big-yawn              scale 0.703  locked 0/12
+138 a3-loaf                  scale 0.693  locked 0/12
+139 a3-cursor-pounce         scale 0.676  locked 0/12
+140 a3-cursor-chase          scale 0.698  locked 0/12
+141 a3-head-bonk             scale 0.715  locked 0/12
+142 a3-tail-balance          scale 0.674  locked 0/12
+143 a3-dramatic-cry          scale 0.702  locked 0/12
+144 a3-suspicious-look       scale 0.660  locked 0/12
+145 a3-angry-stomp           scale 0.674  locked 0/12
+146 a3-notification-catch    scale 0.674  locked 0/11
+147 a3-button-push           scale 0.702  locked 0/12
+148 a3-screen-wipe           scale 0.693  locked 0/15
+300 mr-knock-over            scale 0.514  locked 0/6
+301 mr-play-with-yarn        scale 0.514  locked 0/6
+302 mr-pull-object           scale 0.514  locked 0/12
+310 mr-walk                  scale 0.514  locked 0/12
+101 app animations, 152 library animations

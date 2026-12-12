@@ -1,0 +1,245 @@
+{
+  "communities": {
+    "0": [
+      "design_mochi_v2_anims",
+      "design_mochi_v2_anims_rationale_1",
+      "design_mochi_v2_cut",
+      "design_mochi_v2_cut_cut_window",
+      "design_mochi_v2_cut_drop_cursors",
+      "design_mochi_v2_cut_drop_lines",
+      "design_mochi_v2_cut_main",
+      "design_mochi_v2_cut_masks",
+      "design_mochi_v2_cut_own",
+      "design_mochi_v2_cut_rationale_1",
+      "design_mochi_v2_cut_rationale_108",
+      "design_mochi_v2_cut_rationale_127",
+      "design_mochi_v2_cut_rationale_43",
+      "design_mochi_v2_cut_rationale_61",
+      "design_mochi_v2_cut_rationale_92",
+      "design_mochi_v2_cut_separator_lines",
+      "scipy",
+      "shutil"
+    ],
+    "1": [
+      "design_mochi_v2_grid",
+      "design_mochi_v2_grid_find_bands",
+      "design_mochi_v2_grid_find_blocks",
+      "design_mochi_v2_grid_find_cells",
+      "design_mochi_v2_grid_find_centres",
+      "design_mochi_v2_grid_find_rows",
+      "design_mochi_v2_grid_find_separators",
+      "design_mochi_v2_grid_masks",
+      "design_mochi_v2_grid_rationale_1",
+      "design_mochi_v2_grid_rationale_48",
+      "design_mochi_v2_grid_rationale_64",
+      "design_mochi_v2_grid_rationale_73",
+      "design_mochi_v2_grid_rationale_85",
+      "design_mochi_v2_grid_runs"
+    ],
+    "2": [
+      "design_mochi_extract",
+      "design_mochi_extract_cut",
+      "design_mochi_extract_is_light",
+      "design_mochi_extract_main",
+      "design_mochi_extract_rationale_1",
+      "design_mochi_v2_contact",
+      "design_mochi_v2_contact_cells",
+      "design_mochi_v2_contact_frames",
+      "design_mochi_v2_contact_main",
+      "design_mochi_v2_contact_rationale_1",
+      "json",
+      "pil",
+      "sys"
+    ],
+    "3": [
+      "design_mochi_build_manifest",
+      "design_mochi_build_manifest_alpha",
+      "design_mochi_build_manifest_anchor",
+      "design_mochi_build_manifest_box",
+      "design_mochi_build_manifest_cat_mask",
+      "design_mochi_build_manifest_files_of",
+      "design_mochi_build_manifest_main",
+      "design_mochi_build_manifest_meta_of",
+      "design_mochi_build_manifest_rationale_1",
+      "design_mochi_build_manifest_rationale_68",
+      "design_mochi_build_manifest_sheet_of",
+      "design_mochi_build_manifest_sit_height"
+    ],
+    "4": [
+      "design_mochi_extract_frames3",
+      "design_mochi_extract_frames3_card_bottom",
+      "design_mochi_extract_frames3_drop_above_head",
+      "design_mochi_extract_frames3_drop_cursors",
+      "design_mochi_extract_frames3_find_panels",
+      "design_mochi_extract_frames3_main",
+      "design_mochi_extract_frames3_number_glyphs",
+      "design_mochi_extract_frames3_rationale_1",
+      "design_mochi_extract_frames3_rationale_108",
+      "design_mochi_extract_frames3_rationale_49",
+      "design_mochi_extract_frames3_rationale_91"
+    ],
+    "5": [
+      "design_sounds_make_sounds",
+      "design_sounds_make_sounds_coin",
+      "design_sounds_make_sounds_env",
+      "design_sounds_make_sounds_key_click",
+      "design_sounds_make_sounds_pop",
+      "design_sounds_make_sounds_write",
+      "math",
+      "os",
+      "random",
+      "struct",
+      "wave"
+    ],
+    "6": [
+      "design_mochi_jitter_report",
+      "design_mochi_jitter_report_aligned",
+      "design_mochi_jitter_report_frames_of",
+      "design_mochi_jitter_report_iou",
+      "design_mochi_jitter_report_load_anims",
+      "design_mochi_jitter_report_main",
+      "design_mochi_jitter_report_rationale_1",
+      "design_mochi_jitter_report_rationale_63",
+      "design_mochi_jitter_report_silhouette",
+      "re"
+    ],
+    "7": [
+      "argparse",
+      "design_mochi_extract_grid",
+      "design_mochi_extract_grid_cut_cell",
+      "design_mochi_extract_grid_main",
+      "design_mochi_extract_grid_masks",
+      "design_mochi_extract_grid_rationale_1",
+      "design_mochi_extract_grid_rationale_39",
+      "design_mochi_extract_grid_split"
+    ],
+    "8": [
+      "design_mochi_extract_frames2",
+      "design_mochi_extract_frames2_cut",
+      "design_mochi_extract_frames2_cut_by_order",
+      "design_mochi_extract_frames2_find_cards",
+      "design_mochi_extract_frames2_main",
+      "design_mochi_extract_frames2_rationale_1",
+      "design_mochi_extract_frames2_rationale_183",
+      "design_mochi_extract_frames2_rationale_45"
+    ],
+    "9": [
+      "design_mochi_extract_frames",
+      "design_mochi_extract_frames_card_boxes",
+      "design_mochi_extract_frames_cut",
+      "design_mochi_extract_frames_detect_lefts",
+      "design_mochi_extract_frames_main",
+      "design_mochi_extract_frames_rationale_1",
+      "design_mochi_extract_frames_rationale_29"
+    ],
+    "10": [
+      "design_mochi_kit_make_kit",
+      "design_mochi_kit_make_kit_body_line",
+      "design_mochi_kit_make_kit_cat_only",
+      "design_mochi_kit_make_kit_main",
+      "design_mochi_kit_make_kit_master",
+      "design_mochi_kit_make_kit_rationale_1",
+      "numpy"
+    ],
+    "11": [
+      "design_prototype_mochi"
+    ]
+  },
+  "cohesion": {
+    "0": 0.1503267973856209,
+    "1": 0.3076923076923077,
+    "2": 0.21794871794871795,
+    "3": 0.3484848484848485,
+    "4": 0.2545454545454545,
+    "5": 0.2909090909090909,
+    "6": 0.3111111111111111,
+    "7": 0.35714285714285715,
+    "8": 0.35714285714285715,
+    "9": 0.42857142857142855,
+    "10": 0.42857142857142855,
+    "11": 1.0
+  },
+  "gods": [
+    {
+      "id": "design_mochi_v2_grid_find_cells",
+      "label": "find_cells()",
+      "degree": 9
+    },
+    {
+      "id": "design_mochi_v2_grid_masks",
+      "label": "_masks()",
+      "degree": 7
+    },
+    {
+      "id": "design_mochi_build_manifest_main",
+      "label": "main()",
+      "degree": 7
+    },
+    {
+      "id": "design_mochi_v2_cut_main",
+      "label": "main()",
+      "degree": 6
+    },
+    {
+      "id": "design_mochi_jitter_report_main",
+      "label": "main()",
+      "degree": 6
+    },
+    {
+      "id": "design_mochi_v2_cut_cut_window",
+      "label": "cut_window()",
+      "degree": 5
+    },
+    {
+      "id": "design_mochi_v2_grid_find_rows",
+      "label": "find_rows()",
+      "degree": 5
+    },
+    {
+      "id": "design_mochi_v2_grid_find_separators",
+      "label": "find_separators()",
+      "degree": 5
+    },
+    {
+      "id": "design_mochi_v2_grid_runs",
+      "label": "_runs()",
+      "degree": 5
+    },
+    {
+      "id": "design_mochi_build_manifest_anchor",
+      "label": "anchor()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "find_cells()",
+      "source_files": [
+        "design/mochi/v2/cut.py",
+        "design/mochi/v2/grid.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "main()",
+      "target": "cut()",
+      "source_files": [
+        "design/mochi/extract_frames3.py",
+        "design/mochi/extract_frames2.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `find_cells()` connect `grid.py` to `cut.py`?",
+      "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
+    }
+  ]
+}

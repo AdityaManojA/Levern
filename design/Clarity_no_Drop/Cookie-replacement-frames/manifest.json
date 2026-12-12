@@ -1,0 +1,90 @@
+[
+  {
+    "animation": "get-up-right",
+    "frames": 4,
+    "fps": 9,
+    "columns": 2,
+    "rows": 2,
+    "frameWidth": 768,
+    "frameHeight": 512,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1199499
+  },
+  {
+    "animation": "get-up-left",
+    "frames": 4,
+    "fps": 9,
+    "columns": 2,
+    "rows": 2,
+    "frameWidth": 768,
+    "frameHeight": 512,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1163757
+  },
+  {
+    "animation": "walk",
+    "frames": 8,
+    "fps": 10,
+    "columns": 4,
+    "rows": 2,
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1202117
+  },
+  {
+    "animation": "chase",
+    "frames": 8,
+    "fps": null,
+    "columns": 4,
+    "rows": 2,
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1143612
+  },
+  {
+    "animation": "sprint",
+    "frames": 8,
+    "fps": null,
+    "columns": 4,
+    "rows": 2,
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1216230
+  },
+  {
+    "animation": "startled-jump",
+    "frames": 8,
+    "fps": null,
+    "columns": 4,
+    "rows": 2,
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1173696
+  },
+  {
+    "animation": "stretch",
+    "frames": 8,
+    "fps": null,
+    "columns": 4,
+    "rows": 2,
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1101138
+  },
+  {
+    "animation": "back-stretch",
+    "frames": 8,
+    "fps": null,
+    "columns": 4,
+    "rows": 2,
+    "frameWidth": 443,
+    "frameHeight": 443,
+    "order": "left-to-right, then next row",
+    "transparentPixels": 1092583
+  }
+]

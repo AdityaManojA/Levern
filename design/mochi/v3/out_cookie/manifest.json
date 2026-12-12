@@ -1,0 +1,3982 @@
+{
+ "sit": 64,
+ "scale": 3,
+ "anims": {
+  "rest": {
+   "w": 60,
+   "h": 73,
+   "ax": 30,
+   "gy": 69,
+   "frames": 12,
+   "fps": 5,
+   "face": "L",
+   "lock": [
+    "R",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    "R",
+    0.995
+   ],
+   "loop": [
+    1,
+    12
+   ]
+  },
+  "blink": {
+   "w": 62,
+   "h": 72,
+   "ax": 31,
+   "gy": 68,
+   "frames": 6,
+   "fps": 12,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    "R",
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "join": [
+    0.93,
+    0.912
+   ]
+  },
+  "ear-twitch": {
+   "w": 66,
+   "h": 80,
+   "ax": 33,
+   "gy": 75,
+   "frames": 12,
+   "fps": 14,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.862,
+    0.811
+   ]
+  },
+  "look-around": {
+   "w": 66,
+   "h": 73,
+   "ax": 33,
+   "gy": 69,
+   "frames": 12,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.829,
+    0.81
+   ]
+  },
+  "look-scrub": {
+   "w": 54,
+   "h": 73,
+   "ax": 27,
+   "gy": 69,
+   "frames": 4,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.829,
+    0.783
+   ]
+  },
+  "yawn": {
+   "w": 70,
+   "h": 97,
+   "ax": 35,
+   "gy": 92,
+   "frames": 7,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.648,
+    0.602
+   ]
+  },
+  "face-wash": {
+   "w": 52,
+   "h": 65,
+   "ax": 26,
+   "gy": 61,
+   "frames": 6,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.733,
+    0.724
+   ]
+  },
+  "groom": {
+   "w": 72,
+   "h": 80,
+   "ax": 36,
+   "gy": 76,
+   "frames": 7,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.492,
+    0.711
+   ]
+  },
+  "scratch": {
+   "w": 76,
+   "h": 77,
+   "ax": 38,
+   "gy": 72,
+   "frames": 12,
+   "fps": 12,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.859,
+    0.715
+   ]
+  },
+  "sneeze": {
+   "w": 76,
+   "h": 65,
+   "ax": 38,
+   "gy": 61,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.732,
+    0.7
+   ]
+  },
+  "sniff": {
+   "w": 88,
+   "h": 76,
+   "ax": 44,
+   "gy": 72,
+   "frames": 8,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.384,
+    0.397
+   ]
+  },
+  "spot": {
+   "w": 54,
+   "h": 96,
+   "ax": 27,
+   "gy": 92,
+   "frames": 9,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.752,
+    0.747
+   ]
+  },
+  "stretch": {
+   "w": 110,
+   "h": 76,
+   "ax": 55,
+   "gy": 71,
+   "frames": 8,
+   "fps": 8,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.365,
+    0.352
+   ]
+  },
+  "back-stretch": {
+   "w": 124,
+   "h": 86,
+   "ax": 62,
+   "gy": 81,
+   "frames": 8,
+   "fps": 8,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.285,
+    0.28
+   ]
+  },
+  "dangle": {
+   "w": 54,
+   "h": 68,
+   "ax": 27,
+   "gy": 64,
+   "frames": 1,
+   "fps": 1,
+   "face": "L",
+   "lock": [
+    null
+   ],
+   "exact": [
+    false
+   ],
+   "join": [
+    0.528,
+    0.528
+   ]
+  },
+  "tail-wrap": {
+   "w": 74,
+   "h": 84,
+   "ax": 37,
+   "gy": 79,
+   "frames": 12,
+   "fps": 12,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.742,
+    0.736
+   ]
+  },
+  "look-back": {
+   "w": 58,
+   "h": 74,
+   "ax": 29,
+   "gy": 69,
+   "frames": 12,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.72,
+    0.717
+   ]
+  },
+  "sitting-pretty": {
+   "w": 68,
+   "h": 73,
+   "ax": 34,
+   "gy": 69,
+   "frames": 8,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.493,
+    0.498
+   ]
+  },
+  "wave": {
+   "w": 56,
+   "h": 75,
+   "ax": 28,
+   "gy": 70,
+   "frames": 7,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.816,
+    0.665
+   ]
+  },
+  "boop": {
+   "w": 66,
+   "h": 66,
+   "ax": 33,
+   "gy": 62,
+   "frames": 6,
+   "fps": 12,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.715,
+    0.701
+   ]
+  },
+  "head-bonk": {
+   "w": 68,
+   "h": 67,
+   "ax": 34,
+   "gy": 63,
+   "frames": 7,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.679,
+    0.672
+   ]
+  },
+  "startled": {
+   "w": 82,
+   "h": 65,
+   "ax": 41,
+   "gy": 61,
+   "frames": 6,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.703,
+    0.606
+   ]
+  },
+  "heart-eyes": {
+   "w": 58,
+   "h": 73,
+   "ax": 29,
+   "gy": 69,
+   "frames": 6,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.719,
+    0.717
+   ],
+   "loop": [
+    3,
+    5
+   ]
+  },
+  "stomp": {
+   "w": 100,
+   "h": 79,
+   "ax": 50,
+   "gy": 75,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.605,
+    0.459
+   ]
+  },
+  "grumpy": {
+   "w": 70,
+   "h": 73,
+   "ax": 35,
+   "gy": 69,
+   "frames": 8,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.512,
+    0.675
+   ]
+  },
+  "ignore": {
+   "w": 56,
+   "h": 74,
+   "ax": 28,
+   "gy": 70,
+   "frames": 5,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.775,
+    0.805
+   ],
+   "hold": 5
+  },
+  "cursor-swipe": {
+   "w": 74,
+   "h": 82,
+   "ax": 37,
+   "gy": 66,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.452,
+    0.438
+   ]
+  },
+  "follow-finger": {
+   "w": 64,
+   "h": 68,
+   "ax": 32,
+   "gy": 64,
+   "frames": 6,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.695,
+    0.709
+   ]
+  },
+  "pounce": {
+   "w": 162,
+   "h": 74,
+   "ax": 81,
+   "gy": 69,
+   "frames": 7,
+   "fps": 12,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.577,
+    0.583
+   ]
+  },
+  "chase": {
+   "w": 122,
+   "h": 78,
+   "ax": 61,
+   "gy": 73,
+   "frames": 8,
+   "fps": 12,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.326,
+    0.246
+   ]
+  },
+  "celebrate": {
+   "w": 66,
+   "h": 81,
+   "ax": 33,
+   "gy": 77,
+   "frames": 8,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.599,
+    0.697
+   ]
+  },
+  "victory": {
+   "w": 58,
+   "h": 76,
+   "ax": 29,
+   "gy": 72,
+   "frames": 8,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.568,
+    0.616
+   ]
+  },
+  "happy-wiggle": {
+   "w": 64,
+   "h": 81,
+   "ax": 32,
+   "gy": 73,
+   "frames": 12,
+   "fps": 12,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.823,
+    0.671
+   ]
+  },
+  "excited": {
+   "w": 62,
+   "h": 79,
+   "ax": 31,
+   "gy": 75,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.644,
+    0.692
+   ]
+  },
+  "surprised": {
+   "w": 56,
+   "h": 66,
+   "ax": 28,
+   "gy": 62,
+   "frames": 5,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.741,
+    0.736
+   ]
+  },
+  "sad": {
+   "w": 76,
+   "h": 73,
+   "ax": 38,
+   "gy": 69,
+   "frames": 6,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.635,
+    0.797
+   ]
+  },
+  "cry": {
+   "w": 72,
+   "h": 65,
+   "ax": 36,
+   "gy": 61,
+   "frames": 6,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.716,
+    0.705
+   ]
+  },
+  "suspicious": {
+   "w": 54,
+   "h": 66,
+   "ax": 27,
+   "gy": 62,
+   "frames": 6,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.736,
+    0.713
+   ]
+  },
+  "confused": {
+   "w": 58,
+   "h": 69,
+   "ax": 29,
+   "gy": 65,
+   "frames": 6,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.741,
+    0.736
+   ]
+  },
+  "notify": {
+   "w": 58,
+   "h": 73,
+   "ax": 29,
+   "gy": 69,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.626,
+    0.601
+   ]
+  },
+  "button": {
+   "w": 98,
+   "h": 66,
+   "ax": 49,
+   "gy": 61,
+   "frames": 7,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.685,
+    0.648
+   ]
+  },
+  "wipe": {
+   "w": 90,
+   "h": 65,
+   "ax": 45,
+   "gy": 61,
+   "frames": 10,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.634,
+    0.613
+   ]
+  },
+  "eat": {
+   "w": 52,
+   "h": 78,
+   "ax": 26,
+   "gy": 73,
+   "frames": 8,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.72,
+    0.73
+   ]
+  },
+  "happy-spin": {
+   "w": 66,
+   "h": 79,
+   "ax": 33,
+   "gy": 70,
+   "frames": 7,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.633,
+    0.608
+   ]
+  },
+  "get-up-right": {
+   "w": 112,
+   "h": 68,
+   "ax": 56,
+   "gy": 64,
+   "frames": 4,
+   "fps": 9,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.511,
+    0.275
+   ]
+  },
+  "get-up-left": {
+   "w": 118,
+   "h": 66,
+   "ax": 59,
+   "gy": 62,
+   "frames": 4,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.63,
+    0.291
+   ]
+  },
+  "walk": {
+   "w": 120,
+   "h": 76,
+   "ax": 60,
+   "gy": 71,
+   "frames": 8,
+   "fps": 10,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.311,
+    0.307
+   ],
+   "loop": [
+    1,
+    8
+   ]
+  },
+  "sprint": {
+   "w": 126,
+   "h": 68,
+   "ax": 63,
+   "gy": 63,
+   "frames": 8,
+   "fps": 14,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.351,
+    0.225
+   ],
+   "loop": [
+    1,
+    8
+   ]
+  },
+  "sprint-stop": {
+   "w": 78,
+   "h": 74,
+   "ax": 39,
+   "gy": 70,
+   "frames": 6,
+   "fps": 11,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.629,
+    0.525
+   ]
+  },
+  "lie-down": {
+   "w": 60,
+   "h": 73,
+   "ax": 30,
+   "gy": 69,
+   "frames": 8,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.697,
+    0.383
+   ]
+  },
+  "sleep": {
+   "w": 66,
+   "h": 66,
+   "ax": 33,
+   "gy": 62,
+   "frames": 3,
+   "fps": 2,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.363,
+    0.36
+   ],
+   "loop": [
+    1,
+    3
+   ]
+  },
+  "get-up": {
+   "w": 76,
+   "h": 73,
+   "ax": 38,
+   "gy": 69,
+   "frames": 5,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.33,
+    0.655
+   ]
+  },
+  "edge-peek": {
+   "w": 52,
+   "h": 42,
+   "ax": 26,
+   "gy": 38,
+   "frames": 5,
+   "fps": 6,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.163,
+    0.035
+   ],
+   "loop": [
+    1,
+    5
+   ]
+  },
+  "box-peek": {
+   "w": 76,
+   "h": 80,
+   "ax": 38,
+   "gy": 73,
+   "frames": 6,
+   "fps": 5,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.58,
+    0.543
+   ],
+   "loop": [
+    1,
+    6
+   ]
+  },
+  "tail-chase": {
+   "w": 76,
+   "h": 66,
+   "ax": 38,
+   "gy": 62,
+   "frames": 6,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.722,
+    0.718
+   ]
+  },
+  "seated-turn": {
+   "w": 56,
+   "h": 74,
+   "ax": 28,
+   "gy": 70,
+   "frames": 10,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.775,
+    0.788
+   ]
+  },
+  "tail-balance": {
+   "w": 52,
+   "h": 84,
+   "ax": 26,
+   "gy": 77,
+   "frames": 8,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.66,
+    0.738
+   ]
+  },
+  "belly-flop": {
+   "w": 90,
+   "h": 66,
+   "ax": 45,
+   "gy": 62,
+   "frames": 8,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.736,
+    0.708
+   ]
+  },
+  "curious-sniff": {
+   "w": 88,
+   "h": 76,
+   "ax": 44,
+   "gy": 72,
+   "frames": 8,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.384,
+    0.397
+   ]
+  },
+  "startled-jump": {
+   "w": 114,
+   "h": 91,
+   "ax": 57,
+   "gy": 86,
+   "frames": 8,
+   "fps": 11,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.376,
+    0.35
+   ]
+  },
+  "angry-stomp": {
+   "w": 100,
+   "h": 79,
+   "ax": 50,
+   "gy": 75,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.605,
+    0.459
+   ]
+  },
+  "play-bow": {
+   "w": 68,
+   "h": 72,
+   "ax": 34,
+   "gy": 68,
+   "frames": 5,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.601,
+    0.607
+   ]
+  },
+  "roll": {
+   "w": 74,
+   "h": 82,
+   "ax": 37,
+   "gy": 66,
+   "frames": 6,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.452,
+    0.438
+   ]
+  },
+  "shake-off": {
+   "w": 76,
+   "h": 74,
+   "ax": 38,
+   "gy": 69,
+   "frames": 7,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.652,
+    0.671
+   ]
+  },
+  "tail-puff": {
+   "w": 70,
+   "h": 73,
+   "ax": 35,
+   "gy": 69,
+   "frames": 8,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.512,
+    0.675
+   ]
+  },
+  "chasing-butterfly": {
+   "w": 86,
+   "h": 90,
+   "ax": 43,
+   "gy": 86,
+   "frames": 8,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.629,
+    0.592
+   ]
+  },
+  "peek": {
+   "w": 108,
+   "h": 85,
+   "ax": 54,
+   "gy": 81,
+   "frames": 8,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.421,
+    0.415
+   ]
+  },
+  "knock-over": {
+   "w": 80,
+   "h": 75,
+   "ax": 40,
+   "gy": 69,
+   "frames": 6,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.516,
+    0.592
+   ]
+  },
+  "play-with-yarn": {
+   "w": 116,
+   "h": 70,
+   "ax": 58,
+   "gy": 65,
+   "frames": 8,
+   "fps": 10,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.306,
+    0.333
+   ]
+  },
+  "drink": {
+   "w": 54,
+   "h": 75,
+   "ax": 27,
+   "gy": 61,
+   "frames": 8,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.505,
+    0.558
+   ]
+  },
+  "side-roll": {
+   "w": 68,
+   "h": 72,
+   "ax": 34,
+   "gy": 68,
+   "frames": 6,
+   "fps": 8,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.759,
+    0.593
+   ]
+  },
+  "relax": {
+   "w": 68,
+   "h": 72,
+   "ax": 34,
+   "gy": 68,
+   "frames": 6,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.759,
+    0.593
+   ]
+  },
+  "play-pounce": {
+   "w": 110,
+   "h": 76,
+   "ax": 55,
+   "gy": 71,
+   "frames": 8,
+   "fps": 12,
+   "face": "R",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.337,
+    0.326
+   ]
+  },
+  "play-flip": {
+   "w": 74,
+   "h": 82,
+   "ax": 37,
+   "gy": 66,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.452,
+    0.438
+   ]
+  },
+  "window-watch": {
+   "w": 116,
+   "h": 65,
+   "ax": 58,
+   "gy": 61,
+   "frames": 6,
+   "fps": 6,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.313,
+    0.306
+   ],
+   "loop": [
+    1,
+    6
+   ]
+  },
+  "dry-off": {
+   "w": 76,
+   "h": 74,
+   "ax": 38,
+   "gy": 69,
+   "frames": 7,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.652,
+    0.671
+   ]
+  },
+  "play-in-leaves": {
+   "w": 66,
+   "h": 79,
+   "ax": 33,
+   "gy": 70,
+   "frames": 7,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.633,
+    0.608
+   ]
+  },
+  "play-in-water": {
+   "w": 76,
+   "h": 74,
+   "ax": 38,
+   "gy": 69,
+   "frames": 7,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.652,
+    0.671
+   ]
+  },
+  "melt": {
+   "w": 76,
+   "h": 66,
+   "ax": 38,
+   "gy": 61,
+   "frames": 10,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.734,
+    0.223
+   ],
+   "loop": [
+    9,
+    10
+   ]
+  },
+  "melt-up": {
+   "w": 80,
+   "h": 65,
+   "ax": 40,
+   "gy": 61,
+   "frames": 5,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.245,
+    0.714
+   ]
+  },
+  "squish": {
+   "w": 86,
+   "h": 65,
+   "ax": 43,
+   "gy": 61,
+   "frames": 10,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.703,
+    0.606
+   ]
+  },
+  "loaf": {
+   "w": 62,
+   "h": 64,
+   "ax": 31,
+   "gy": 60,
+   "frames": 12,
+   "fps": 7,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.725,
+    0.669
+   ]
+  },
+  "sulk": {
+   "w": 54,
+   "h": 66,
+   "ax": 27,
+   "gy": 62,
+   "frames": 6,
+   "fps": 6,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.705,
+    0.658
+   ],
+   "hold": 6
+  },
+  "huff": {
+   "w": 70,
+   "h": 66,
+   "ax": 35,
+   "gy": 62,
+   "frames": 10,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.722,
+    0.713
+   ]
+  },
+  "cheer": {
+   "w": 72,
+   "h": 73,
+   "ax": 36,
+   "gy": 69,
+   "frames": 10,
+   "fps": 11,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.727,
+    0.694
+   ]
+  },
+  "tail-sway": {
+   "w": 72,
+   "h": 65,
+   "ax": 36,
+   "gy": 61,
+   "frames": 6,
+   "fps": 6,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.724,
+    0.72
+   ],
+   "loop": [
+    1,
+    6
+   ]
+  },
+  "pull-stretch": {
+   "w": 68,
+   "h": 102,
+   "ax": 34,
+   "gy": 98,
+   "frames": 6,
+   "fps": 10,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.32,
+    0.42
+   ]
+  },
+  "pull-hang": {
+   "w": 46,
+   "h": 101,
+   "ax": 23,
+   "gy": 97,
+   "frames": 2,
+   "fps": 4,
+   "face": "L",
+   "lock": [
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false
+   ],
+   "join": [
+    0.425,
+    0.371
+   ],
+   "loop": [
+    1,
+    2
+   ]
+  },
+  "pull-spin": {
+   "w": 86,
+   "h": 94,
+   "ax": 43,
+   "gy": 90,
+   "frames": 8,
+   "fps": 14,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.398,
+    0.791
+   ]
+  },
+  "land": {
+   "w": 86,
+   "h": 61,
+   "ax": 43,
+   "gy": 57,
+   "frames": 5,
+   "fps": 9,
+   "face": "L",
+   "lock": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "exact": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "join": [
+    0.214,
+    0.606
+   ]
+  }
+ },
+ "library": {
+  "001-c-idle-blink": {
+   "w": 62,
+   "h": 72,
+   "ax": 31,
+   "gy": 68,
+   "frames": 12,
+   "broken": false
+  },
+  "002-c-sit-to-stand": {
+   "w": 66,
+   "h": 72,
+   "ax": 33,
+   "gy": 68,
+   "frames": 12,
+   "broken": false
+  },
+  "003-c-walk": {
+   "w": 80,
+   "h": 84,
+   "ax": 40,
+   "gy": 79,
+   "frames": 12,
+   "broken": false
+  },
+  "004-c-run": {
+   "w": 94,
+   "h": 77,
+   "ax": 47,
+   "gy": 72,
+   "frames": 13,
+   "broken": false
+  },
+  "005-c-look-around": {
+   "w": 66,
+   "h": 73,
+   "ax": 33,
+   "gy": 69,
+   "frames": 12,
+   "broken": false
+  },
+  "006-c-look-up": {
+   "w": 58,
+   "h": 75,
+   "ax": 29,
+   "gy": 70,
+   "frames": 12,
+   "broken": false
+  },
+  "007-c-look-back": {
+   "w": 58,
+   "h": 74,
+   "ax": 29,
+   "gy": 69,
+   "frames": 12,
+   "broken": false
+  },
+  "008-c-tail-wag": {
+   "w": 74,
+   "h": 84,
+   "ax": 37,
+   "gy": 79,
+   "frames": 12,
+   "broken": false
+  },
+  "009-c-ear-twitch": {
+   "w": 66,
+   "h": 80,
+   "ax": 33,
+   "gy": 75,
+   "frames": 12,
+   "broken": false
+  },
+  "010-c-sleep": {
+   "w": 68,
+   "h": 72,
+   "ax": 34,
+   "gy": 68,
+   "frames": 12,
+   "broken": false
+  },
+  "011-c-happy-excited": {
+   "w": 64,
+   "h": 81,
+   "ax": 32,
+   "gy": 73,
+   "frames": 12,
+   "broken": false
+  },
+  "012-c-scratch": {
+   "w": 76,
+   "h": 77,
+   "ax": 38,
+   "gy": 72,
+   "frames": 12,
+   "broken": false
+  },
+  "013-c-jump": {
+   "w": 366,
+   "h": 99,
+   "ax": 183,
+   "gy": 94,
+   "frames": 1,
+   "broken": false
+  },
+  "014-c-fall": {
+   "w": 366,
+   "h": 85,
+   "ax": 183,
+   "gy": 81,
+   "frames": 1,
+   "broken": false
+  },
+  "015-c-play-pounce": {
+   "w": 302,
+   "h": 82,
+   "ax": 151,
+   "gy": 77,
+   "frames": 3,
+   "broken": false
+  },
+  "016-c-play-with-ball": {
+   "w": 294,
+   "h": 78,
+   "ax": 147,
+   "gy": 74,
+   "frames": 3,
+   "broken": false
+  },
+  "017-c-stretch": {
+   "w": 62,
+   "h": 72,
+   "ax": 31,
+   "gy": 68,
+   "frames": 6,
+   "broken": false
+  },
+  "018-c-yawn": {
+   "w": 70,
+   "h": 97,
+   "ax": 35,
+   "gy": 92,
+   "frames": 7,
+   "broken": false
+  },
+  "019-c-shake": {
+   "w": 76,
+   "h": 74,
+   "ax": 38,
+   "gy": 69,
+   "frames": 7,
+   "broken": false
+  },
+  "020-c-sit-to-lie-down": {
+   "w": 60,
+   "h": 73,
+   "ax": 30,
+   "gy": 69,
+   "frames": 9,
+   "broken": false
+  },
+  "021-c-lie-to-sit": {
+   "w": 76,
+   "h": 73,
+   "ax": 38,
+   "gy": 69,
+   "frames": 7,
+   "broken": false
+  },
+  "022-c-roll-over": {
+   "w": 66,
+   "h": 72,
+   "ax": 33,
+   "gy": 68,
+   "frames": 7,
+   "broken": false
+  },
+  "023-c-happy-spin": {
+   "w": 66,
+   "h": 79,
+   "ax": 33,
+   "gy": 70,
+   "frames": 7,
+   "broken": false
+  },
+  "024-c-surprised": {
+   "w": 102,
+   "h": 93,
+   "ax": 51,
+   "gy": 85,
+   "frames": 6,
+   "broken": false
+  },
+  "025-c-angry": {
+   "w": 100,
+   "h": 79,
+   "ax": 50,
+   "gy": 75,
+   "frames": 6,
+   "broken": false
+  },
+  "026-c-sad": {
+   "w": 76,
+   "h": 73,
+   "ax": 38,
+   "gy": 69,
+   "frames": 6,
+   "broken": false
+  },
+  "027-c-excited": {
+   "w": 62,
+   "h": 79,
+   "ax": 31,
+   "gy": 75,
+   "frames": 6,
+   "broken": false
+  },
+  "028-c-relax": {
+   "w": 68,
+   "h": 72,
+   "ax": 34,
+   "gy": 68,
+   "frames": 6,
+   "broken": false
+  },
+  "029-c-play-flip": {
+   "w": 74,
+   "h": 82,
+   "ax": 37,
+   "gy": 66,
+   "frames": 6,
+   "broken": false
+  },
+  "030-c-box-peek": {
+   "w": 76,
+   "h": 80,
+   "ax": 38,
+   "gy": 73,
+   "frames": 6,
+   "broken": false
+  },
+  "031-c-wave": {
+   "w": 56,
+   "h": 75,
+   "ax": 28,
+   "gy": 70,
+   "frames": 7,
+   "broken": false
+  },
+  "032-c-knock-over-object": {
+   "w": 80,
+   "h": 75,
+   "ax": 40,
+   "gy": 69,
+   "frames": 6,
+   "broken": false
+  },
+  "033-c-walk-happy": {
+   "w": 110,
+   "h": 77,
+   "ax": 55,
+   "gy": 72,
+   "frames": 6,
+   "broken": false
+  },
+  "034-c-run-fast": {
+   "w": 360,
+   "h": 75,
+   "ax": 180,
+   "gy": 68,
+   "frames": 2,
+   "broken": false
+  },
+  "035-c-jump-up": {
+   "w": 366,
+   "h": 95,
+   "ax": 183,
+   "gy": 90,
+   "frames": 1,
+   "broken": false
+  },
+  "036-c-jump-down": {
+   "w": 126,
+   "h": 103,
+   "ax": 63,
+   "gy": 98,
+   "frames": 4,
+   "broken": false
+  },
+  "037-c-climb-onto-surface": {
+   "w": 338,
+   "h": 82,
+   "ax": 169,
+   "gy": 76,
+   "frames": 1,
+   "broken": false
+  },
+  "038-c-climb-down": {
+   "w": 296,
+   "h": 86,
+   "ax": 148,
+   "gy": 81,
+   "frames": 2,
+   "broken": false
+  },
+  "039-c-peek": {
+   "w": 366,
+   "h": 77,
+   "ax": 183,
+   "gy": 73,
+   "frames": 1,
+   "broken": false
+  },
+  "040-c-hide": {
+   "w": 366,
+   "h": 73,
+   "ax": 183,
+   "gy": 69,
+   "frames": 1,
+   "broken": false
+  },
+  "041-c-sniff": {
+   "w": 366,
+   "h": 75,
+   "ax": 183,
+   "gy": 70,
+   "frames": 2,
+   "broken": false
+  },
+  "042-c-eat": {
+   "w": 52,
+   "h": 78,
+   "ax": 26,
+   "gy": 73,
+   "frames": 8,
+   "broken": false
+  },
+  "043-c-drink": {
+   "w": 54,
+   "h": 75,
+   "ax": 27,
+   "gy": 61,
+   "frames": 8,
+   "broken": false
+  },
+  "044-c-groom": {
+   "w": 60,
+   "h": 78,
+   "ax": 30,
+   "gy": 73,
+   "frames": 7,
+   "broken": false
+  },
+  "045-c-sit-pretty": {
+   "w": 234,
+   "h": 78,
+   "ax": 117,
+   "gy": 73,
+   "frames": 6,
+   "broken": false
+  },
+  "046-c-stand-on-hind-legs": {
+   "w": 52,
+   "h": 84,
+   "ax": 26,
+   "gy": 77,
+   "frames": 8,
+   "broken": false
+  },
+  "047-c-beg": {
+   "w": 56,
+   "h": 83,
+   "ax": 28,
+   "gy": 75,
+   "frames": 8,
+   "broken": false
+  },
+  "048-c-play-bow": {
+   "w": 68,
+   "h": 75,
+   "ax": 34,
+   "gy": 71,
+   "frames": 7,
+   "broken": false
+  },
+  "049-c-chase": {
+   "w": 144,
+   "h": 75,
+   "ax": 72,
+   "gy": 70,
+   "frames": 5,
+   "broken": false
+  },
+  "050-c-catch": {
+   "w": 96,
+   "h": 83,
+   "ax": 48,
+   "gy": 78,
+   "frames": 7,
+   "broken": false
+  },
+  "051-c-carry": {
+   "w": 82,
+   "h": 76,
+   "ax": 41,
+   "gy": 71,
+   "frames": 7,
+   "broken": false
+  },
+  "052-c-drop": {
+   "w": 94,
+   "h": 74,
+   "ax": 47,
+   "gy": 69,
+   "frames": 6,
+   "broken": false
+  },
+  "053-c-sleepy-stretch": {
+   "w": 60,
+   "h": 73,
+   "ax": 30,
+   "gy": 68,
+   "frames": 7,
+   "broken": false
+  },
+  "054-c-curl-to-sleep": {
+   "w": 54,
+   "h": 82,
+   "ax": 27,
+   "gy": 78,
+   "frames": 7,
+   "broken": false
+  },
+  "055-c-wake-up": {
+   "w": 132,
+   "h": 83,
+   "ax": 66,
+   "gy": 79,
+   "frames": 4,
+   "broken": false
+  },
+  "056-c-shake-off": {
+   "w": 76,
+   "h": 79,
+   "ax": 38,
+   "gy": 74,
+   "frames": 6,
+   "broken": false
+  },
+  "057-c-look-up-curious": {
+   "w": 54,
+   "h": 96,
+   "ax": 27,
+   "gy": 92,
+   "frames": 9,
+   "broken": false
+  },
+  "058-c-look-down": {
+   "w": 84,
+   "h": 78,
+   "ax": 42,
+   "gy": 73,
+   "frames": 9,
+   "broken": false
+  },
+  "059-c-turn-around": {
+   "w": 56,
+   "h": 74,
+   "ax": 28,
+   "gy": 70,
+   "frames": 10,
+   "broken": false
+  },
+  "060-c-spin": {
+   "w": 66,
+   "h": 80,
+   "ax": 33,
+   "gy": 74,
+   "frames": 9,
+   "broken": false
+  },
+  "061-c-slide": {
+   "w": 366,
+   "h": 71,
+   "ax": 183,
+   "gy": 67,
+   "frames": 1,
+   "broken": false
+  },
+  "062-c-skid-stop": {
+   "w": 78,
+   "h": 74,
+   "ax": 39,
+   "gy": 70,
+   "frames": 6,
+   "broken": false
+  },
+  "063-c-crouch": {
+   "w": 366,
+   "h": 69,
+   "ax": 183,
+   "gy": 65,
+   "frames": 1,
+   "broken": false
+  },
+  "064-c-pounce": {
+   "w": 98,
+   "h": 78,
+   "ax": 49,
+   "gy": 74,
+   "frames": 7,
+   "broken": false
+  },
+  "065-c-land": {
+   "w": 76,
+   "h": 77,
+   "ax": 38,
+   "gy": 72,
+   "frames": 9,
+   "broken": false
+  },
+  "066-c-hop-in-place": {
+   "w": 60,
+   "h": 85,
+   "ax": 30,
+   "gy": 77,
+   "frames": 8,
+   "broken": false
+  },
+  "067-c-climb": {
+   "w": 56,
+   "h": 79,
+   "ax": 28,
+   "gy": 75,
+   "frames": 8,
+   "broken": false
+  },
+  "068-c-descend": {
+   "w": 156,
+   "h": 88,
+   "ax": 78,
+   "gy": 84,
+   "frames": 6,
+   "broken": false
+  },
+  "069-c-push": {
+   "w": 366,
+   "h": 76,
+   "ax": 183,
+   "gy": 72,
+   "frames": 1,
+   "broken": false
+  },
+  "070-c-pull": {
+   "w": 98,
+   "h": 83,
+   "ax": 49,
+   "gy": 78,
+   "frames": 7,
+   "broken": false
+  },
+  "071-c-carry": {
+   "w": 82,
+   "h": 76,
+   "ax": 41,
+   "gy": 71,
+   "frames": 7,
+   "broken": false
+  },
+  "072-c-drop": {
+   "w": 94,
+   "h": 74,
+   "ax": 47,
+   "gy": 69,
+   "frames": 6,
+   "broken": false
+  },
+  "073-c-nod": {
+   "w": 66,
+   "h": 74,
+   "ax": 33,
+   "gy": 69,
+   "frames": 8,
+   "broken": false
+  },
+  "074-c-shake-head": {
+   "w": 64,
+   "h": 73,
+   "ax": 32,
+   "gy": 69,
+   "frames": 8,
+   "broken": false
+  },
+  "075-c-happy-hop": {
+   "w": 58,
+   "h": 76,
+   "ax": 29,
+   "gy": 72,
+   "frames": 8,
+   "broken": false
+  },
+  "076-c-frustrated": {
+   "w": 70,
+   "h": 73,
+   "ax": 35,
+   "gy": 69,
+   "frames": 8,
+   "broken": false
+  },
+  "077-c-celebrate": {
+   "w": 66,
+   "h": 81,
+   "ax": 33,
+   "gy": 77,
+   "frames": 8,
+   "broken": false
+  },
+  "078-c-scared": {
+   "w": 78,
+   "h": 88,
+   "ax": 39,
+   "gy": 84,
+   "frames": 7,
+   "broken": false
+  },
+  "079-c-hurt": {
+   "w": 204,
+   "h": 74,
+   "ax": 102,
+   "gy": 69,
+   "frames": 5,
+   "broken": false
+  },
+  "080-c-comforted": {
+   "w": 366,
+   "h": 82,
+   "ax": 183,
+   "gy": 78,
+   "frames": 1,
+   "broken": false
+  },
+  "081-c-follow": {
+   "w": 72,
+   "h": 86,
+   "ax": 36,
+   "gy": 82,
+   "frames": 7,
+   "broken": false
+  },
+  "082-c-sit-to-walk-transition": {
+   "w": 122,
+   "h": 75,
+   "ax": 61,
+   "gy": 71,
+   "frames": 8,
+   "broken": false
+  },
+  "083-c-walk-to-sit-transition": {
+   "w": 66,
+   "h": 79,
+   "ax": 33,
+   "gy": 75,
+   "frames": 8,
+   "broken": false
+  },
+  "084-c-groom-turn": {
+   "w": 72,
+   "h": 80,
+   "ax": 36,
+   "gy": 76,
+   "frames": 7,
+   "broken": false
+  },
+  "200-r-back-stretch": {
+   "w": 124,
+   "h": 86,
+   "ax": 62,
+   "gy": 81,
+   "frames": 8,
+   "broken": false
+  },
+  "201-r-chase": {
+   "w": 122,
+   "h": 78,
+   "ax": 61,
+   "gy": 73,
+   "frames": 8,
+   "broken": false
+  },
+  "202-r-get-up-left": {
+   "w": 118,
+   "h": 66,
+   "ax": 59,
+   "gy": 62,
+   "frames": 4,
+   "broken": false
+  },
+  "203-r-get-up-right": {
+   "w": 112,
+   "h": 68,
+   "ax": 56,
+   "gy": 64,
+   "frames": 4,
+   "broken": false
+  },
+  "204-r-sprint": {
+   "w": 126,
+   "h": 68,
+   "ax": 63,
+   "gy": 63,
+   "frames": 8,
+   "broken": false
+  },
+  "205-r-startled-jump": {
+   "w": 114,
+   "h": 91,
+   "ax": 57,
+   "gy": 86,
+   "frames": 8,
+   "broken": false
+  },
+  "206-r-stretch": {
+   "w": 110,
+   "h": 76,
+   "ax": 55,
+   "gy": 71,
+   "frames": 8,
+   "broken": false
+  },
+  "207-r-walk": {
+   "w": 120,
+   "h": 78,
+   "ax": 60,
+   "gy": 73,
+   "frames": 8,
+   "broken": false
+  },
+  "220-x-jump": {
+   "w": 78,
+   "h": 73,
+   "ax": 39,
+   "gy": 69,
+   "frames": 8,
+   "broken": false
+  },
+  "221-x-fall": {
+   "w": 82,
+   "h": 90,
+   "ax": 41,
+   "gy": 86,
+   "frames": 8,
+   "broken": false
+  },
+  "222-x-play-pounce": {
+   "w": 110,
+   "h": 76,
+   "ax": 55,
+   "gy": 71,
+   "frames": 8,
+   "broken": false
+  },
+  "223-x-play-with-ball": {
+   "w": 116,
+   "h": 70,
+   "ax": 58,
+   "gy": 65,
+   "frames": 8,
+   "broken": false
+  },
+  "224-x-run-fast": {
+   "w": 94,
+   "h": 62,
+   "ax": 47,
+   "gy": 58,
+   "frames": 8,
+   "broken": false
+  },
+  "225-x-jump-up": {
+   "w": 100,
+   "h": 72,
+   "ax": 50,
+   "gy": 66,
+   "frames": 8,
+   "broken": false
+  },
+  "226-x-climb-onto-surface": {
+   "w": 100,
+   "h": 71,
+   "ax": 50,
+   "gy": 67,
+   "frames": 8,
+   "broken": false
+  },
+  "227-x-climb-down": {
+   "w": 118,
+   "h": 69,
+   "ax": 59,
+   "gy": 65,
+   "frames": 8,
+   "broken": false
+  },
+  "228-x-peek": {
+   "w": 108,
+   "h": 85,
+   "ax": 54,
+   "gy": 81,
+   "frames": 8,
+   "broken": false
+  },
+  "229-x-hide": {
+   "w": 166,
+   "h": 85,
+   "ax": 83,
+   "gy": 80,
+   "frames": 8,
+   "broken": false
+  },
+  "230-x-sniff": {
+   "w": 88,
+   "h": 76,
+   "ax": 44,
+   "gy": 72,
+   "frames": 8,
+   "broken": false
+  },
+  "231-x-sit-pretty": {
+   "w": 68,
+   "h": 73,
+   "ax": 34,
+   "gy": 69,
+   "frames": 8,
+   "broken": false
+  },
+  "232-x-catch": {
+   "w": 86,
+   "h": 90,
+   "ax": 43,
+   "gy": 86,
+   "frames": 8,
+   "broken": false
+  },
+  "233-x-slide": {
+   "w": 90,
+   "h": 61,
+   "ax": 45,
+   "gy": 57,
+   "frames": 8,
+   "broken": false
+  },
+  "234-x-crouch": {
+   "w": 90,
+   "h": 69,
+   "ax": 45,
+   "gy": 65,
+   "frames": 8,
+   "broken": false
+  },
+  "235-x-push": {
+   "w": 100,
+   "h": 62,
+   "ax": 50,
+   "gy": 58,
+   "frames": 8,
+   "broken": false
+  },
+  "236-x-hurt": {
+   "w": 88,
+   "h": 64,
+   "ax": 44,
+   "gy": 60,
+   "frames": 8,
+   "broken": false
+  },
+  "237-x-comforted": {
+   "w": 68,
+   "h": 72,
+   "ax": 34,
+   "gy": 68,
+   "frames": 8,
+   "broken": false
+  },
+  "240-n-edge-peek": {
+   "w": 52,
+   "h": 42,
+   "ax": 26,
+   "gy": 38,
+   "frames": 5,
+   "broken": false
+  },
+  "241-n-tail-chase": {
+   "w": 76,
+   "h": 66,
+   "ax": 38,
+   "gy": 62,
+   "frames": 6,
+   "broken": false
+  },
+  "242-n-sneeze": {
+   "w": 76,
+   "h": 65,
+   "ax": 38,
+   "gy": 61,
+   "frames": 6,
+   "broken": false
+  },
+  "243-n-face-wash": {
+   "w": 52,
+   "h": 65,
+   "ax": 26,
+   "gy": 61,
+   "frames": 6,
+   "broken": false
+  },
+  "244-n-boop": {
+   "w": 66,
+   "h": 66,
+   "ax": 33,
+   "gy": 62,
+   "frames": 6,
+   "broken": false
+  },
+  "245-n-head-bonk": {
+   "w": 68,
+   "h": 67,
+   "ax": 34,
+   "gy": 63,
+   "frames": 7,
+   "broken": false
+  },
+  "246-n-heart-eyes": {
+   "w": 58,
+   "h": 73,
+   "ax": 29,
+   "gy": 69,
+   "frames": 6,
+   "broken": false
+  },
+  "247-n-dramatic-cry": {
+   "w": 72,
+   "h": 65,
+   "ax": 36,
+   "gy": 61,
+   "frames": 6,
+   "broken": false
+  },
+  "248-n-suspicious-look": {
+   "w": 54,
+   "h": 66,
+   "ax": 27,
+   "gy": 62,
+   "frames": 6,
+   "broken": false
+  },
+  "249-n-confused": {
+   "w": 58,
+   "h": 69,
+   "ax": 29,
+   "gy": 65,
+   "frames": 6,
+   "broken": false
+  },
+  "250-n-notification-catch": {
+   "w": 58,
+   "h": 73,
+   "ax": 29,
+   "gy": 69,
+   "frames": 6,
+   "broken": false
+  },
+  "251-n-button-push": {
+   "w": 98,
+   "h": 66,
+   "ax": 49,
+   "gy": 61,
+   "frames": 7,
+   "broken": false
+  },
+  "252-n-screen-wipe": {
+   "w": 90,
+   "h": 65,
+   "ax": 45,
+   "gy": 61,
+   "frames": 10,
+   "broken": false
+  },
+  "253-n-squish": {
+   "w": 86,
+   "h": 65,
+   "ax": 43,
+   "gy": 61,
+   "frames": 10,
+   "broken": false
+  },
+  "254-n-melt": {
+   "w": 76,
+   "h": 66,
+   "ax": 38,
+   "gy": 61,
+   "frames": 10,
+   "broken": false
+  },
+  "255-n-melt-up": {
+   "w": 80,
+   "h": 65,
+   "ax": 40,
+   "gy": 61,
+   "frames": 5,
+   "broken": false
+  },
+  "256-n-loaf": {
+   "w": 62,
+   "h": 64,
+   "ax": 31,
+   "gy": 60,
+   "frames": 12,
+   "broken": false
+  },
+  "257-n-sulk": {
+   "w": 54,
+   "h": 66,
+   "ax": 27,
+   "gy": 62,
+   "frames": 6,
+   "broken": false
+  },
+  "258-n-huff": {
+   "w": 70,
+   "h": 66,
+   "ax": 35,
+   "gy": 62,
+   "frames": 10,
+   "broken": false
+  },
+  "259-n-cheer": {
+   "w": 72,
+   "h": 73,
+   "ax": 36,
+   "gy": 69,
+   "frames": 10,
+   "broken": false
+  },
+  "260-n-pull-stretch": {
+   "w": 68,
+   "h": 102,
+   "ax": 34,
+   "gy": 98,
+   "frames": 6,
+   "broken": false
+  },
+  "261-n-pull-hang": {
+   "w": 46,
+   "h": 101,
+   "ax": 23,
+   "gy": 97,
+   "frames": 2,
+   "broken": false
+  },
+  "262-n-pull-snap-spin": {
+   "w": 86,
+   "h": 94,
+   "ax": 43,
+   "gy": 90,
+   "frames": 8,
+   "broken": false
+  },
+  "263-n-tail-sway": {
+   "w": 72,
+   "h": 65,
+   "ax": 36,
+   "gy": 61,
+   "frames": 6,
+   "broken": false
+  },
+  "264-n-cursor-pounce": {
+   "w": 162,
+   "h": 74,
+   "ax": 81,
+   "gy": 69,
+   "frames": 7,
+   "broken": false
+  },
+  "265-n-follow-finger": {
+   "w": 64,
+   "h": 68,
+   "ax": 32,
+   "gy": 64,
+   "frames": 6,
+   "broken": false
+  },
+  "266-n-window-watch": {
+   "w": 116,
+   "h": 65,
+   "ax": 58,
+   "gy": 61,
+   "frames": 6,
+   "broken": false
+  },
+  "267-n-belly-flop": {
+   "w": 90,
+   "h": 66,
+   "ax": 45,
+   "gy": 62,
+   "frames": 8,
+   "broken": false
+  }
+ }
+}

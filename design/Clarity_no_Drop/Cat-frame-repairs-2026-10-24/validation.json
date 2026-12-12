@@ -1,0 +1,9 @@
+{
+  "sheets": 49,
+  "frames": 363,
+  "issues": [],
+  "notes": "Border pixels require review: props at boundaries may be intentional. Automated checks cannot verify choreography or character-scale consistency.",
+  "atlasFramePixelMatches": 363,
+  "newCookieSequences": 28,
+  "newCookieFrames": 195
+}

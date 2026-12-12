@@ -1,0 +1,173 @@
+{
+  "character": "Cookie",
+  "sourceSet": 57,
+  "name": "edge-peek",
+  "kind": "new",
+  "frameCount": 5,
+  "columns": 3,
+  "rows": 2,
+  "loop": [
+    1,
+    5
+  ],
+  "fps": null,
+  "oldV3Folders": [],
+  "nativeSheet": [
+    1774,
+    887
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 591,
+        "height": 458
+      },
+      "canvas": [
+        624,
+        490
+      ],
+      "alphaBounds": [
+        171,
+        300,
+        493,
+        466
+      ],
+      "opaquePixels": 37532,
+      "transparentPixels": 229567,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 624,
+        "height": 490
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 591,
+        "top": 0,
+        "width": 592,
+        "height": 458
+      },
+      "canvas": [
+        624,
+        490
+      ],
+      "alphaBounds": [
+        128,
+        216,
+        492,
+        469
+      ],
+      "opaquePixels": 62027,
+      "transparentPixels": 204132,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 624,
+        "top": 0,
+        "width": 624,
+        "height": 490
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 1183,
+        "top": 0,
+        "width": 591,
+        "height": 458
+      },
+      "canvas": [
+        624,
+        490
+      ],
+      "alphaBounds": [
+        141,
+        142,
+        481,
+        468
+      ],
+      "opaquePixels": 75839,
+      "transparentPixels": 188761,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1248,
+        "top": 0,
+        "width": 624,
+        "height": 490
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 458,
+        "width": 591,
+        "height": 429
+      },
+      "canvas": [
+        624,
+        490
+      ],
+      "alphaBounds": [
+        140,
+        180,
+        522,
+        388
+      ],
+      "opaquePixels": 53611,
+      "transparentPixels": 192703,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 490,
+        "width": 624,
+        "height": 490
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 591,
+        "top": 458,
+        "width": 592,
+        "height": 429
+      },
+      "canvas": [
+        624,
+        490
+      ],
+      "alphaBounds": [
+        182,
+        300,
+        456,
+        388
+      ],
+      "opaquePixels": 13578,
+      "transparentPixels": 236105,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 624,
+        "top": 490,
+        "width": 624,
+        "height": 490
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create Cookie animation sprite sheet set 57 \"edge-peek\" as high-resolution transparent PNG, ideally 2048px wide. Reference defines Cookie identity: orange tabby, cream chest/muzzle, blue eyes, red collar/gold bell, warm dark outline. EXACTLY 5 ordered poses in invisible equal grid 3 columns x 2 rows; unused final cells stay EMPTY. Read left to right top to bottom. Generous 15% safe clearance around each full cat INCLUDING tail, effects and props; no cross-cell overlap or clipped anatomy. Fixed orthographic view, fixed head diameter and consistent character scale in EVERY cell and animation, no auto-fitting each pose. One common ground line at 82% of cell height for grounded poses; jumping moves above it, never moves baseline. For top-hanging moves paws at 10% cell height. Seated REST pose: front-facing sitting, both front paws down, tail curled to CAT'S LEFT (viewer's RIGHT), same rest at start/end wherever action asks seated rest. Reference tail is upright; deliberately curl it beside paws instead for rest. Tail continuously attached at rump and visible outside body silhouette, never through torso. Crisp clean style matching reference. Actual alpha transparency, no background, checkerboard, guides, frames, labels, title, cursors or hands. No text except explicitly requested tiny effects or badge. The ONLY props/effects are those in action. Shape changes in squish/melt/pull-stretch are intentional deformation, NOT camera zoom. Action sequence: Loop: ears emerge from behind a straight horizontal bottom edge, eyes rise, front paws hook onto edge, looks over edge, eases down. Edge fixed at bottom of every cell.",
+  "sheetSize": [
+    1872,
+    980
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}

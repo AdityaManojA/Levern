@@ -1,0 +1,128 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1792387809.343117,
+    "seen": 1792393639.4393232,
+    "ast_hash": "0e837e18f67d44ae2a56109f0afe5ee6",
+    "semantic_hash": "0e837e18f67d44ae2a56109f0afe5ee6"
+  },
+  ".claude/settings.json": {
+    "mtime": 1792393627.371365,
+    "seen": 1792393639.4393363,
+    "ast_hash": "1f6ded252fc7724d1d274bcb0e8bd1c9",
+    "semantic_hash": "1f6ded252fc7724d1d274bcb0e8bd1c9"
+  },
+  "design/mochi/build_manifest.py": {
+    "mtime": 1792390575.1018066,
+    "seen": 1792393639.4393418,
+    "ast_hash": "349ab9e077fd937a5b8698e90e61b1e8",
+    "semantic_hash": "349ab9e077fd937a5b8698e90e61b1e8"
+  },
+  "design/mochi/extract.py": {
+    "mtime": 1792384103.4945195,
+    "seen": 1792393639.4393468,
+    "ast_hash": "84fc1d9135f9dbcecb95c61a23dc2324",
+    "semantic_hash": "84fc1d9135f9dbcecb95c61a23dc2324"
+  },
+  "design/mochi/extract_frames.py": {
+    "mtime": 1792385340.3239791,
+    "seen": 1792393639.4393516,
+    "ast_hash": "aab0b06ac4744ded7b7fe289edf8db24",
+    "semantic_hash": "aab0b06ac4744ded7b7fe289edf8db24"
+  },
+  "design/mochi/extract_frames2.py": {
+    "mtime": 1792387318.0833783,
+    "seen": 1792393639.439356,
+    "ast_hash": "9b8be44d5f4f7abdb05d280e3cf6837a",
+    "semantic_hash": "9b8be44d5f4f7abdb05d280e3cf6837a"
+  },
+  "design/mochi/extract_frames3.py": {
+    "mtime": 1792388400.1555057,
+    "seen": 1792393639.439361,
+    "ast_hash": "829569e48e38e0d4a573101bc5cd4666",
+    "semantic_hash": "829569e48e38e0d4a573101bc5cd4666"
+  },
+  "design/mochi/extract_grid.py": {
+    "mtime": 1792390717.1180725,
+    "seen": 1792393639.4393659,
+    "ast_hash": "4ecdf219737feefc18fdefebeea3e8b2",
+    "semantic_hash": "4ecdf219737feefc18fdefebeea3e8b2"
+  },
+  "design/mochi/jitter_report.py": {
+    "mtime": 1792390624.622077,
+    "seen": 1792393639.439371,
+    "ast_hash": "cbc2f9ebe714250f193176eb286b9ec3",
+    "semantic_hash": "cbc2f9ebe714250f193176eb286b9ec3"
+  },
+  "design/mochi/kit/make_kit.py": {
+    "mtime": 1792390517.469646,
+    "seen": 1792393639.4393759,
+    "ast_hash": "ba2b0fd5e86b4d798edd3d75c5ea05e2",
+    "semantic_hash": "ba2b0fd5e86b4d798edd3d75c5ea05e2"
+  },
+  "design/mochi/v2/anims.py": {
+    "mtime": 1792392545.4316714,
+    "seen": 1792393639.4393802,
+    "ast_hash": "8ab42b4f745900525f47bb3549427f73",
+    "semantic_hash": "8ab42b4f745900525f47bb3549427f73"
+  },
+  "design/mochi/v2/contact.py": {
+    "mtime": 1792393244.785926,
+    "seen": 1792393639.4393885,
+    "ast_hash": "0b5299437303ad7671ea84e1ec6919d6",
+    "semantic_hash": "0b5299437303ad7671ea84e1ec6919d6"
+  },
+  "design/mochi/v2/cut.py": {
+    "mtime": 1792393590.857028,
+    "seen": 1792393639.4393935,
+    "ast_hash": "2d29699a662f16bb4bb6897f1c0a10c2",
+    "semantic_hash": "2d29699a662f16bb4bb6897f1c0a10c2"
+  },
+  "design/mochi/v2/grid.py": {
+    "mtime": 1792392925.4915671,
+    "seen": 1792393639.4393978,
+    "ast_hash": "bea844a2af5b2fdcc78e1ccbdde036a1",
+    "semantic_hash": "bea844a2af5b2fdcc78e1ccbdde036a1"
+  },
+  "design/prototype/mochi.js": {
+    "mtime": 1792390687.7172272,
+    "seen": 1792393639.4394028,
+    "ast_hash": "7d7567ede18d0a58c89ad0a3ce3ad0d2",
+    "semantic_hash": "7d7567ede18d0a58c89ad0a3ce3ad0d2"
+  },
+  "design/sounds/make_sounds.py": {
+    "mtime": 1792349392.9816017,
+    "seen": 1792393639.439406,
+    "ast_hash": "904b8b44dc81bc2f5dbc7e14739366ef",
+    "semantic_hash": "904b8b44dc81bc2f5dbc7e14739366ef"
+  },
+  "design/sounds/coin_questline_complete.wav": {
+    "mtime": 1792349396.0366259,
+    "seen": 1792393639.439431,
+    "ast_hash": "69532dcc7bcb757ce1637008429d4bb6",
+    "semantic_hash": "69532dcc7bcb757ce1637008429d4bb6"
+  },
+  "design/sounds/key_click_brown.wav": {
+    "mtime": 1792349237.7114544,
+    "seen": 1792393639.4394372,
+    "ast_hash": "8c424acfd09792f75f6acf594634d2d6",
+    "semantic_hash": "8c424acfd09792f75f6acf594634d2d6"
+  },
+  "design/sounds/key_click_synth_backup.wav": {
+    "mtime": 1792349236.278895,
+    "seen": 1792393639.4394414,
+    "ast_hash": "1e807035fe15144dc8c7d9fe7e4c84a1",
+    "semantic_hash": "1e807035fe15144dc8c7d9fe7e4c84a1"
+  },
+  "design/sounds/mascot_pop.wav": {
+    "mtime": 1792349396.0521774,
+    "seen": 1792393639.4394464,
+    "ast_hash": "3cbfeae65bf677cd3e1b17e8a96b3b3b",
+    "semantic_hash": "3cbfeae65bf677cd3e1b17e8a96b3b3b"
+  },
+  "inbounds/keyclick.mp3": {
+    "mtime": 1792349198.6796837,
+    "seen": 1792393639.439463,
+    "ast_hash": "8a21c8ae53ba3871b2d5136c03ac0916",
+    "semantic_hash": "8a21c8ae53ba3871b2d5136c03ac0916"
+  }
+}

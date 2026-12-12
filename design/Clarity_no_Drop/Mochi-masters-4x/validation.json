@@ -1,0 +1,10 @@
+{
+  "masterPNGs": 1294,
+  "appPNGs": 1285,
+  "model": "realesr-animevideov3 x4",
+  "engine": "Real-ESRGAN ncnn Vulkan 20220424",
+  "method": "Upscale each complete sheet once, preserve all crop coordinates at exact 4x scale; derive 2x from 4x",
+  "maxSheetAlphaMeanError": 0.723,
+  "resolutionChecks": "All original crop dimensions match; all masters 4x; runtime PNGs 2x",
+  "alphaChecks": "All sheets contain transparent and visible pixels; opacity correspondence passed"
+}

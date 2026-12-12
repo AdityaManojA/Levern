@@ -1,0 +1,154 @@
+{
+  "character": "Mochi",
+  "sourceSet": 65,
+  "name": "knock-over",
+  "kind": "redraw",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "loop": null,
+  "fps": null,
+  "oldV3Folders": [
+    "065-knock-over"
+  ],
+  "nativeSheet": [
+    1536,
+    1024
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "alphaBounds": [
+        78,
+        83,
+        483,
+        472
+      ],
+      "opaquePixels": 62808,
+      "transparentPixels": 193134,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 512,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "alphaBounds": [
+        78,
+        95,
+        467,
+        472
+      ],
+      "opaquePixels": 63360,
+      "transparentPixels": 192938,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 1024,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "alphaBounds": [
+        69,
+        143,
+        442,
+        473
+      ],
+      "opaquePixels": 59055,
+      "transparentPixels": 197947,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "alphaBounds": [
+        102,
+        111,
+        481,
+        454
+      ],
+      "opaquePixels": 58571,
+      "transparentPixels": 198038,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 512,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "alphaBounds": [
+        76,
+        102,
+        471,
+        451
+      ],
+      "opaquePixels": 57238,
+      "transparentPixels": 199889,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 1024,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "alphaBounds": [
+        58,
+        84,
+        442,
+        451
+      ],
+      "opaquePixels": 57840,
+      "transparentPixels": 198253,
+      "borderPixels": 0
+    }
+  ],
+  "prompt": "Create transparent PNG replacement animation sheet Mochi 65-knock-over. Reference is character identity/style only. Mochi: slim black cartoon cat with long triangular ears, white inner ears, big simple white eyes and small black pupils, narrow grey highlights separating black legs, no collar, no coloured fur. Preserve reference identity, not an orange-cat recolour. Exactly 6 sequential full-body poses, 3 columns by 2 rows of equally sized invisible cells. One cat in each cell, generous transparent clearance on ALL four sides including tail and props; no cat crosses any cell boundary or touches another frame. No labels, text, grid, borders, shadows, background, motion trails or duplicate cats. Fixed orthographic camera, consistent head diameter, limb lengths and body proportions across all frames. Preserve natural stretching of poses without resizing character. Fixed ground baseline except intentional vertical movement in jumps/falls. Tail attached to rump, visible outside torso silhouette, never passes through torso, maintain continuity. Read left to right then top to bottom. Clean crisp illustration matching reference. Real alpha transparency. Action: Seated black cat beside a small plain cup. Notice cup, raise paw, touch cup, tilt cup, cup lies on its side, cat looks innocently at viewer. Cup and cat remain distinct shapes. This is a frame sequence for a reactive app, not a collage of unrelated poses."
+}

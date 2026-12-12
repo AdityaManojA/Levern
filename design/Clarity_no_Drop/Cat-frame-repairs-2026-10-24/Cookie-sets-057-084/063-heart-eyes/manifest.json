@@ -1,0 +1,202 @@
+{
+  "character": "Cookie",
+  "sourceSet": 63,
+  "name": "heart-eyes",
+  "kind": "new",
+  "frameCount": 6,
+  "columns": 3,
+  "rows": 2,
+  "loop": [
+    3,
+    5
+  ],
+  "fps": null,
+  "oldV3Folders": [],
+  "nativeSheet": [
+    1536,
+    1024
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 512,
+        "height": 509
+      },
+      "canvas": [
+        544,
+        547
+      ],
+      "alphaBounds": [
+        130,
+        68,
+        453,
+        480
+      ],
+      "opaquePixels": 84854,
+      "transparentPixels": 168486,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 544,
+        "height": 547
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 512,
+        "top": 0,
+        "width": 512,
+        "height": 509
+      },
+      "canvas": [
+        544,
+        547
+      ],
+      "alphaBounds": [
+        118,
+        66,
+        446,
+        481
+      ],
+      "opaquePixels": 86510,
+      "transparentPixels": 167423,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 544,
+        "top": 0,
+        "width": 544,
+        "height": 547
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 1024,
+        "top": 0,
+        "width": 512,
+        "height": 509
+      },
+      "canvas": [
+        544,
+        547
+      ],
+      "alphaBounds": [
+        95,
+        66,
+        432,
+        480
+      ],
+      "opaquePixels": 89060,
+      "transparentPixels": 157226,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1088,
+        "top": 0,
+        "width": 544,
+        "height": 547
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 509,
+        "width": 512,
+        "height": 515
+      },
+      "canvas": [
+        544,
+        547
+      ],
+      "alphaBounds": [
+        116,
+        24,
+        452,
+        491
+      ],
+      "opaquePixels": 89353,
+      "transparentPixels": 159688,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 547,
+        "width": 544,
+        "height": 547
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 512,
+        "top": 509,
+        "width": 512,
+        "height": 515
+      },
+      "canvas": [
+        544,
+        547
+      ],
+      "alphaBounds": [
+        106,
+        89,
+        446,
+        491
+      ],
+      "opaquePixels": 88321,
+      "transparentPixels": 161258,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 544,
+        "top": 547,
+        "width": 544,
+        "height": 547
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 1024,
+        "top": 509,
+        "width": 512,
+        "height": 515
+      },
+      "canvas": [
+        544,
+        547
+      ],
+      "alphaBounds": [
+        114,
+        84,
+        441,
+        491
+      ],
+      "opaquePixels": 85504,
+      "transparentPixels": 171386,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 1088,
+        "top": 547,
+        "width": 544,
+        "height": 547
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create Cookie animation sprite sheet set 63 \"heart-eyes\" as high-resolution transparent PNG, ideally 2048px wide. Reference defines Cookie identity: orange tabby, cream chest/muzzle, blue eyes, red collar/gold bell, warm dark outline. EXACTLY 6 ordered poses in invisible equal grid 3 columns x 2 rows; unused final cells stay EMPTY. Read left to right top to bottom. Generous 15% safe clearance around each full cat INCLUDING tail, effects and props; no cross-cell overlap or clipped anatomy. Fixed orthographic view, fixed head diameter and consistent character scale in EVERY cell and animation, no auto-fitting each pose. One common ground line at 82% of cell height for grounded poses; jumping moves above it, never moves baseline. For top-hanging moves paws at 10% cell height. Seated REST pose: front-facing sitting, both front paws down, tail curled to CAT'S LEFT (viewer's RIGHT), same rest at start/end wherever action asks seated rest. Reference tail is upright; deliberately curl it beside paws instead for rest. Tail continuously attached at rump and visible outside body silhouette, never through torso. Crisp clean style matching reference. Actual alpha transparency, no background, checkerboard, guides, frames, labels, title, cursors or hands. No text except explicitly requested tiny effects or badge. The ONLY props/effects are those in action. Shape changes in squish/melt/pull-stretch are intentional deformation, NOT camera zoom. Action sequence: Seated rest, eyes soften, heart-shaped eyes and small floating hearts appear, hearts rise, heart eyes hold, seated rest. Frames3-5 held-loop.",
+  "sheetSize": [
+    1632,
+    1094
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}

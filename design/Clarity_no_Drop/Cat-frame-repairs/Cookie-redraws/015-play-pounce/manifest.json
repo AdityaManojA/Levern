@@ -1,0 +1,198 @@
+{
+  "character": "Cookie",
+  "sourceSet": 15,
+  "name": "play-pounce",
+  "kind": "redraw",
+  "frameCount": 8,
+  "columns": 4,
+  "rows": 2,
+  "loop": null,
+  "fps": null,
+  "oldV3Folders": [
+    "015-c-play-pounce"
+  ],
+  "nativeSheet": [
+    1774,
+    887
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 448,
+        "height": 443
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        110,
+        167,
+        386,
+        422
+      ],
+      "opaquePixels": 40026,
+      "transparentPixels": 150350,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 448,
+        "top": 0,
+        "width": 439,
+        "height": 443
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        75,
+        169,
+        375,
+        423
+      ],
+      "opaquePixels": 41679,
+      "transparentPixels": 142871,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-03.png",
+      "sourceRect": {
+        "left": 887,
+        "top": 0,
+        "width": 443,
+        "height": 443
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        71,
+        195,
+        350,
+        423
+      ],
+      "opaquePixels": 34180,
+      "transparentPixels": 153561,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-04.png",
+      "sourceRect": {
+        "left": 1330,
+        "top": 0,
+        "width": 444,
+        "height": 443
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        44,
+        175,
+        360,
+        424
+      ],
+      "opaquePixels": 37689,
+      "transparentPixels": 146872,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-05.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 443,
+        "width": 448,
+        "height": 444
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        72,
+        91,
+        448,
+        310
+      ],
+      "opaquePixels": 42341,
+      "transparentPixels": 149505,
+      "borderPixels": 12
+    },
+    {
+      "file": "frame-06.png",
+      "sourceRect": {
+        "left": 448,
+        "top": 443,
+        "width": 439,
+        "height": 444
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        99,
+        95,
+        408,
+        374
+      ],
+      "opaquePixels": 39553,
+      "transparentPixels": 144861,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-07.png",
+      "sourceRect": {
+        "left": 887,
+        "top": 443,
+        "width": 443,
+        "height": 444
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        59,
+        114,
+        403,
+        377
+      ],
+      "opaquePixels": 42440,
+      "transparentPixels": 146406,
+      "borderPixels": 0
+    },
+    {
+      "file": "frame-08.png",
+      "sourceRect": {
+        "left": 1330,
+        "top": 443,
+        "width": 444,
+        "height": 444
+      },
+      "canvas": [
+        448,
+        444
+      ],
+      "alphaBounds": [
+        76,
+        131,
+        362,
+        379
+      ],
+      "opaquePixels": 37296,
+      "transparentPixels": 146011,
+      "borderPixels": 0
+    }
+  ],
+  "prompt": "Create transparent PNG replacement animation sheet Cookie 15-play-pounce. Reference is character identity/style only. Orange tabby kitten, cream muzzle/chest, blue eyes, red collar with gold bell, warm dark outlines. Exactly 8 sequential full-body poses, 4 columns by 2 rows of equally sized invisible cells. One cat in each cell, generous transparent clearance on ALL four sides including tail and props; no cat crosses any cell boundary or touches another frame. No labels, text, grid, borders, shadows, background, motion trails or duplicate cats. Fixed orthographic camera, consistent head diameter, limb lengths and body proportions across all frames. Preserve natural stretching of poses without resizing character. Fixed ground baseline except intentional vertical movement in jumps/falls. Tail attached to rump, visible outside torso silhouette, never passes through torso, maintain continuity. Read left to right then top to bottom. Clean crisp illustration matching reference. Real alpha transparency. Action: Stand, playful bow, wiggle crouch, launch forward, airborne pounce, forepaws land, hindpaws land, playful crouch. This is a frame sequence for a reactive app, not a collage of unrelated poses."
+}

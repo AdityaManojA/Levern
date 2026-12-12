@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "controls",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "D:/Projects/TaskFlow-controls/server.mjs",
+        "5197"
+      ],
+      "port": 5197
+    }
+  ]
+}

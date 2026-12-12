@@ -1,0 +1,86 @@
+{
+  "character": "Cookie",
+  "sourceSet": 78,
+  "name": "pull-hang",
+  "kind": "new",
+  "frameCount": 2,
+  "columns": 2,
+  "rows": 1,
+  "loop": [
+    1,
+    2
+  ],
+  "fps": null,
+  "oldV3Folders": [],
+  "nativeSheet": [
+    1774,
+    887
+  ],
+  "status": "new drawing; app playback not validated",
+  "frames": [
+    {
+      "file": "frame-01.png",
+      "sourceRect": {
+        "left": 0,
+        "top": 0,
+        "width": 887,
+        "height": 887
+      },
+      "canvas": [
+        919,
+        919
+      ],
+      "alphaBounds": [
+        399,
+        37,
+        727,
+        856
+      ],
+      "opaquePixels": 153666,
+      "transparentPixels": 625357,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 0,
+        "top": 0,
+        "width": 919,
+        "height": 919
+      },
+      "sourceSheet": "source-sheet.png"
+    },
+    {
+      "file": "frame-02.png",
+      "sourceRect": {
+        "left": 887,
+        "top": 0,
+        "width": 887,
+        "height": 887
+      },
+      "canvas": [
+        919,
+        919
+      ],
+      "alphaBounds": [
+        213,
+        37,
+        540,
+        844
+      ],
+      "opaquePixels": 150643,
+      "transparentPixels": 628234,
+      "borderPixels": 0,
+      "sheetRect": {
+        "left": 919,
+        "top": 0,
+        "width": 919,
+        "height": 919
+      },
+      "sourceSheet": "source-sheet.png"
+    }
+  ],
+  "prompt": "Create Cookie animation sprite sheet set 78 \"pull-hang\" as high-resolution transparent PNG, ideally 2048px wide. Reference defines Cookie identity: orange tabby, cream chest/muzzle, blue eyes, red collar/gold bell, warm dark outline. EXACTLY 2 ordered poses in invisible equal grid 2 columns x 1 rows; unused final cells stay EMPTY. Read left to right top to bottom. Generous 15% safe clearance around each full cat INCLUDING tail, effects and props; no cross-cell overlap or clipped anatomy. Fixed orthographic view, fixed head diameter and consistent character scale in EVERY cell and animation, no auto-fitting each pose. One common ground line at 82% of cell height for grounded poses; jumping moves above it, never moves baseline. For top-hanging moves paws at 10% cell height. Seated REST pose: front-facing sitting, both front paws down, tail curled to CAT'S LEFT (viewer's RIGHT), same rest at start/end wherever action asks seated rest. Reference tail is upright; deliberately curl it beside paws instead for rest. Tail continuously attached at rump and visible outside body silhouette, never through torso. Crisp clean style matching reference. Actual alpha transparency, no background, checkerboard, guides, frames, labels, title, cursors or hands. No text except explicitly requested tiny effects or badge. The ONLY props/effects are those in action. Shape changes in squish/melt/pull-stretch are intentional deformation, NOT camera zoom. Action sequence: Two loop frames of cat hanging fully stretched from both front paws on fixed TOP edge, hindlegs dangling, subtle left/right body sway. Same elongated proportions as pull-stretch final.",
+  "sheetSize": [
+    1838,
+    919
+  ],
+  "exportNotes": "sheet.png is an exact uniform grid assembled from the individual frames with 16px additional transparent padding. source-sheet.png is the untouched generated sheet. No pose was individually resized. Ground/scale registration still needs app playback review."
+}
