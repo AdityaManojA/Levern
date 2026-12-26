@@ -88,7 +88,7 @@ export async function migrate(db, api, { dry = false, force = false, log = conso
   const subs = [], states = [];
   for (const d of (await db.collectionGroup('push').get()).docs) {
     const uid = d.ref.parent.parent?.id;
-    if (!uid) continue;
+    if (!uid || d.ref.path !== `taskflowUsers/${uid}/push/${d.id}`) continue; // skip look-alikes nested in someone's own tree
     if (d.id === 'sub') { const r = pushSubRow(uid, d.data()); if (r) subs.push(r); }
     else if (d.id === 'state') { const r = pushStateRow(uid, d.data()); if (r) states.push(r); }
   }

@@ -75,3 +75,11 @@ test('the saved chunks decode back to the same document', () => {
   const z = deflateRawSync(Buffer.from(JSON.stringify(doc)));
   assert.deepEqual(decodeDoc([z], true), doc);
 });
+
+test('a push address nested in someone else\'s tree is not treated as another person\'s', async () => {
+  const snap = path => { const p = path.split('/'); return { id: p.at(-1), data: () => ({ path }), ref: { path, parent: { parent: { id: p.at(-3) } } } }; };
+  const docs = [snap('taskflowUsers/victim/push/sub'), snap('taskflowUsers/attacker/x/victim/push/sub')];
+  const { firestoreStore } = await import('./send.mjs');
+  const people = await firestoreStore({ collectionGroup: () => ({ get: async () => ({ docs }) }) }).people();
+  assert.deepEqual(people, [{ uid: 'victim', sub: { path: 'taskflowUsers/victim/push/sub' } }]);
+});
