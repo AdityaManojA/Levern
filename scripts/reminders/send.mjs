@@ -165,7 +165,7 @@ export function decodeDoc(parts, z) {
 //   load(uid)           { doc, tz }: their Levern data and time zone
 //   sent(uid)           the keys already sent to them
 //   saveSent(uid, keys) remember what was sent;  dropSub(uid): forget an address that no longer works
-function firestoreStore(db) {
+export function firestoreStore(db) {
   const refs = new Map();
   const user = uid => db.collection('taskflowUsers').doc(uid);
   return {
@@ -174,6 +174,8 @@ function firestoreStore(db) {
       for (const snap of subs.docs) {
         if (snap.id !== 'sub') continue;
         const uid = snap.ref.parent.parent.id;
+        // people can create nested docs under their own tree; only the real address counts, not .../x/<other uid>/push/sub
+        if (snap.ref.path !== `taskflowUsers/${uid}/push/sub`) continue;
         refs.set(uid, snap.ref);
         out.push({ uid, sub: snap.data() });
       }
